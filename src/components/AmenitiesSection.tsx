@@ -9,9 +9,6 @@ import {
 } from "@/components/ui/motion-primitives";
 import { ConcreteTexture } from "@/components/ui/ConcreteTexture";
 
-const CDN =
-  "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e";
-
 const AMENITY_SETS = [
   {
     id: "wellness",
@@ -19,43 +16,43 @@ const AMENITY_SETS = [
     label: "Wellness",
     title: "Sanctuary of Health & Vitality",
     description:
-      "Temperature-controlled infinity pools overlooking coastal palm canopies, private wellness fitness pavilions, and dedicated open-air yoga decks engineered for mindful daily rejuvenation.",
-    bigImage: `${CDN}/WhatsApp%20Image%202025-07-08%20at%2008.08.38.jpeg`,
-    smallImage: `${CDN}/1.jpeg`,
+      "Top-floor Sports Arenas, dedicated yoga and meditation halls, and modern fitness gyms engineered for mindful daily rejuvenation across generations.",
+    bigImage: "/assets/projects/opulence/elevation-day.jpg",
+    smallImage: "/assets/projects/opulence/elevation-twilight-front.jpg",
     highlights: [
-      "Rooftop Infinity Pool",
-      "State-of-the-Art Cardio Suites",
-      "Steam & Hydrotherapy Chambers",
+      "Top-Floor Indoor Sports Arena",
+      "Dedicated Yoga & Fitness Gym Hall",
+      "Kids Soft Play & Recreation Zone",
     ],
   },
   {
     id: "art",
     number: "02",
     label: "Art Inspired Spaces",
-    title: "Double-Height Atriums & Sky Lounges",
+    title: "Illuminated Facades & Expansive Balconies",
     description:
-      "Grand marble arrival lobbies, triple-height architectural voids, and museum-grade gallery corridors celebrate curated lighting, minimalist stone sculptures, and timeless tactile materials.",
-    bigImage: `${CDN}/3.jpeg`,
-    smallImage: `${CDN}/2.jpeg`,
+      "Teakwood entryways, UPVC French windows, architectural lighting accents, and multi-balcony layouts spanning 2, 3 & 4 BHK residences celebrate proportion and natural light.",
+    bigImage: "/assets/projects/eminence/elevation-sunset-corner.jpg",
+    smallImage: "/assets/projects/eminence/elevation-front.jpg",
     highlights: [
-      "Sky Lounge with Panoramic Vistas",
-      "Private Resident Library",
-      "Curated Sculpture Gardens",
+      "Up to 4 Balconies per Residence",
+      "Mini Party Hall & Social Lounge",
+      "Architectural Exterior Lighting",
     ],
   },
   {
     id: "nature",
     number: "03",
     label: "Nature",
-    title: "Riverine Breezeways & Verdant Greens",
+    title: "Cross-Ventilated Enclaves & Landscaped Paths",
     description:
-      "Nestled along scenic riverfronts and coastal breezes, Riviera and Opulence weave landscaped apartment courtyards, shaded pergolas, and deep rainwater harvesting systems into an effortless botanical haven.",
-    bigImage: `${CDN}/WhatsApp%20Image%202025-07-08%20at%2008.08.38-2.jpeg`,
-    smallImage: `${CDN}/WhatsApp%20Image%202025-07-08%20at%2008.08.38-3.jpeg`,
+      "Nestled in tranquil neighborhoods from Mission Compound to Kakkunje and Kunjibettu, Riviera, A.R. Sattva, and Aura weave landscaped walkways and natural ventilation shafts into everyday living.",
+    bigImage: "/assets/projects/riviera/elevation-day.jpg",
+    smallImage: "/assets/projects/sattva/elevation-1.jpg",
     highlights: [
-      "Riverfront Promenade & Boardwalk",
-      "60% Greenery Footprint",
-      "Deep Rainwater Recharge Enclosures",
+      "Landscaped Walking Tracks & Citizen's Corner",
+      "Badminton Court & Garden Enclaves",
+      "Open-to-Sky Cross-Ventilation Courtyards",
     ],
   },
 ];

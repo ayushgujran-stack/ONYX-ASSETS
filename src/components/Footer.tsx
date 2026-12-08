@@ -168,7 +168,7 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
             <ul className="space-y-3 text-[#d1d5db] font-light">
               <li>
                 <a
-                  href="https://img1.wsimg.com/blobby/go/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/Opulence%20New%20(1).pdf"
+                  href="/brochures/opulence-brochure.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#9c8052] transition-colors flex items-center gap-1.5"
@@ -179,7 +179,18 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="https://img1.wsimg.com/blobby/go/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/Brochure-2.pdf"
+                  href="/brochures/eminence-brochure.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#9c8052] transition-colors flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5 text-[#9c8052]" />
+                  <span>Eminence Brochure (PDF)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/brochures/riviera-brochure.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#9c8052] transition-colors flex items-center gap-1.5"

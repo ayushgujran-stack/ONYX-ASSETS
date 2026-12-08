@@ -297,7 +297,7 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
               priority
               quality={75}
               sizes="(max-width: 768px) 125vw, 56vw"
-              className="object-contain object-bottom brightness-[0.93] contrast-[0.97] opacity-90"
+              className="object-contain object-bottom -scale-x-100 brightness-[0.93] contrast-[0.97] opacity-90"
             />
           </motion.div>
 
@@ -388,7 +388,7 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
                 priority
                 quality={75}
                 sizes="(max-width: 768px) 125vw, 56vw"
-                className="object-contain object-bottom brightness-[1.14] contrast-[1.10] saturate-[1.10]"
+                className="object-contain object-bottom -scale-x-100 brightness-[1.14] contrast-[1.10] saturate-[1.10]"
               />
             </motion.div>
 

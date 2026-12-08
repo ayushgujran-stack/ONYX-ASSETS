@@ -9,8 +9,6 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-const CDN = "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e";
-
 const TIMELINE = [
   {
     year: "1994",
@@ -169,7 +167,7 @@ export default function HeritagePage() {
               <div className="lg:col-span-6">
                 <div className="relative aspect-[16/11] rounded-3xl overflow-hidden shadow-2xl border border-black/10">
                   <Image
-                    src={`${CDN}/3.jpeg`}
+                    src="/assets/projects/sattva/elevation-1.jpg"
                     alt="Onyx Assets Architectural Craft"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"

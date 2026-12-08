@@ -9,8 +9,6 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-const CDN = "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e";
-
 interface Article {
   id: string;
   category: string;
@@ -31,21 +29,21 @@ const ARTICLES: Article[] = [
     date: "November 2026",
     excerpt:
       "With premier healthcare institutions (KMC), global academia (MAHE), and rapid NH-66 four-lane expressway expansion, Udupi has transitioned from a pilgrimage destination into Karnataka's most resilient luxury residential market.",
-    image: `${CDN}/WhatsApp%20Image%202025-07-08%20at%2008.08.38.jpeg`,
+    image: "/assets/projects/riviera/elevation-day.jpg",
     keyTakeaway:
       "Coastal real estate in prime Udupi pockets has yielded consistent 9-11% annual capital appreciation with near-zero supply dilution due to strict environmental zoning.",
   },
   {
     id: "waterfront-vs-skytower",
     category: "Architecture & Design",
-    title: "Waterfront Sanctuaries vs Sky Towers: What Homeowners Prioritize Today",
+    title: "Tranquil Neighborhoods vs Urban Corridors: What Homeowners Prioritize Today",
     readTime: "4 min read",
     date: "October 2026",
     excerpt:
-      "An analytical study of tranquil waterfront living at Riviera versus the panoramic skyline heights of Opulence and Onyx Celestia.",
-    image: "/assets/estates/onyx_celestia_sky_residences.jpg",
+      "An analytical study of serene Mission Compound living at Riviera versus the central Kunjibettu and Gundibail-Kalsanka connectivity of Opulence and Eminence.",
+    image: "/assets/projects/eminence/elevation-front.jpg",
     keyTakeaway:
-      "Discerning homeowners seek uninterrupted natural ventilation, wrap-around sunset sky balconies, and private high-speed elevator access.",
+      "Discerning homeowners seek uninterrupted natural ventilation, generous balcony decks, and walkable access to schools and healthcare.",
   },
   {
     id: "coastal-engineering",
@@ -55,19 +53,19 @@ const ARTICLES: Article[] = [
     date: "September 2026",
     excerpt:
       "Coastal Karnataka receives over 4,000mm of annual rainfall and heavy sea-breeze salinity. Discover how Onyx calibrates concrete cover depths, anti-carbonation coatings, and seismic raft foundations.",
-    image: `${CDN}/1.jpeg`,
+    image: "/assets/projects/opulence/elevation-day.jpg",
     keyTakeaway:
       "True luxury is structural durability: zero water seepage, acoustic insulation, and multi-generational foundation stability.",
   },
   {
     id: "vastu-minimalism",
     category: "Cultural Heritage",
-    title: "Vastu Shastra Meets European Minimalism: Harmonizing Energy and Form",
+    title: "Vastu Shastra Meets Modern Living: Harmonizing Energy and Form",
     readTime: "4 min read",
     date: "August 2026",
     excerpt:
-      "How Onyx integrates age-old solar orientation, northeast water positioning, and southwest master suites with contemporary floor-to-ceiling glass and Italian marble joinery.",
-    image: `${CDN}/2.jpeg`,
+      "How A.R. Sattva and Aura integrate age-old solar orientation, northeast water positioning, and Vastu-aligned suites with UPVC French windows and contemporary finishes.",
+    image: "/assets/projects/sattva/elevation-1.jpg",
     keyTakeaway:
       "Traditional principles do not require ornate traditionalism; fluid modern spaces can honor cultural energy flows with restraint.",
   },
@@ -79,7 +77,7 @@ const ARTICLES: Article[] = [
     date: "July 2026",
     excerpt:
       "Navigating foreign inward remittances (FIRC), FEMA regulations, capital gains repatriation, and verifying clear single-owner agricultural-to-residential land conversions.",
-    image: `${CDN}/Marpalli%201.jpeg`,
+    image: "/assets/projects/aura/elevation-twilight.jpg",
     keyTakeaway:
       "Direct developer allocation with clear RERA documentation eliminates intermediary risk and expedites immediate registration.",
   },

@@ -39,7 +39,7 @@ export function CtaSection() {
         className="absolute inset-0 z-0 will-change-transform"
       >
         <Image
-          src="https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg"
+          src="/assets/projects/opulence/elevation-night-front.jpg"
           alt="Opulence by Onyx Flagship Architecture"
           fill
           sizes="100vw"

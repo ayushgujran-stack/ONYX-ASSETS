@@ -1,14 +1,18 @@
-// All architectural images sourced from Onyx Assets LLP official CDN (img1.wsimg.com)
-// Verified specifications, unit sizes, proximities, and K-RERA numbers extracted from official Opulence & Riviera brochures.
-export const CDN = "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e";
-
 export type ProjectPhase = "ongoing" | "completed" | "pre-launch" | "future";
+
+export interface FloorPlanAsset {
+  title: string;
+  subtitle?: string;
+  src: string;
+}
 
 export interface UnitPlanSpec {
   unit: string;
   config: string;
   sbaSqFt: string;
+  carpetSqFt?: string;
   balconies?: string;
+  planImage?: string;
 }
 
 export interface ProximityItem {
@@ -39,6 +43,7 @@ export interface Property {
     | "Completed";
   location: string;
   mapQuery?: string;
+  googleMapsUrl?: string;
   area?: string;
   units?: string;
   totalUnits?: string;
@@ -50,6 +55,7 @@ export interface Property {
   image: string;
   gallery: string[];
   floorPlanImage?: string;
+  floorPlans?: FloorPlanAsset[];
   unitPlans?: UnitPlanSpec[];
   proximities?: ProximityItem[];
   specifications?: SpecificationCategory[];
@@ -87,7 +93,7 @@ const SHARED_APARTMENT_SPECS: SpecificationCategory[] = [
       "French Windows in UPVC with clear acoustic glazing",
       "Open floor plan with expansive living & dining bays",
       "Dedicated Wi-Fi and adequate TV points in living room",
-      "Expansive cantilevered balcony in living / dining room",
+      "Expansive balcony in living / dining room",
     ],
   },
   {
@@ -120,6 +126,46 @@ const SHARED_APARTMENT_SPECS: SpecificationCategory[] = [
   },
 ];
 
+const SATTVA_APARTMENT_SPECS: SpecificationCategory[] = [
+  {
+    title: "Living & Work Area",
+    items: [
+      "Flush doors & UPVC windows with toughened glass",
+      "Open floor plan with expansive living & rug area",
+      "Dedicated Wi-Fi and TV points in living room",
+      "Balcony in living / dining room",
+    ],
+  },
+  {
+    title: "Kitchen & Dining",
+    items: [
+      "Premium quality granite kitchen counter slab",
+      "Reticulated piped gas terminal with individual meter",
+      "Stainless steel sink with dedicated utility space",
+      "Washing machine point in dry balcony",
+      "Adequate power points",
+    ],
+  },
+  {
+    title: "Bedrooms",
+    items: [
+      "2x4 ft vitrified tiles and UPVC windows",
+      "Flush doors across all bedrooms",
+      "Modular switches & PVC provision for A.C.",
+      "TV point & private balcony in Master Bedroom",
+    ],
+  },
+  {
+    title: "Bath & Sanitary",
+    items: [
+      "Water-proofing treatment for all bathrooms",
+      "Pressure-checked plumbing & leak-proof draining lines",
+      "Hot & cold mixer unit in all bathrooms",
+      "Concept series luster / matt ceramic wall tiles with Hindware / Cera / Jaquar sanitaryware",
+    ],
+  },
+];
+
 const APPROVED_BANKING_PARTNERS = [
   "HDFC Bank",
   "Canara Bank",
@@ -133,44 +179,53 @@ export const ACTIVE_PROPERTIES: Property[] = [
   {
     id: "opulence",
     name: "Opulence by Onyx",
-    tagline: "The Pinnacle of High-Rise Living in Kunjibettu",
+    tagline: "Lavish 2, 3 & 4 BHK Luxury Apartments in Kunjibettu",
     category: "tower",
     projectPhase: "ongoing",
-    status: "Newly Launched",
-    location: "Kunjibettu, Shivalli, Udupi, Karnataka",
-    mapQuery: "Kunjibettu, Udupi, Karnataka",
+    status: "Ongoing",
+    location: "Kunjibettu (Next to Sunag Hospital), Udupi, Karnataka",
+    mapQuery: "8QV7+WFR Opulence By Onyx, Kunjibettu, Udupi, Karnataka 576102",
+    googleMapsUrl: "https://maps.app.goo.gl/7sw2wGXuV4fxT3ts6?g_st=ic",
     area: "956 – 1,968 sq.ft SBA",
     units: "2, 3 & 4 BHK Luxury Apartments",
-    totalUnits: "42 Exclusive Apartments",
-    possession: "Possession Dec 2027",
-    landParcel: "Kunjibettu • 7 Floors",
+    totalUnits: "42 Exclusive Residences",
+    possession: "Possession by Dec 2027",
+    landParcel: "Kunjibettu • 6 Residential Floors (7 Units/Floor)",
     reraId: "PRM/KA/RERA/1273/318/PR/160426/008587",
     reraUrl: "https://rera.karnataka.gov.in/",
     description:
-      "A 42-unit landmark 7-storey apartment tower in the prestigious Kunjibettu corridor of Udupi. Opulence pairs spacious 2, 3 & 4 BHK flats featuring up to 4 balconies with a signature top-floor Sports Arena, yoga & fitness gym, and seamless proximity to MGM College and Manipal.",
-    image: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg",
+      "A 42-unit luxury residential development next to Sunag Hospital in Kunjibettu, Udupi. Opulence pairs spacious 2, 3 & 4 BHK flats featuring up to 4 balconies with an exclusive top-floor Sports Arena, dedicated yoga & fitness gym, and walkable proximity to MGM College and Sharada Kalyana Mantapa.",
+    image: "/assets/projects/opulence/elevation-day.jpg",
     gallery: [
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/2.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/3.jpeg",
+      "/assets/projects/opulence/elevation-day.jpg",
+      "/assets/projects/opulence/elevation-twilight-front.jpg",
+      "/assets/projects/opulence/elevation-night-front.jpg",
     ],
-    floorPlanImage: "/assets/plans/opulence-floor-plan.png",
+    floorPlanImage: "/assets/projects/opulence/floorplan-typical.jpg",
+    floorPlans: [
+      {
+        title: "Typical Floor Plan (CAD)",
+        subtitle: "7 Flats per Floor • 2, 3 & 4 BHK (956 – 1,968 sq.ft SBA)",
+        src: "/assets/projects/opulence/floorplan-typical.jpg",
+      },
+    ],
     unitPlans: [
-      { unit: "Unit 1", config: "4 BHK Luxury", sbaSqFt: "1,968 sq.ft", balconies: "4 Balconies" },
-      { unit: "Unit 2", config: "3 BHK Corner", sbaSqFt: "1,721 sq.ft", balconies: "3 Balconies" },
-      { unit: "Unit 7", config: "3 BHK Suite", sbaSqFt: "1,565 sq.ft", balconies: "3 Balconies" },
-      { unit: "Unit 6", config: "2 BHK Spacious", sbaSqFt: "1,295 sq.ft", balconies: "2 Balconies" },
-      { unit: "Unit 3", config: "2 BHK Classic", sbaSqFt: "1,261 sq.ft", balconies: "2 Balconies" },
-      { unit: "Unit 5", config: "2 BHK Urban", sbaSqFt: "1,080 sq.ft", balconies: "2 Balconies" },
-      { unit: "Unit 4", config: "2 BHK Compact", sbaSqFt: "956 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 1", config: "4 BHK Luxury", sbaSqFt: "1,968 sq.ft", balconies: "4 Balconies" },
+      { unit: "Flat 2", config: "3 BHK Corner", sbaSqFt: "1,721 sq.ft", balconies: "3–4 Balconies" },
+      { unit: "Flat 7", config: "3 BHK Suite", sbaSqFt: "1,565 sq.ft", balconies: "3–4 Balconies" },
+      { unit: "Flat 6", config: "2 BHK Spacious", sbaSqFt: "1,295 sq.ft", balconies: "2–3 Balconies" },
+      { unit: "Flat 3", config: "2 BHK Classic", sbaSqFt: "1,261 sq.ft", balconies: "2–3 Balconies" },
+      { unit: "Flat 5", config: "2 BHK Urban", sbaSqFt: "1,080 sq.ft", balconies: "2–3 Balconies" },
+      { unit: "Flat 4", config: "2 BHK Compact", sbaSqFt: "956 sq.ft", balconies: "2–3 Balconies" },
     ],
     proximities: [
-      { landmark: "MGM College", distance: "200 Mtrs", category: "Education" },
       { landmark: "Nearest Bus Stop", distance: "100 Mtrs", category: "Transit & Retail" },
+      { landmark: "MGM College", distance: "200 Mtrs", category: "Education" },
       { landmark: "Westside & Baliga Law College", distance: "500 Mtrs", category: "Transit & Retail" },
       { landmark: "Udupi City Bus Stand & Railway Station", distance: "1 Km", category: "Transit & Retail" },
       { landmark: "D-Mart & Kadiyali Temple", distance: "1.4 Km", category: "Landmark" },
-      { landmark: "Shri Krishna Matha, Udupi", distance: "2 Km", category: "Landmark" },
+      { landmark: "Times Square Mall & Gandhi Hospital", distance: "1.5 – 1.6 Km", category: "Transit & Retail" },
+      { landmark: "Shri Krishna Matha & City Centre Mall", distance: "2 Km", category: "Landmark" },
       { landmark: "KMC Hospital & MIT Manipal", distance: "3.0 – 3.2 Km", category: "Healthcare" },
       { landmark: "Malpe Beach", distance: "7 Km", category: "Landmark" },
     ],
@@ -179,50 +234,199 @@ export const ACTIVE_PROPERTIES: Property[] = [
     architect: "Prime Constructions, Udupi",
     legalAdvisor: "Vani Rao & Associates, Manipal",
     features: [
-      "Top-Floor Indoor Sports Arena (Pool, Table Tennis, Mini Golf)",
+      "Top-Floor Indoor Sports Arena (Air Hockey, Pool, TT, Foosball, Mini Golf)",
       "Dedicated Yoga Hall & Fitness Gym",
-      "Reticulated Gas Supply with Individual Meter",
-      "Up to 4 Balconies in 3 & 4 BHK Units",
-      "24-Hour Water, Generator Backup & CCTV Security",
+      "Reticulated Gas Supply & 24-Hour Water Supply",
+      "2–3 Balconies in 2 BHK & 3–4 Balconies in 3 & 4 BHK",
+      "CCTV Surveillance & 24-Hour Security",
       "CREDAI Udupi Member Development",
     ],
-    brochureUrl:
-      "https://img1.wsimg.com/blobby/go/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/Opulence%20New%20(1).pdf",
+    brochureUrl: "/brochures/opulence-brochure.pdf",
     price: "Pricing on Request",
   },
   {
+    id: "eminence",
+    name: "Eminence by Onyx",
+    tagline: "Elevate Your Lifestyle — 2, 3 & 4 BHK Apartments",
+    category: "tower",
+    projectPhase: "ongoing",
+    status: "Newly Launched",
+    location: "Gundibail–Kalsanka Corridor, Udupi, Karnataka",
+    mapQuery: "9Q42+VC3 Eminence By Onyx, Karnataka Housing Board Colony, Doddangudde, Udupi, Karnataka 576102",
+    googleMapsUrl: "https://maps.app.goo.gl/TSC3YnBx7A3pwGn87?g_st=iwb",
+    area: "1,078 – 1,805 sq.ft SBA",
+    units: "2, 3 & 4 BHK Luxury Apartments",
+    totalUnits: "36 Residences (6 Floors)",
+    possession: "Possession by Oct 2028",
+    landParcel: "Gundibail–Kalsanka • 6 Floors (6 Units/Floor)",
+    reraId: "RERA Project (Registration Pending Update)",
+    reraUrl: "https://rera.karnataka.gov.in/",
+    description:
+      "An exclusive 36-unit luxury residential sanctuary in Udupi's sought-after Gundibail–Kalsanka corridor. Eminence features spacious 2, 3 & 4 BHK layouts with up to 4 balconies, dual elevators, a mini party hall, dedicated yoga & fitness gym, and a signature top-floor Sports Arena.",
+    image: "/assets/projects/eminence/elevation-front.jpg",
+    gallery: [
+      "/assets/projects/eminence/elevation-front.jpg",
+      "/assets/projects/eminence/elevation-sunset-corner.jpg",
+      "/assets/projects/eminence/elevation-night-corner.jpg",
+    ],
+    floorPlanImage: "/assets/projects/eminence/floorplan-typical.jpg",
+    floorPlans: [
+      {
+        title: "Typical Floor Plan",
+        subtitle: "6 Flats per Floor • 2, 3 & 4 BHK (1,078 – 1,805 sq.ft SBA)",
+        src: "/assets/projects/eminence/floorplan-typical.jpg",
+      },
+      {
+        title: "Flat 1 — 4 BHK (1,805 sq.ft)",
+        subtitle: "Carpet Area: 1,445 sq.ft • Salable Area: 1,805 sq.ft",
+        src: "/assets/projects/eminence/flat-1-plan.jpg",
+      },
+      {
+        title: "Flat 2 — 3 BHK (1,695 sq.ft)",
+        subtitle: "Carpet Area: 1,363 sq.ft • Salable Area: 1,695 sq.ft",
+        src: "/assets/projects/eminence/flat-2-plan.jpg",
+      },
+      {
+        title: "Flat 3 — 2 BHK (1,180 sq.ft)",
+        subtitle: "Carpet Area: 936 sq.ft • Salable Area: 1,180 sq.ft",
+        src: "/assets/projects/eminence/flat-3-plan.jpg",
+      },
+      {
+        title: "Flat 4 — 2 BHK (1,200 sq.ft)",
+        subtitle: "Carpet Area: 947 sq.ft • Salable Area: 1,200 sq.ft",
+        src: "/assets/projects/eminence/flat-4-plan.jpg",
+      },
+      {
+        title: "Flat 5 — 2 BHK (1,078 sq.ft)",
+        subtitle: "Carpet Area: 835 sq.ft • Salable Area: 1,078 sq.ft",
+        src: "/assets/projects/eminence/flat-5-plan.jpg",
+      },
+      {
+        title: "Flat 6 — 3 BHK (1,480 sq.ft)",
+        subtitle: "Carpet Area: 1,182 sq.ft • Salable Area: 1,480 sq.ft",
+        src: "/assets/projects/eminence/flat-6-plan.jpg",
+      },
+    ],
+    unitPlans: [
+      {
+        unit: "Flat 1",
+        config: "4 BHK Luxury",
+        sbaSqFt: "1,805 sq.ft",
+        carpetSqFt: "1,445 sq.ft",
+        balconies: "3–4 Balconies",
+        planImage: "/assets/projects/eminence/flat-1-plan.jpg",
+      },
+      {
+        unit: "Flat 2",
+        config: "3 BHK Grand",
+        sbaSqFt: "1,695 sq.ft",
+        carpetSqFt: "1,363 sq.ft",
+        balconies: "3–4 Balconies",
+        planImage: "/assets/projects/eminence/flat-2-plan.jpg",
+      },
+      {
+        unit: "Flat 6",
+        config: "3 BHK Residence",
+        sbaSqFt: "1,480 sq.ft",
+        carpetSqFt: "1,182 sq.ft",
+        balconies: "3–4 Balconies",
+        planImage: "/assets/projects/eminence/flat-6-plan.jpg",
+      },
+      {
+        unit: "Flat 4",
+        config: "2 BHK Spacious",
+        sbaSqFt: "1,200 sq.ft",
+        carpetSqFt: "947 sq.ft",
+        balconies: "2–3 Balconies",
+        planImage: "/assets/projects/eminence/flat-4-plan.jpg",
+      },
+      {
+        unit: "Flat 3",
+        config: "2 BHK Classic",
+        sbaSqFt: "1,180 sq.ft",
+        carpetSqFt: "936 sq.ft",
+        balconies: "2–3 Balconies",
+        planImage: "/assets/projects/eminence/flat-3-plan.jpg",
+      },
+      {
+        unit: "Flat 5",
+        config: "2 BHK Urban",
+        sbaSqFt: "1,078 sq.ft",
+        carpetSqFt: "835 sq.ft",
+        balconies: "2–3 Balconies",
+        planImage: "/assets/projects/eminence/flat-5-plan.jpg",
+      },
+    ],
+    proximities: [
+      { landmark: "Nearest Bus Stop", distance: "10 Mtrs", category: "Transit & Retail" },
+      { landmark: "Udupi City Bus Stand", distance: "1 Km", category: "Transit & Retail" },
+      { landmark: "D-Mart Supermarket", distance: "1.1 Km", category: "Transit & Retail" },
+      { landmark: "Shri Krishna Matha, Udupi", distance: "1.4 Km", category: "Landmark" },
+      { landmark: "Times Square Mall & Adarsh Hospital", distance: "1.5 – 1.8 Km", category: "Transit & Retail" },
+      { landmark: "City Centre Mall & SLVT Temple", distance: "2 Km", category: "Landmark" },
+      { landmark: "Kadiyali Temple & MGM College", distance: "2.3 – 2.8 Km", category: "Education" },
+      { landmark: "KMC Manipal", distance: "5 Km", category: "Healthcare" },
+      { landmark: "Malpe Beach", distance: "7 Km", category: "Landmark" },
+    ],
+    specifications: SHARED_APARTMENT_SPECS,
+    approvedBanks: APPROVED_BANKING_PARTNERS,
+    architect: "Prime Constructions, Udupi",
+    legalAdvisor: "Vani Rao & Associates, Manipal",
+    features: [
+      "Top-Floor Indoor Sports Arena (Air Hockey, Pool, TT, Trampoline, Mini Golf)",
+      "Mini Party Hall & Dedicated Yoga & Gym Hall",
+      "Dual Passenger Elevators & Ample Covered Parking",
+      "Reticulated Gas Supply & 24-Hour Water Supply",
+      "2–3 Balconies (2 BHK) & 3–4 Balconies (3 & 4 BHK)",
+      "CCTV Surveillance & 24-Hour Security",
+    ],
+    brochureUrl: "/brochures/eminence-brochure.pdf",
+    price: "Bookings Open • Pricing on Request",
+  },
+];
+
+// ─── COMPLETED & DELIVERED LANDMARKS ─────────────────────────────────
+export const COMPLETED_PROPERTIES: Property[] = [
+  {
     id: "riviera",
     name: "Riviera by Onyx",
-    tagline: "Riverfront Residences in Mission Compound",
+    tagline: "1, 2 & 3 BHK Premium Apartments in Mission Compound",
     category: "riverfront",
-    projectPhase: "ongoing",
-    status: "Ongoing",
-    location: "Mission Compound, Chitpady, Udupi, Karnataka",
-    mapQuery: "Mission Compound, Udupi, Karnataka",
-    area: "680 – 1,560 sq.ft SBA",
-    units: "1, 2 & 3 BHK Riverfront Apartments",
-    totalUnits: "28 Scenic Apartments",
-    possession: "Possession by 2027",
-    landParcel: "Mission Compound • 6 Floors",
+    projectPhase: "completed",
+    status: "Completed",
+    location: "Mission Compound (Behind Smart Bazaar), Udupi, Karnataka",
+    mapQuery: "Mission Compound, Chitpady, Udupi, Karnataka",
+    area: "715 – 1,560 sq.ft SBA",
+    units: "1, 2 & 3 BHK Premium Apartments",
+    totalUnits: "28 Residences",
+    possession: "Completed • Delivered",
+    landParcel: "Mission Compound • Stilt + 4 Residential Floors",
     reraId: "PRM/KA/RERA/1273/318/PR/261125/008279",
     reraUrl: "https://rera.karnataka.gov.in/",
     description:
-      "Nestled in the prestigious Mission Compound corridor, Riviera is a 28-unit waterfront apartment development combining tranquil riverine surroundings, sweeping view decks, a rooftop Sports Arena, and walking proximity to Ajjarkad Park and TMA Pai Hospital.",
-    image: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38.jpeg",
+      "Located in Udupi's serene Mission Compound neighborhood behind Smart Bazaar, Riviera is a completed 28-unit apartment landmark featuring 1, 2 & 3 BHK homes with up to 4 balconies, a signature top-floor Sports Arena, yoga & gym hall, and walking-distance access to Ajjarkad Park and TMA Pai Hospital.",
+    image: "/assets/projects/riviera/elevation-day.jpg",
     gallery: [
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38-2.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38-3.jpeg",
+      "/assets/projects/riviera/elevation-day.jpg",
+      "/assets/projects/riviera/elevation-daylight-angle.jpg",
+      "/assets/projects/riviera/elevation-twilight-reverse.jpg",
     ],
-    floorPlanImage: "/assets/plans/riviera-floor-plan.png",
+    floorPlanImage: "/assets/projects/riviera/floorplan-typical.jpg",
+    floorPlans: [
+      {
+        title: "Typical Floor Plan (CAD)",
+        subtitle: "Flats 1–7 per Floor • 1, 2 & 3 BHK (715 – 1,560 sq.ft SBA)",
+        src: "/assets/projects/riviera/floorplan-typical.jpg",
+      },
+    ],
     unitPlans: [
-      { unit: "Unit 1", config: "3 BHK Corner", sbaSqFt: "1,560 sq.ft", balconies: "4 Balconies" },
-      { unit: "Unit 3", config: "3 BHK Residence", sbaSqFt: "1,469 sq.ft", balconies: "3 Balconies" },
-      { unit: "Unit 7", config: "2 BHK Grand", sbaSqFt: "1,297 sq.ft", balconies: "2 Balconies" },
-      { unit: "Unit 4", config: "2 BHK Spacious", sbaSqFt: "1,172 sq.ft", balconies: "2 Balconies" },
-      { unit: "Unit 6", config: "2 BHK Classic", sbaSqFt: "1,095 sq.ft", balconies: "2 Balconies" },
-      { unit: "Unit 2", config: "2 BHK Functional", sbaSqFt: "1,089 sq.ft", balconies: "2 Balconies" },
-      { unit: "Unit 5", config: "1 BHK Suite", sbaSqFt: "680 sq.ft", balconies: "1 Balcony" },
+      { unit: "Flat 1", config: "3 BHK Corner", sbaSqFt: "1,560 sq.ft", balconies: "3–4 Balconies" },
+      { unit: "Flat 3", config: "3 BHK Residence", sbaSqFt: "1,469 sq.ft", balconies: "3–4 Balconies" },
+      { unit: "Flat 7", config: "2 BHK Grand", sbaSqFt: "1,297 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 4", config: "2 BHK Spacious", sbaSqFt: "1,172 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 6", config: "2 BHK Classic", sbaSqFt: "1,133 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 2", config: "2 BHK Functional", sbaSqFt: "1,089 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 5", config: "1 BHK Suite", sbaSqFt: "715 sq.ft", balconies: "1 Balcony" },
     ],
     proximities: [
       { landmark: "CSI Jubilee Church & Basel Church", distance: "250 – 400 Mtrs", category: "Landmark" },
@@ -239,564 +443,324 @@ export const ACTIVE_PROPERTIES: Property[] = [
     architect: "Prime Constructions, Udupi",
     legalAdvisor: "Vani Rao & Associates, Manipal",
     features: [
-      "Top-Floor Sports Arena (Air Hockey, Pool, TT, Foosball, Trampoline)",
+      "Top-Floor Sports Arena (Air Hockey, Pool, TT, Foosball, Trampoline, Mini Golf)",
       "Dedicated Yoga & Fitness Gym Hall",
       "Reticulated Gas Supply & 24-Hr Water",
       "Walking Distance to TMA Pai Hospital & Ajjarkad Park",
       "CREDAI Udupi Member Development",
     ],
-    brochureUrl:
-      "https://img1.wsimg.com/blobby/go/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/Brochure-2.pdf",
-    price: "Inquire for Availability",
+    brochureUrl: "/brochures/riviera-brochure.pdf",
+    price: "Completed Landmark",
   },
-  {
-    id: "onyx-azure",
-    name: "Onyx Azure Heights",
-    tagline: "14-Storey Coastal Sky Tower with Panoramic Ocean Terraces",
-    category: "tower",
-    projectPhase: "ongoing",
-    status: "Ongoing",
-    location: "Brahmagiri Heights, Udupi, Karnataka",
-    mapQuery: "Brahmagiri, Udupi, Karnataka",
-    area: "1,650 – 2,850 sq.ft SBA",
-    units: "3 & 4 BHK Sky Apartments",
-    totalUnits: "48 Luxury High-Rise Flats",
-    possession: "Possession 2028",
-    landParcel: "Brahmagiri • 14 Floors",
-    reraId: "PRM/KA/RERA/1273/318/PR/190528/009142",
-    reraUrl: "https://rera.karnataka.gov.in/",
-    description:
-      "Rising 14 storeys above the coastal palm ridge, Onyx Azure Heights represents contemporary high-rise excellence. Features champagne bronze architectural louvers, floor-to-ceiling glass balconies, an infinity sky deck, and sweeping sunset panoramas.",
-    image: "/assets/estates/onyx_azure_heights.jpg",
-    gallery: [
-      "/assets/estates/onyx_azure_heights.jpg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/2.jpeg",
-    ],
-    features: [
-      "14-Storey Monumental Tower Architecture",
-      "Infinity Rooftop Sky Deck with Sunset Views",
-      "Double-Height Glass Entrance Lobby",
-      "Private Elevators & High-Speed Lifts",
-      "Integrated EV Charging Bays",
-    ],
-    price: "Inquire for Availability",
-  },
-  {
-    id: "onyx-meridian",
-    name: "Onyx Meridian Towers",
-    tagline: "12-Storey Landmark with Fluted Limestone & Cantilever Sky Gardens",
-    category: "tower",
-    projectPhase: "ongoing",
-    status: "Ongoing",
-    location: "Manipal Greens Corridor, Karnataka",
-    mapQuery: "Manipal, Karnataka",
-    area: "1,520 – 2,650 sq.ft SBA",
-    units: "3 & 4 BHK Executive Suites",
-    totalUnits: "54 High-Rise Residences",
-    possession: "Possession 2028",
-    landParcel: "Manipal Corridor • 12 Floors",
-    reraId: "PRM/KA/RERA/1273/318/PR/210828/009385",
-    reraUrl: "https://rera.karnataka.gov.in/",
-    description:
-      "A 12-storey architectural statement featuring fluted warm limestone facades, vertical cantilever sky gardens, glass-wrapped living chambers, and an illuminated motor court with reflective fountain pools in the heart of Manipal.",
-    image: "/assets/estates/onyx_meridian_towers.jpg",
-    gallery: [
-      "/assets/estates/onyx_meridian_towers.jpg",
-      "/assets/estates/onyx_celestia_sky_residences.jpg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/3.jpeg",
-    ],
-    features: [
-      "Integrated Cascading Vertical Sky Gardens",
-      "Reflective Fountain Plaza & Motor Court",
-      "Smart-Home Integrated Climate Systems",
-      "24/7 Concierge & Executive Business Lounge",
-      "Full Seismic-Resistant RCC Engineering",
-    ],
-    price: "Pricing on Request",
-  },
-  {
-    id: "onyx-riverview",
-    name: "Onyx Riverview Atrium",
-    tagline: "10-Storey Curvilinear Riverfront Residences & Promenade",
-    category: "riverfront",
-    projectPhase: "ongoing",
-    status: "Ongoing",
-    location: "Kallianpur Waterfront, Udupi, Karnataka",
-    mapQuery: "Kallianpur, Udupi, Karnataka",
-    area: "1,420 – 2,400 sq.ft SBA",
-    units: "2 & 3 BHK Riverfront Flats",
-    totalUnits: "40 Waterfront Residences",
-    possession: "Possession 2027",
-    landParcel: "Kallianpur Waterfront • 10 Floors",
-    reraId: "PRM/KA/RERA/1273/318/PR/241027/009614",
-    reraUrl: "https://rera.karnataka.gov.in/",
-    description:
-      "An organic 10-storey curvilinear waterfront tower featuring sweeping wave-pattern balconies with glowing infinity LED ribbons. Sits directly upon an illuminated palm riverfront promenade overlooking coastal river waters.",
-    image: "/assets/estates/onyx_riverview_atrium.jpg",
-    gallery: [
-      "/assets/estates/onyx_riverview_atrium.jpg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38-2.jpeg",
-    ],
-    features: [
-      "10-Storey Curvilinear Wave Architecture",
-      "Direct Private Waterfront Boardwalk Access",
-      "Glowing Infinity LED Cove Balconies",
-      "Panoramic Floor-to-Ceiling Thermal Glass",
-      "Deep Rainwater Recharge System",
-    ],
-    price: "Inquire for Availability",
-  },
-  {
-    id: "onyx-celestia",
-    name: "Onyx Celestia Sky Residences",
-    tagline: "16-Storey Ultra-Luxury High-Rise with Crown Glass Penthouses",
-    category: "tower",
-    projectPhase: "ongoing",
-    status: "Newly Launched",
-    location: "Ambalpady Ridge, Udupi, Karnataka",
-    mapQuery: "Ambalpady, Udupi, Karnataka",
-    area: "1,850 – 3,400 sq.ft SBA",
-    units: "3 & 4 BHK Sky Penthouses",
-    totalUnits: "36 Crown Residences",
-    possession: "Possession 2029",
-    landParcel: "Ambalpady Ridge • 16 Floors",
-    reraId: "PRM/KA/RERA/1273/318/PR/110129/009840",
-    reraUrl: "https://rera.karnataka.gov.in/",
-    description:
-      "A monumental 16-storey ultra-luxury residential skyscraper commanding 360-degree views of the Arabian Sea and Western Ghats. Boasts double-height crown sky penthouses, illuminated bronze mullions, and private cantilevered deck lounges.",
-    image: "/assets/estates/onyx_celestia_sky_residences.jpg",
-    gallery: [
-      "/assets/estates/onyx_celestia_sky_residences.jpg",
-      "/assets/estates/onyx_azure_heights.jpg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg",
-    ],
-    features: [
-      "16-Storey Monumental Luxury Skyscraper",
-      "Double-Height Crown Glass Penthouses",
-      "Grand Motor Court with Water Choreography",
-      "Private Residents Sky Club & Temperature-Controlled Pool",
-      "Advanced 3-Tier Security & Biometric Access",
-    ],
-    price: "Pricing on Request",
-  },
-  {
-    id: "onyx-palm-vista",
-    name: "Onyx Palm Vista Towers",
-    tagline: "10-Storey Coastal Residences Amidst Verdant Palm Groves",
-    category: "tower",
-    projectPhase: "ongoing",
-    status: "Ongoing",
-    location: "Kinnimulky Coastal Corridor, Udupi, Karnataka",
-    mapQuery: "Kinnimulky, Udupi, Karnataka",
-    area: "1,350 – 2,150 sq.ft SBA",
-    units: "2 & 3 BHK Modern Living",
-    totalUnits: "40 Coastal Apartments",
-    possession: "Possession 2027",
-    landParcel: "Kinnimulky • 10 Floors",
-    reraId: "PRM/KA/RERA/1273/318/PR/140727/008892",
-    reraUrl: "https://rera.karnataka.gov.in/",
-    description:
-      "Crafted with warm sand-toned textured concrete and undulating glass balustrades, Onyx Palm Vista rises 10 storeys amidst lush coastal palms with an open stilt entrance lobby and private pool deck.",
-    image: "/assets/estates/onyx_palm_vista_towers.jpg",
-    gallery: [
-      "/assets/estates/onyx_palm_vista_towers.jpg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/2.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/3.jpeg",
-    ],
-    features: [
-      "10-Storey Sand-Toned Architectural Concrete",
-      "Undulating Corner Glass Balconies",
-      "Ground-Level Resort Swimming Pool & Deck",
-      "Cross-Ventilated Vastu Architectural Planning",
-      "Private Covered Basement Parking",
-    ],
-    price: "Inquire for Availability",
-  },
-  {
-    id: "riviera-suites",
-    name: "Riviera Waterfront Suites",
-    tagline: "Signature Riverside Wing Overlooking Mangrove Estuaries",
-    category: "riverfront",
-    projectPhase: "ongoing",
-    status: "Ongoing",
-    location: "Mission Compound Waterfront, Udupi, Karnataka",
-    mapQuery: "Mission Compound, Udupi, Karnataka",
-    area: "1,200 – 1,880 sq.ft SBA",
-    units: "2 & 3 BHK Riverfront Suites",
-    totalUnits: "24 Exclusive Suites",
-    possession: "Possession 2027",
-    landParcel: "Mission Compound • Waterfront Wing",
-    reraId: "PRM/KA/RERA/1273/318/PR/261125/008280",
-    reraUrl: "https://rera.karnataka.gov.in/",
-    description:
-      "The dedicated riverfront wing of the Riviera development. Oriented towards morning breezes and twilight reflections across Udupi's calm water corridors, offering private sunrise breakfast decks.",
-    image: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38-2.jpeg",
-    gallery: [
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38-2.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38-3.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38.jpeg",
-    ],
-    features: [
-      "Unobstructed Riverine Sunrise Balconies",
-      "Acoustic Double Glazing for Absolute Serenity",
-      "Direct Promenade & Jogging Track Access",
-      "Dedicated EV Charging Points",
-      "Exclusive Rooftop Solarium Lounge",
-    ],
-    price: "Inquire for Availability",
-  },
-];
-
-// ─── COMPLETED SIGNATURE APARTMENTS & SUITES ─────────────────────────
-export const SATTVA_PROPERTIES: Property[] = [
   {
     id: "sattva-1",
     name: "A.R. Sattva by Onyx",
-    tagline: "Timeless Heritage Apartment Landmark Crafted with Modern Purity",
-    category: "suite",
-    projectPhase: "completed",
-    status: "Sold",
-    location: "Alevoor Corridor, Udupi, Karnataka",
-    mapQuery: "Udupi, Karnataka",
-    area: "1,950 – 2,900 sq.ft",
-    units: "3 BHK Premium Apartments",
-    totalUnits: "32 Completed Units",
-    possession: "Delivered",
-    landParcel: "Urban Prime • 5 Floors",
-    reraId: "Completed • Delivered",
-    description:
-      "A testament to structural honesty and serene simplicity. A.R. Sattva harmonizes coastal Karnataka's ventilation principles with high-end European fittings, expansive balconies, and Vastu-compliant spatial planning.",
-    image: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202024-04-25%20at%201.17.26%20PM.jpeg",
-    gallery: [
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202024-04-25%20at%201.17.26%20PM.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/2.jpeg",
-    ],
-    features: [
-      "Vastu-Compliant Master Orientation",
-      "Acoustic Glass Windows & Thermal Insulation",
-      "Deep Rainwater Harvesting Integration",
-      "Designer Kitchens with Granite Slabs",
-    ],
-    price: "Sold Out / Resale Inquiries",
-  },
-  {
-    id: "sattva-2",
-    name: "A.R. Sattva — Courtyard Wing",
-    tagline: "Natural Light. Pure Form. Coastal Calm.",
-    category: "suite",
-    projectPhase: "completed",
-    status: "Sold",
-    location: "Alevoor Corridor, Udupi, Karnataka",
-    mapQuery: "Udupi, Karnataka",
-    area: "2,100 sq.ft",
-    units: "3 BHK Corner Flats",
-    totalUnits: "16 Completed Suites",
-    possession: "Delivered",
-    landParcel: "Urban Prime • East Wing",
-    reraId: "Completed • Delivered",
-    description:
-      "Part of the Sattva collection — a curated series of homes where every proportion, material, and threshold reflects a deep philosophy of simplicity and permanence.",
-    image: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/2.jpeg",
-    gallery: ["https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/2.jpeg", "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/3.jpeg"],
-    features: [
-      "Open Courtyard Architecture",
-      "High Ceilings with Clerestory Glazing",
-      "Thermally Efficient Cavity Walls",
-    ],
-    price: "Sold",
-  },
-  {
-    id: "sattva-3",
-    name: "A.R. Sattva — Teak Atrium",
-    tagline: "Where Restraint Becomes Grandeur",
-    category: "suite",
-    projectPhase: "completed",
-    status: "Sold",
-    location: "Alevoor Corridor, Udupi, Karnataka",
-    mapQuery: "Udupi, Karnataka",
-    area: "2,250 sq.ft",
-    units: "3 BHK Atelier Flats",
-    totalUnits: "12 Completed Suites",
-    possession: "Delivered",
-    landParcel: "Urban Prime • West Wing",
-    reraId: "Completed • Delivered",
-    description:
-      "The third in the Sattva signature series. Understated materials — terracotta, pale stone, lacquered teak — create an apartment home that reveals its luxury upon close inspection.",
-    image: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/3.jpeg",
-    gallery: ["https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/3.jpeg", "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg"],
-    features: [
-      "Lacquered Teak Joinery",
-      "Concealed LED Architectural Lighting",
-      "Terracotta Facade Heat Shields",
-    ],
-    price: "Sold",
-  },
-  {
-    id: "onyx-grandview",
-    name: "Onyx Grandview Residences",
-    tagline: "Grand Multi-Storey Residential Complex at Bannanje Circle",
+    tagline: "Your Gateway to Tranquility — Near Sri Krishna Temple",
     category: "suite",
     projectPhase: "completed",
     status: "Completed",
-    location: "Bannanje Circle, Udupi, Karnataka",
-    mapQuery: "Bannanje, Udupi, Karnataka",
-    area: "1,750 – 2,450 sq.ft",
-    units: "3 BHK Premium Suites",
-    totalUnits: "24 Completed Units",
-    possession: "Delivered",
-    landParcel: "Bannanje Prime • 5 Floors",
+    location: "Near Vidyodaya Public School (500m to Sri Krishna Temple), Udupi, Karnataka",
+    mapQuery: "Vidyodaya Public School, Udupi, Karnataka",
+    area: "1,072 – 1,555 sq.ft SBA",
+    units: "2 & 3 BHK Tranquil Apartments",
+    totalUnits: "24 Residences (Stilt + 4 Floors)",
+    possession: "Completed • Delivered 2025",
+    landParcel: "Udupi Temple Corridor • Stilt + 4 Floors (6 Units/Floor)",
     reraId: "Completed • Delivered",
     description:
-      "A completed monumental multi-storey residential building at Bannanje Circle. Delivers expansive 3 BHK suites with private utility yards and dedicated covered stilt parking.",
-    image: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg",
-    gallery: ["https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg", "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/2.jpeg"],
-    features: [
-      "Central Urban Connectivity",
-      "Generous Balcony Proportions",
-      "Full Generator Power Backup",
-      "24-Hour Pressurized Water Supply",
-    ],
-    price: "Completed • Delivered",
-  },
-  {
-    id: "onyx-zenith",
-    name: "Onyx Zenith Towers",
-    tagline: "Modern High-Rise Apartment Living with Engineered Rigor",
-    category: "tower",
-    projectPhase: "completed",
-    status: "Completed",
-    location: "Diana Circle, Udupi, Karnataka",
-    mapQuery: "Diana Circle, Udupi, Karnataka",
-    area: "1,480 – 2,200 sq.ft",
-    units: "2 & 3 BHK Urban Residences",
-    totalUnits: "36 Completed Units",
-    possession: "Delivered",
-    landParcel: "Diana Circle • 7 Floors",
-    reraId: "Completed • Delivered",
-    description:
-      "Engineered for urban professionals and families, Onyx Zenith Towers stands 7 storeys tall with clean structural lines, modern passenger lifts, and acoustic sound insulation.",
-    image: "/assets/estates/onyx_azure_heights.jpg",
+      "A serene 24-unit completed apartment enclave just 500 meters from Udupi Sri Krishna Temple and Vidyodaya Public School. A.R. Sattva pairs Vaastu-compliant 2 & 3 BHK residences with minimum 2 balconies per flat, landscaped walking tracks, a badminton court, gym & yoga hall, and a community mini party hall.",
+    image: "/assets/projects/sattva/elevation-1.jpg",
     gallery: [
-      "/assets/estates/onyx_azure_heights.jpg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/3.jpeg",
+      "/assets/projects/sattva/elevation-1.jpg",
+      "/assets/projects/sattva/elevation-2.jpg",
     ],
+    floorPlanImage: "/assets/projects/sattva/floorplan-typical.jpg",
+    floorPlans: [
+      {
+        title: "Typical Floor Plan",
+        subtitle: "6 Flats per Floor • 2 & 3 BHK (1,072 – 1,555 sq.ft SBA)",
+        src: "/assets/projects/sattva/floorplan-typical.jpg",
+      },
+      {
+        title: "3D Plans: Flat 1 (3 BHK) & Flat 2 (2 BHK)",
+        subtitle: "Flat 1: 1,555 sq.ft • Flat 2: 1,205 sq.ft",
+        src: "/assets/projects/sattva/unit-plans-1-2.jpg",
+      },
+      {
+        title: "3D Plans: Flat 3 (2 BHK) & Flat 4 (2 BHK)",
+        subtitle: "Flat 3: 1,260 sq.ft • Flat 4: 1,072 sq.ft",
+        src: "/assets/projects/sattva/unit-plans-3-4.jpg",
+      },
+      {
+        title: "3D Plans: Flat 5 (2 BHK) & Flat 6 (2 BHK)",
+        subtitle: "Flat 5: 1,130 sq.ft • Flat 6: 1,137 sq.ft",
+        src: "/assets/projects/sattva/unit-plans-5-6.jpg",
+      },
+    ],
+    unitPlans: [
+      {
+        unit: "Flat 1",
+        config: "3 BHK Grand",
+        sbaSqFt: "1,555 sq.ft",
+        balconies: "2+ Balconies",
+        planImage: "/assets/projects/sattva/unit-plans-1-2.jpg",
+      },
+      {
+        unit: "Flat 3",
+        config: "2 BHK Spacious",
+        sbaSqFt: "1,260 sq.ft",
+        balconies: "2 Balconies",
+        planImage: "/assets/projects/sattva/unit-plans-3-4.jpg",
+      },
+      {
+        unit: "Flat 2",
+        config: "2 BHK Classic",
+        sbaSqFt: "1,205 sq.ft",
+        balconies: "2 Balconies",
+        planImage: "/assets/projects/sattva/unit-plans-1-2.jpg",
+      },
+      {
+        unit: "Flat 6",
+        config: "2 BHK Courtyard",
+        sbaSqFt: "1,137 sq.ft",
+        balconies: "2 Balconies",
+        planImage: "/assets/projects/sattva/unit-plans-5-6.jpg",
+      },
+      {
+        unit: "Flat 5",
+        config: "2 BHK Urban",
+        sbaSqFt: "1,130 sq.ft",
+        balconies: "2 Balconies",
+        planImage: "/assets/projects/sattva/unit-plans-5-6.jpg",
+      },
+      {
+        unit: "Flat 4",
+        config: "2 BHK Compact",
+        sbaSqFt: "1,072 sq.ft",
+        balconies: "2 Balconies",
+        planImage: "/assets/projects/sattva/unit-plans-3-4.jpg",
+      },
+    ],
+    proximities: [
+      { landmark: "Vidyodaya Public School", distance: "300 Mtrs", category: "Education" },
+      { landmark: "Udupi Sri Krishna Temple", distance: "500 Mtrs", category: "Landmark" },
+      { landmark: "Udupi Central Bazaar & Markets", distance: "600 Mtrs", category: "Transit & Retail" },
+      { landmark: "District Healthcare & City Hospital", distance: "1.2 Km", category: "Healthcare" },
+      { landmark: "KMC & MIT Manipal", distance: "5.5 Km", category: "Education" },
+    ],
+    specifications: SATTVA_APARTMENT_SPECS,
+    approvedBanks: APPROVED_BANKING_PARTNERS,
     features: [
-      "7-Storey Urban High-Rise Design",
-      "High-Speed Automatic Passenger Lifts",
-      "Intercom Security & CCTV Surveillance",
-      "Rooftop Community Gathering Pavilion",
+      "Badminton Court, Garden & Landscaped Walking Tracks",
+      "Gym / Yoga Hall, Children's Play Area & Citizen's Corner",
+      "Mini Party Hall for Family & Festival Gatherings",
+      "Minimum 2 Balconies in Every Apartment",
+      "24-Hr Power Backup, Water Supply, STP & CCTV Cameras",
     ],
-    price: "Completed • Delivered",
-  },
-  {
-    id: "onyx-horizon",
-    name: "Onyx Horizon Promenade",
-    tagline: "Coastal Promenade Apartments with Sea-Breeze Architecture",
-    category: "riverfront",
-    projectPhase: "completed",
-    status: "Completed",
-    location: "Malpe Promenade, Udupi, Karnataka",
-    mapQuery: "Malpe, Udupi, Karnataka",
-    area: "1,600 – 2,500 sq.ft",
-    units: "3 & 4 BHK Coastal Flats",
-    totalUnits: "20 Completed Units",
-    possession: "Delivered",
-    landParcel: "Malpe Promenade • 5 Floors",
-    reraId: "Completed • Delivered",
-    description:
-      "A prestigious completed coastal apartment development near the Malpe waterfront promenade, featuring deep shaded verandas and weather-resistant marine-grade architectural finishes.",
-    image: "/assets/estates/onyx_riverview_atrium.jpg",
-    gallery: [
-      "/assets/estates/onyx_riverview_atrium.jpg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38.jpeg",
-    ],
-    features: [
-      "Direct Coastal Sea-Breeze Cross Ventilation",
-      "Marine-Grade Exterior Coatings",
-      "Deep Sun-Shaded Private Verandas",
-      "Dedicated Landscaped Ground Courtyard",
-    ],
-    price: "Completed • Delivered",
-  },
-  {
-    id: "onyx-solitaire",
-    name: "Onyx Solitaire Towers",
-    tagline: "Hilltop Architectural Apartments with Elevated Vistas",
-    category: "suite",
-    projectPhase: "completed",
-    status: "Completed",
-    location: "Indrali Hilltop, Udupi, Karnataka",
-    mapQuery: "Indrali, Udupi, Karnataka",
-    area: "1,550 – 2,300 sq.ft",
-    units: "2 & 3 BHK Luxury Suites",
-    totalUnits: "28 Completed Units",
-    possession: "Delivered",
-    landParcel: "Indrali Hill • 6 Floors",
-    reraId: "Completed • Delivered",
-    description:
-      "Situated upon the elevated ridge of Indrali, Onyx Solitaire delivers peaceful hilltop living with unobstructed valley vistas, high ceilings, and premium imported sanitary ware.",
-    image: "/assets/estates/onyx_meridian_towers.jpg",
-    gallery: [
-      "/assets/estates/onyx_meridian_towers.jpg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/2.jpeg",
-    ],
-    features: [
-      "Elevated Ridge Topography & Panoramic Views",
-      "Premium Imported Vitrified Tiles & Fittings",
-      "Rainwater Recharge & Eco-Conscious Lighting",
-      "Covered Stilt & Open Guest Parking",
-    ],
-    price: "Completed • Delivered",
-  },
-  {
-    id: "onyx-royale",
-    name: "Onyx Royale Residences",
-    tagline: "Completed Monumental Apartment Tower in Court Road Corridor",
-    category: "tower",
-    projectPhase: "completed",
-    status: "Completed",
-    location: "Court Back Road, Udupi, Karnataka",
-    mapQuery: "Court Road, Udupi, Karnataka",
-    area: "1,800 – 2,750 sq.ft",
-    units: "3 & 4 BHK Royal Residences",
-    totalUnits: "32 Completed Units",
-    possession: "Delivered",
-    landParcel: "Court Road • 7 Floors",
-    reraId: "Completed • Delivered",
-    description:
-      "A completed 7-storey luxury apartment residence featuring a grand double-height entrance reception, granite-clad public corridors, and spacious family room layouts.",
-    image: "/assets/estates/onyx_celestia_sky_residences.jpg",
-    gallery: [
-      "/assets/estates/onyx_celestia_sky_residences.jpg",
-      "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg",
-    ],
-    features: [
-      "Grand Double-Height Entrance Reception",
-      "Granite & Italian Marble Public Corridors",
-      "Top-Tier Acoustic Insulation Between Floors",
-      "Round-the-Clock Dedicated Concierge & Maintenance",
-    ],
-    price: "Completed • Delivered",
+    brochureUrl: "/brochures/sattva-brochure.pdf",
+    price: "Delivered Landmark",
   },
 ];
 
-// ─── COMBINED PORTFOLIO (16 All-Apartment Developments) ──────────────
+// ─── PRE-LAUNCH HORIZON DEVELOPMENTS ─────────────────────────────────
+export const PRE_LAUNCH_PROPERTIES: Property[] = [
+  {
+    id: "aura",
+    name: "Aura by Onyx",
+    tagline: "Modern 1, 2 & 3 BHK Apartments in Kakkunje",
+    category: "tower",
+    projectPhase: "pre-launch",
+    status: "Pre-Launch",
+    location: "Kakkunje, Udupi, Karnataka",
+    mapQuery: "Kakkunje, Udupi, Karnataka",
+    area: "668 – 1,591 sq.ft SBA",
+    units: "1, 2 & 3 BHK Contemporary Apartments",
+    totalUnits: "48 Residences (4 Floors + Stilt Parking)",
+    possession: "Launching Soon",
+    landParcel: "Kakkunje • 53,152 sq.ft Total Built-Up (13,288 sq.ft × 4 Floors)",
+    reraId: "Pre-Launch (Sanctioning)",
+    description:
+      "An upcoming 48-unit residential community in Kakkunje, Udupi designed around stilt-level parking, dual passenger lifts, and open-to-sky ventilation lightwells. Aura brings thoughtfully proportioned 1, 2 & 3 BHK homes (668 to 1,591 sq.ft SBA) crafted for natural cross-ventilation and coastal light.",
+    image: "/assets/projects/aura/elevation-twilight.jpg",
+    gallery: [
+      "/assets/projects/aura/elevation-twilight.jpg",
+      "/assets/projects/aura/elevation-day.jpg",
+    ],
+    floorPlanImage: "/assets/projects/aura/floorplan-typical.jpg",
+    floorPlans: [
+      {
+        title: "Kakkunje Typical Floor Plan (CAD)",
+        subtitle: "Flats 1–12 per Floor • 13,288 sq.ft × 4 Floors = 53,152 sq.ft",
+        src: "/assets/projects/aura/floorplan-typical.jpg",
+      },
+    ],
+    unitPlans: [
+      { unit: "Flat 1", config: "3 BHK Corner", sbaSqFt: "1,591 sq.ft", balconies: "3 Balconies" },
+      { unit: "Flat 2", config: "3 BHK North-East", sbaSqFt: "1,579 sq.ft", balconies: "3 Balconies" },
+      { unit: "Flat 5", config: "2 BHK Grand", sbaSqFt: "1,116 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 4", config: "2 BHK Spacious", sbaSqFt: "1,115 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 6", config: "2 BHK Corner", sbaSqFt: "1,081 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 8", config: "2 BHK Courtyard", sbaSqFt: "1,059 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 9", config: "2 BHK West", sbaSqFt: "1,035 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 3", config: "2 BHK Classic", sbaSqFt: "1,027 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 10", config: "2 BHK Comfort", sbaSqFt: "1,026 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 11", config: "2 BHK Functional", sbaSqFt: "1,011 sq.ft", balconies: "2 Balconies" },
+      { unit: "Flat 7", config: "2 BHK Smart", sbaSqFt: "980 sq.ft", balconies: "1 Balcony" },
+      { unit: "Flat 12", config: "1 BHK Residence", sbaSqFt: "668 sq.ft", balconies: "1 Balcony" },
+    ],
+    specifications: SHARED_APARTMENT_SPECS,
+    approvedBanks: APPROVED_BANKING_PARTNERS,
+    architect: "Prime Constructions, Udupi",
+    legalAdvisor: "Vani Rao & Associates, Manipal",
+    features: [
+      "48 Residences Across 4 Planned Floors + Stilt Floor Parking",
+      "Dual Passenger Elevators (6'6\" × 6'6\") & Wide Corridors",
+      "Open-to-Sky Ventilation Shafts for Cross-Breezes",
+      "Flexible 1, 2 & 3 BHK Typologies from 668 to 1,591 sq.ft",
+    ],
+    brochureUrl: "/brochures/aura-floor-plan.pdf",
+    price: "Pre-Launch Priority Registry",
+  },
+];
+
+// Backward-compatible export alias for Completed / Sattva imports if any
+export const SATTVA_PROPERTIES: Property[] = [...COMPLETED_PROPERTIES];
+
+// ─── COMBINED PORTFOLIO (5 Real Onyx Developments) ───────────────────
 export const ALL_PORTFOLIO: Property[] = [
   ...ACTIVE_PROPERTIES,
-  ...SATTVA_PROPERTIES,
+  ...COMPLETED_PROPERTIES,
+  ...PRE_LAUNCH_PROPERTIES,
 ];
 
-// ─── CURATED MASTERPIECES (6 Flagship High-Rises for Homepage) ───────
-export const CURATED_MASTERPIECES: Property[] = [
-  ALL_PORTFOLIO[0], // Opulence by Onyx
-  ALL_PORTFOLIO[1], // Riviera by Onyx
-  ALL_PORTFOLIO[2], // Onyx Azure Heights
-  ALL_PORTFOLIO[3], // Onyx Meridian Towers
-  ALL_PORTFOLIO[4], // Onyx Riverview Atrium
-  ALL_PORTFOLIO[5], // Onyx Celestia Sky Residences
-];
+export const CURATED_MASTERPIECES: Property[] = [...ALL_PORTFOLIO];
+export const PROPERTIES: Property[] = [...ALL_PORTFOLIO];
 
-// ─── ALL PROPERTIES for slider ───────────────────────────────────────
-export const PROPERTIES: Property[] = [...CURATED_MASTERPIECES];
-
-// ─── CURATED ARCHITECTURAL GALLERY PHOTOGRAPHS (100% Apartments) ─────
+// ─── CURATED ARCHITECTURAL GALLERY PLATES ────────────────────────────
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: "gal-opulence-1",
-    title: "Opulence — 7-Storey Architectural Dusk Perspective",
+    id: "gal-opulence-day",
+    title: "Opulence — Sunset Facade & Sculpted Balconies",
     project: "Opulence by Onyx",
     projectId: "opulence",
     category: "Luxury Towers",
     location: "Kunjibettu, Udupi",
-    src: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/1.jpeg",
+    src: "/assets/projects/opulence/elevation-day.jpg",
     aspect: "wide",
   },
   {
-    id: "gal-riviera-1",
-    title: "Riviera — Riverfront Mission Compound Facade",
+    id: "gal-opulence-night",
+    title: "Opulence — Illuminated Front Elevation",
+    project: "Opulence by Onyx",
+    projectId: "opulence",
+    category: "Luxury Towers",
+    location: "Kunjibettu, Udupi",
+    src: "/assets/projects/opulence/elevation-night-front.jpg",
+    aspect: "landscape",
+  },
+  {
+    id: "gal-eminence-front",
+    title: "Eminence — Architectural Night Symmetry",
+    project: "Eminence by Onyx",
+    projectId: "eminence",
+    category: "Luxury Towers",
+    location: "Gundibail–Kalsanka, Udupi",
+    src: "/assets/projects/eminence/elevation-front.jpg",
+    aspect: "portrait",
+  },
+  {
+    id: "gal-eminence-sunset",
+    title: "Eminence — Golden Hour Corner Elevation",
+    project: "Eminence by Onyx",
+    projectId: "eminence",
+    category: "Luxury Towers",
+    location: "Gundibail–Kalsanka, Udupi",
+    src: "/assets/projects/eminence/elevation-sunset-corner.jpg",
+    aspect: "landscape",
+  },
+  {
+    id: "gal-eminence-night",
+    title: "Eminence — Illuminated Corner & Courtyard Wall",
+    project: "Eminence by Onyx",
+    projectId: "eminence",
+    category: "Luxury Towers",
+    location: "Gundibail–Kalsanka, Udupi",
+    src: "/assets/projects/eminence/elevation-night-corner.jpg",
+    aspect: "landscape",
+  },
+  {
+    id: "gal-riviera-day",
+    title: "Riviera — Mission Compound Warm Timber & Earth Facade",
     project: "Riviera by Onyx",
     projectId: "riviera",
     category: "Riverfront Residences",
     location: "Mission Compound, Udupi",
-    src: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38.jpeg",
+    src: "/assets/projects/riviera/elevation-day.jpg",
+    aspect: "wide",
+  },
+  {
+    id: "gal-riviera-angle",
+    title: "Riviera — Cantilevered Verandah Bays",
+    project: "Riviera by Onyx",
+    projectId: "riviera",
+    category: "Riverfront Residences",
+    location: "Mission Compound, Udupi",
+    src: "/assets/projects/riviera/elevation-daylight-angle.jpg",
     aspect: "landscape",
   },
   {
-    id: "gal-azure-1",
-    title: "Onyx Azure Heights — 14-Storey Coastal Sky Tower",
-    project: "Onyx Azure Heights",
-    projectId: "onyx-azure",
-    category: "Luxury Towers",
-    location: "Brahmagiri Heights, Udupi",
-    src: "/assets/estates/onyx_azure_heights.jpg",
-    aspect: "portrait",
-  },
-  {
-    id: "gal-meridian-1",
-    title: "Onyx Meridian — Fluted Limestone & Sky Gardens",
-    project: "Onyx Meridian Towers",
-    projectId: "onyx-meridian",
-    category: "Luxury Towers",
-    location: "Manipal Greens Corridor",
-    src: "/assets/estates/onyx_meridian_towers.jpg",
-    aspect: "portrait",
-  },
-  {
-    id: "gal-celestia-1",
-    title: "Onyx Celestia — 16-Storey Crown Sky Penthouses",
-    project: "Onyx Celestia Sky Residences",
-    projectId: "onyx-celestia",
-    category: "Luxury Towers",
-    location: "Ambalpady Ridge, Udupi",
-    src: "/assets/estates/onyx_celestia_sky_residences.jpg",
-    aspect: "portrait",
-  },
-  {
-    id: "gal-riverview-1",
-    title: "Onyx Riverview — Water Reflections & Promenade",
-    project: "Onyx Riverview Atrium",
-    projectId: "onyx-riverview",
+    id: "gal-riviera-twilight",
+    title: "Riviera — Dusk Lighting Study",
+    project: "Riviera by Onyx",
+    projectId: "riviera",
     category: "Riverfront Residences",
-    location: "Kallianpur Waterfront",
-    src: "/assets/estates/onyx_riverview_atrium.jpg",
-    aspect: "portrait",
-  },
-  {
-    id: "gal-palm-1",
-    title: "Onyx Palm Vista — Undulating Coastal Balconies",
-    project: "Onyx Palm Vista Towers",
-    projectId: "onyx-palm-vista",
-    category: "Luxury Towers",
-    location: "Kinnimulky, Udupi",
-    src: "/assets/estates/onyx_palm_vista_towers.jpg",
-    aspect: "portrait",
+    location: "Mission Compound, Udupi",
+    src: "/assets/projects/riviera/elevation-twilight-reverse.jpg",
+    aspect: "landscape",
   },
   {
     id: "gal-sattva-1",
-    title: "A.R. Sattva — Completed Heritage Apartment Landmark",
+    title: "A.R. Sattva — Brick & Graphite Heritage Exterior",
     project: "A.R. Sattva by Onyx",
     projectId: "sattva-1",
     category: "Signature Suites",
-    location: "Alevoor Corridor, Udupi",
-    src: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202024-04-25%20at%201.17.26%20PM.jpeg",
+    location: "Near Vidyodaya School, Udupi",
+    src: "/assets/projects/sattva/elevation-1.jpg",
     aspect: "landscape",
   },
   {
-    id: "gal-riviera-2",
-    title: "Riviera — Sunset Waterfront Wing",
-    project: "Riviera by Onyx",
-    projectId: "riviera",
-    category: "Riverfront Residences",
-    location: "Mission Compound, Udupi",
-    src: "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/WhatsApp%20Image%202025-07-08%20at%2008.08.38-2.jpeg",
+    id: "gal-sattva-2",
+    title: "A.R. Sattva — East Courtyard Elevation",
+    project: "A.R. Sattva by Onyx",
+    projectId: "sattva-1",
+    category: "Signature Suites",
+    location: "Near Vidyodaya School, Udupi",
+    src: "/assets/projects/sattva/elevation-2.jpg",
+    aspect: "landscape",
+  },
+  {
+    id: "gal-aura-twilight",
+    title: "Aura — Pre-Launch Twilight Facade",
+    project: "Aura by Onyx",
+    projectId: "aura",
+    category: "Luxury Towers",
+    location: "Kakkunje, Udupi",
+    src: "/assets/projects/aura/elevation-twilight.jpg",
+    aspect: "wide",
+  },
+  {
+    id: "gal-aura-day",
+    title: "Aura — Daylight Timber Louver & Stone Cladding",
+    project: "Aura by Onyx",
+    projectId: "aura",
+    category: "Luxury Towers",
+    location: "Kakkunje, Udupi",
+    src: "/assets/projects/aura/elevation-day.jpg",
     aspect: "landscape",
   },
 ];
 
-// ─── VERIFIED CLIENT TESTIMONIALS (from onyxassets.in/about) ─────────
+// ─── VERIFIED CLIENT TESTIMONIALS ────────────────────────────────────
 export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
   {
     name: "Deepa A",
@@ -846,7 +810,7 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
 export const COMPANY_STATS = [
   { value: "30+", label: "Years Combined Mastery", sub: "Architects & Builders" },
   { value: "100%", label: "Structural Trust", sub: "Zero-compromise Quality" },
-  { value: "16", label: "Masterpiece Developments", sub: "Towers, Waterfront & Suites" },
+  { value: "05", label: "Signature Developments", sub: "Completed, Ongoing & Pre-Launch" },
   { value: "500+", label: "Satisfied Homeowners", sub: "Across Udupi & Manipal" },
 ];
 
@@ -881,7 +845,7 @@ export const PILLARS = [
   },
 ];
 
-// ─── UPCOMING PRE-LAUNCH & HORIZON CONCEPTS (Yet to Come) ───────────
+// ─── UPCOMING PRE-LAUNCH DEVELOPMENTS (Yet to Come) ──────────────────
 export interface UpcomingConcept {
   id: string;
   name: string;
@@ -889,7 +853,7 @@ export interface UpcomingConcept {
   category: "Luxury Towers" | "Riverfront Residences" | "Signature Suites";
   location: string;
   horizon: string;
-  status: "Statutory Sanctioning" | "Architectural Design" | "Master-Plan Horizon";
+  status: "Statutory Sanctioning" | "Pre-Launch";
   description: string;
   image: string;
   highlights: string[];
@@ -897,42 +861,16 @@ export interface UpcomingConcept {
 
 export const UPCOMING_CONCEPTS: UpcomingConcept[] = [
   {
-    id: "concept-horizon-sky",
-    name: "Onyx Horizon Sky Residences",
-    tagline: "18-Storey Coastal Sky Penthouses with 360° Arabian Sea Panoramas",
+    id: "aura",
+    name: "Aura by Onyx",
+    tagline: "Modern 1, 2 & 3 BHK Apartments in Kakkunje",
     category: "Luxury Towers",
-    location: "Malpe Coastal Promenade, Udupi",
-    horizon: "Pre-Launch Q1 2027",
-    status: "Statutory Sanctioning",
+    location: "Kakkunje, Udupi",
+    horizon: "Launching Soon • 48 Units",
+    status: "Pre-Launch",
     description:
-      "A monumental 18-storey beachfront residential skyscraper designed with wrap-around cantilevered glass sky terraces, private infinity plunge pools, and dual-height penthouse chambers facing the setting sun.",
-    image: "/assets/estates/onyx_celestia_sky_residences.jpg",
-    highlights: ["18 Floors Monumental Elevation", "Private Plunge Pools", "Direct Promenade Access"],
-  },
-  {
-    id: "concept-elysium-heights",
-    name: "Onyx Elysium Heights",
-    tagline: "14-Storey Fluted Limestone Executive Suites on University Ridge",
-    category: "Signature Suites",
-    location: "University Ridge, Manipal",
-    horizon: "Architectural Release Q2 2027",
-    status: "Architectural Design",
-    description:
-      "Elevated fluted stone towers perched on Manipal's premier academic and medical ridge. Incorporates climate-responsive vertical sky gardens, biometric concierge entry, and acoustic triple-glazed floor-to-ceiling windows.",
-    image: "/assets/estates/onyx_meridian_towers.jpg",
-    highlights: ["14 Floors Fluted Limestone", "Vertical Sky Gardens", "Ridge-Line Panoramic Views"],
-  },
-  {
-    id: "concept-aqua-promenade",
-    name: "Onyx Aqua Promenade",
-    tagline: "12-Storey Curvilinear Riverfront Residences on Serene Waters",
-    category: "Riverfront Residences",
-    location: "Swarna River Corridor, Udupi",
-    horizon: "Master-Plan Sanctioning Q3 2027",
-    status: "Master-Plan Horizon",
-    description:
-      "Curvilinear aerodynamic architecture nestled directly along the tranquil Swarna riverbank. Features a private resident boat jetty, riverside boardwalk, elevated lotus pond courtyards, and deep rainwater bioswales.",
-    image: "/assets/estates/onyx_riverview_atrium.jpg",
-    highlights: ["12 Floors Curvilinear Design", "Private Riverside Boardwalk", "Expansive Cantilever Balconies"],
+      "An upcoming 48-residence development featuring 1, 2 & 3 BHK layouts (668 – 1,591 sq.ft SBA), dedicated stilt parking, dual lifts, and cross-ventilated open-to-sky lightwells.",
+    image: "/assets/projects/aura/elevation-twilight.jpg",
+    highlights: ["48 Residences (4 Floors + Stilt)", "1, 2 & 3 BHK (668 – 1,591 sq.ft)", "Kakkunje Prime Location"],
   },
 ];

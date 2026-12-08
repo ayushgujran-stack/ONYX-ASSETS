@@ -21,17 +21,34 @@ export function ProjectModal({
   const [selection, setSelection] = useState<{
     propertyId: string | null;
     activeImg: number;
+    activePlanIdx: number;
     showFloorPlan: boolean;
-  }>({ propertyId: null, activeImg: 0, showFloorPlan: false });
+  }>({ propertyId: null, activeImg: 0, activePlanIdx: 0, showFloorPlan: false });
 
   if (!property) return null;
 
   const activeImg = selection.propertyId === property.id ? selection.activeImg : 0;
+  const activePlanIdx = selection.propertyId === property.id ? selection.activePlanIdx : 0;
   const showFloorPlan = selection.propertyId === property.id ? selection.showFloorPlan : false;
 
+  const floorPlans =
+    property.floorPlans && property.floorPlans.length > 0
+      ? property.floorPlans
+      : property.floorPlanImage
+        ? [{ title: "Typical Floor Plan", src: property.floorPlanImage }]
+        : [];
+
+  const activePlan = floorPlans[activePlanIdx] || floorPlans[0];
+  const hasPlans = floorPlans.length > 0;
+  const directMapsUrl =
+    property.googleMapsUrl ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      property.mapQuery || property.location
+    )}`;
+
   const currentVisual =
-    showFloorPlan && property.floorPlanImage
-      ? property.floorPlanImage
+    showFloorPlan && activePlan
+      ? activePlan.src
       : property.gallery[activeImg] || property.image;
 
   return (
@@ -81,8 +98,8 @@ export function ProjectModal({
           <div className="space-y-4">
             <div
               className={`relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-black/10 ${
-                showFloorPlan && property.floorPlanImage
-                  ? "bg-white"
+                showFloorPlan && activePlan
+                  ? "bg-[#f8f4ea]"
                   : "bg-black/10"
               }`}
               style={{ position: "relative" }}
@@ -90,71 +107,111 @@ export function ProjectModal({
               <Image
                 src={currentVisual}
                 alt={
-                  showFloorPlan && property.floorPlanImage
-                    ? `${property.name} Typical Floor Plan`
+                  showFloorPlan && activePlan
+                    ? `${property.name} — ${activePlan.title}`
                     : property.name
                 }
                 fill
                 sizes="(max-width: 1200px) 100vw, 80vw"
                 className={
-                  showFloorPlan && property.floorPlanImage
+                  showFloorPlan && activePlan
                     ? "object-contain p-3"
                     : "object-cover"
                 }
               />
+              {showFloorPlan && activePlan && (
+                <div className="absolute bottom-3 left-3 px-3.5 py-1.5 rounded-full bg-[#141416]/85 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider text-[#dfc082]">
+                  {activePlan.title}
+                </div>
+              )}
             </div>
 
-            {/* Thumbnail & Floor Plan selector */}
-            {(property.gallery.length > 1 || property.floorPlanImage) && (
-              <div className="flex items-center justify-between gap-3 flex-wrap pb-1">
-                <div className="flex items-center gap-3 overflow-x-auto pb-1">
-                  {property.gallery.map((img, i) => (
+            {/* Thumbnail & Multi Floor Plan selector */}
+            {(property.gallery.length > 1 || hasPlans) && (
+              <div className="space-y-3 pb-1">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <div className="flex items-center gap-3 overflow-x-auto pb-1">
+                    {property.gallery.map((img, i) => (
+                      <button
+                        key={i}
+                        onClick={() => {
+                          setSelection({
+                            propertyId: property.id,
+                            activeImg: i,
+                            activePlanIdx,
+                            showFloorPlan: false,
+                          });
+                        }}
+                        className={`relative w-24 h-16 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
+                          !showFloorPlan && activeImg === i
+                            ? "border-[#9c8052] scale-105"
+                            : "border-black/10 opacity-60 hover:opacity-100"
+                        }`}
+                        style={{ position: "relative" }}
+                      >
+                        <Image
+                          src={img}
+                          alt="Thumbnail"
+                          fill
+                          sizes="96px"
+                          className="object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+
+                  {hasPlans && (
                     <button
-                      key={i}
-                      onClick={() => {
-                        setSelection({
+                      type="button"
+                      onClick={() =>
+                        setSelection((prev) => ({
                           propertyId: property.id,
-                          activeImg: i,
-                          showFloorPlan: false,
-                        });
-                      }}
-                      className={`relative w-24 h-16 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
-                        !showFloorPlan && activeImg === i
-                          ? "border-[#9c8052] scale-105"
-                          : "border-black/10 opacity-60 hover:opacity-100"
+                          activeImg: prev.propertyId === property.id ? prev.activeImg : 0,
+                          activePlanIdx: prev.propertyId === property.id ? prev.activePlanIdx : 0,
+                          showFloorPlan: !(prev.propertyId === property.id && prev.showFloorPlan),
+                        }))
+                      }
+                      className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[11px] font-mono uppercase tracking-wider border transition-all ${
+                        showFloorPlan
+                          ? "bg-[#141416] text-white border-[#141416]"
+                          : "bg-white text-[#141416] border-black/15 hover:border-[#9c8052] hover:text-[#9c8052]"
                       }`}
-                      style={{ position: "relative" }}
                     >
-                      <Image
-                        src={img}
-                        alt="Thumbnail"
-                        fill
-                        sizes="96px"
-                        className="object-cover"
-                      />
+                      <Layers className="w-3.5 h-3.5" />
+                      <span>
+                        {showFloorPlan
+                          ? `Floor Plans (${floorPlans.length})`
+                          : `View Plans (${floorPlans.length})`}
+                      </span>
                     </button>
-                  ))}
+                  )}
                 </div>
 
-                {property.floorPlanImage && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSelection((prev) => ({
-                        propertyId: property.id,
-                        activeImg: prev.propertyId === property.id ? prev.activeImg : 0,
-                        showFloorPlan: !(prev.propertyId === property.id && prev.showFloorPlan),
-                      }))
-                    }
-                    className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[11px] font-mono uppercase tracking-wider border transition-all ${
-                      showFloorPlan
-                        ? "bg-[#141416] text-white border-[#141416]"
-                        : "bg-white text-[#141416] border-black/15 hover:border-[#9c8052] hover:text-[#9c8052]"
-                    }`}
-                  >
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>{showFloorPlan ? "Viewing Floor Plan" : "View Floor Plan"}</span>
-                  </button>
+                {/* Multi-sheet floor plan switcher inside modal */}
+                {showFloorPlan && floorPlans.length > 1 && (
+                  <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 border-t border-dashed border-black/10">
+                    {floorPlans.map((plan, pIdx) => (
+                      <button
+                        key={plan.src + pIdx}
+                        type="button"
+                        onClick={() =>
+                          setSelection({
+                            propertyId: property.id,
+                            activeImg,
+                            activePlanIdx: pIdx,
+                            showFloorPlan: true,
+                          })
+                        }
+                        className={`px-3.5 py-2 rounded-full text-[10px] font-mono uppercase tracking-wider whitespace-nowrap border transition-all shrink-0 ${
+                          activePlanIdx === pIdx
+                            ? "bg-[#9c8052] text-white border-[#9c8052]"
+                            : "bg-white text-[#2c2b2f] border-black/12 hover:border-[#9c8052]"
+                        }`}
+                      >
+                        {plan.title}
+                      </button>
+                    ))}
+                  </div>
                 )}
               </div>
             )}
@@ -281,6 +338,16 @@ export function ProjectModal({
                   className="w-full py-3 rounded border border-[#9c8052]/40 bg-[#9c8052]/10 text-[#141416] hover:bg-[#9c8052] hover:text-white text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 font-medium"
                 >
                   <span>WhatsApp Concierge</span>
+                </a>
+
+                <a
+                  href={directMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 rounded border border-[rgba(20,20,22,0.18)] border-dashed bg-white text-[#141416] hover:border-[#9c8052] hover:text-[#9c8052] text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 font-medium"
+                >
+                  <MapPin className="w-4 h-4 text-[#9c8052]" />
+                  <span>Open in Google Maps</span>
                 </a>
 
                 {property.brochureUrl && (

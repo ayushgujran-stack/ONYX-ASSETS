@@ -125,8 +125,8 @@ export function AboutSection() {
 
           <div className="lg:col-span-6">
             <SlidingImage
-              src="https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e/3.jpeg"
-              alt="Onyx Architectural Living Space"
+              src="/assets/projects/opulence/elevation-day.jpg"
+              alt="Opulence by Onyx Architectural Elevation"
               direction="left"
               className="aspect-[16/11] w-full bg-black/5"
               sizes="(max-width: 1024px) 100vw, 50vw"

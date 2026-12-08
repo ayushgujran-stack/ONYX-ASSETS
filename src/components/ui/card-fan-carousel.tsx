@@ -91,7 +91,19 @@ function getSlotConfig(isMobile: boolean, totalCards: number, slot: number) {
   if (totalCards >= maxVisible) {
     return positions[slot] || positions[positions.length - 1];
   }
-  const center = totalCards >> 1;
+  if (totalCards === 2) {
+    const sign = slot === 0 ? -1 : 1;
+    const xOffset = isMobile ? 6.8 : 11.5;
+    const rotDeg = isMobile ? 5.5 : 7.5;
+    return {
+      rot: sign * rotDeg,
+      scale: isMobile ? 0.94 : 0.96,
+      x: sign * xOffset,
+      y: isMobile ? -0.2 : 0.6,
+      zIndex: slot === 1 ? 10 : 9,
+    };
+  }
+  const center = (totalCards - 1) / 2;
   const distance = totalCards > 1 ? (slot - center) / center : 0;
   const absDistance = Math.abs(distance);
   const maxRot = isMobile ? 12 : 21;
@@ -103,7 +115,7 @@ function getSlotConfig(isMobile: boolean, totalCards: number, slot: number) {
     scale: 1.0 - (isMobile ? 0.16 : 0.2244) * absDistance * absDistance,
     x: distance * maxX,
     y: absDistance * absDistance * maxY,
-    zIndex: 10 - Math.abs(slot - center),
+    zIndex: Math.round(10 - Math.abs(slot - center)),
   };
 }
 

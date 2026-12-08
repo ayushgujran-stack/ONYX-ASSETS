@@ -54,19 +54,19 @@ export default function Home() {
         {/* About — scrubbed narrative + animated stat counters + sliding parallax image */}
         <AboutSection />
 
-        {/* 1. Delivered Landmarks — Clean Card Fan Slideshow */}
+        {/* 1. Onyx Landmarks — Animated Card Fan Slideshow (All Properties) */}
         <ProjectsSlider
           onSelectProperty={(prop) => setSelectedProperty(prop)}
           onOpenBookVisit={handleOpenBookVisit}
         />
 
-        {/* 2. Ongoing Developments — Architectural Elevation Spotlight (kept AFTER Delivered) */}
+        {/* 2. Signature Residences — Full Portfolio Smooth Scroll Showcase */}
         <OngoingSection
           onSelectProperty={(prop) => setSelectedProperty(prop)}
           onOpenBookVisit={handleOpenBookVisit}
         />
 
-        {/* 3. Yet to Come — Deep Charcoal Pre-Launch Horizon Lounge */}
+        {/* 3. What Onyx Offers — Core Architectural & Advisory Pillars */}
         <UpcomingSection onOpenBookVisit={handleOpenBookVisit} />
 
         {/* Homeowner Voices & Advisory Testimonials */}

@@ -29,7 +29,6 @@ const STATUS_FILTERS: { key: StatusFilter; label: string }[] = [
   { key: "ongoing", label: "Ongoing Projects" },
   { key: "completed", label: "Completed" },
   { key: "pre-launch", label: "Pre-Launch" },
-  { key: "future", label: "Future Vision" },
 ];
 
 const TYPE_FILTERS: { key: TypeFilter; label: string }[] = [
@@ -362,10 +361,9 @@ function HorizonBriefingChapter({
   const isPreLaunch = statusFilter === "pre-launch";
   const isFuture = statusFilter === "future";
 
-  const CDN = "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e";
   const moodSrc = isPreLaunch
-    ? `${CDN}/WhatsApp%20Image%202025-07-08%20at%2008.08.38-2.jpeg`
-    : `${CDN}/RSN%20PLOT14%201.jpeg`;
+    ? "/assets/projects/aura/elevation-twilight.jpg"
+    : "/assets/projects/eminence/elevation-front.jpg";
 
   return (
     <section className="py-24 md:py-36 bg-[#fffdf1] relative overflow-clip">

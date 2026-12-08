@@ -26,13 +26,39 @@ export function ProjectDetailClient({ property }: { property: Property }) {
 
   const [viewMode, setViewMode] = useState<"photos" | "floorplan">("photos");
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const [activePlanIndex, setActivePlanIndex] = useState(0);
 
   const photos =
     property.gallery.length > 0 ? property.gallery : [property.image];
   const currentPhoto = photos[activePhotoIndex] || property.image;
+  const floorPlans =
+    property.floorPlans && property.floorPlans.length > 0
+      ? property.floorPlans
+      : property.floorPlanImage
+        ? [{ title: "Typical Floor Plan", src: property.floorPlanImage }]
+        : [];
+  const currentPlan = floorPlans[activePlanIndex] || floorPlans[0];
   const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(
     property.mapQuery || property.location
   )}&output=embed`;
+  const directMapsUrl =
+    property.googleMapsUrl ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      property.mapQuery || property.location
+    )}`;
+
+  const handleSelectUnitPlan = (planImageSrc?: string) => {
+    if (!planImageSrc || floorPlans.length === 0) return;
+    const idx = floorPlans.findIndex((fp) => fp.src === planImageSrc);
+    if (idx >= 0) {
+      setActivePlanIndex(idx);
+      setViewMode("floorplan");
+      const viewerEl = document.getElementById("elevations-plans-viewer");
+      if (viewerEl) {
+        viewerEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
 
   const handleBook = () => {
     router.push("/consultation");
@@ -146,11 +172,14 @@ export function ProjectDetailClient({ property }: { property: Property }) {
           </div>
         </section>
 
-        {/* ─── 2. Interactive Elevations & Floor Plan Viewer ─── */}
-        <section className="py-16 md:py-24 bg-[#dcd9c8] border-b border-dashed border-black/12">
+        {/* ─── 2. Interactive Elevations & Multi Floor Plan Viewer ─── */}
+        <section
+          id="elevations-plans-viewer"
+          className="py-16 md:py-24 bg-[#dcd9c8] border-b border-dashed border-black/12"
+        >
           <div className="max-w-[1720px] mx-auto px-6 md:px-12 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <button
                   onClick={() => setViewMode("photos")}
                   className={`px-5 py-2.5 rounded-full text-xs font-mono uppercase tracking-[0.18em] transition-all ${
@@ -161,7 +190,7 @@ export function ProjectDetailClient({ property }: { property: Property }) {
                 >
                   Architectural Elevations ({photos.length})
                 </button>
-                {property.floorPlanImage && (
+                {floorPlans.length > 0 && (
                   <button
                     onClick={() => setViewMode("floorplan")}
                     className={`px-5 py-2.5 rounded-full text-xs font-mono uppercase tracking-[0.18em] transition-all ${
@@ -170,27 +199,50 @@ export function ProjectDetailClient({ property }: { property: Property }) {
                         : "bg-white/70 text-[#97968d] hover:text-[#141416]"
                     }`}
                   >
-                    Official Floor Plan
+                    Floor &amp; Unit Plans ({floorPlans.length})
                   </button>
                 )}
               </div>
 
               <span className="text-xs font-mono uppercase tracking-widest text-[#97968d]">
-                {viewMode === "floorplan"
-                  ? "Typical Floor Plate • Scale Blueprint"
+                {viewMode === "floorplan" && currentPlan
+                  ? currentPlan.subtitle || currentPlan.title
                   : `Elevation Plate 0${activePhotoIndex + 1} / 0${photos.length}`}
               </span>
             </div>
 
-            {viewMode === "floorplan" && property.floorPlanImage ? (
-              <div className="relative w-full aspect-[16/11] max-h-[780px] rounded-2xl overflow-hidden bg-white border border-black/10 shadow-lg">
-                <Image
-                  src={property.floorPlanImage}
-                  alt={`${property.name} Typical Floor Plan`}
-                  fill
-                  sizes="95vw"
-                  className="object-contain p-2 sm:p-4"
-                />
+            {viewMode === "floorplan" && currentPlan ? (
+              <div className="space-y-4">
+                <div className="relative w-full aspect-[16/11] max-h-[780px] rounded-2xl overflow-hidden bg-[#f8f4ea] border border-black/10 shadow-lg">
+                  <Image
+                    src={currentPlan.src}
+                    alt={`${property.name} — ${currentPlan.title}`}
+                    fill
+                    sizes="95vw"
+                    className="object-contain p-2 sm:p-5"
+                  />
+                  <div className="absolute bottom-4 left-4 px-4 py-1.5 rounded-full bg-[#141416]/85 backdrop-blur-md text-[11px] font-mono uppercase tracking-wider text-[#dfc082]">
+                    {currentPlan.title}
+                  </div>
+                </div>
+
+                {floorPlans.length > 1 && (
+                  <div className="flex items-center gap-3 overflow-x-auto pb-1">
+                    {floorPlans.map((plan, idx) => (
+                      <button
+                        key={plan.src + idx}
+                        onClick={() => setActivePlanIndex(idx)}
+                        className={`px-4 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider whitespace-nowrap border transition-all shrink-0 ${
+                          activePlanIndex === idx
+                            ? "bg-[#141416] text-[#dfc082] border-[#141416] shadow-sm"
+                            : "bg-white/80 text-[#141416] border-black/10 hover:border-[#9c8052]"
+                        }`}
+                      >
+                        {plan.title}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             ) : (
               <div className="space-y-4">
@@ -253,7 +305,14 @@ export function ProjectDetailClient({ property }: { property: Property }) {
                 {property.unitPlans.map((plan) => (
                   <div
                     key={plan.unit}
-                    className="py-5 grid grid-cols-2 sm:grid-cols-4 gap-4 items-center"
+                    onClick={() =>
+                      plan.planImage ? handleSelectUnitPlan(plan.planImage) : undefined
+                    }
+                    className={`py-5 grid grid-cols-2 sm:grid-cols-4 gap-4 items-center ${
+                      plan.planImage
+                        ? "cursor-pointer hover:bg-[#dcd9c8]/30 px-3 -mx-3 rounded-xl transition-colors"
+                        : ""
+                    }`}
                   >
                     <div className="text-xs font-mono uppercase tracking-widest text-[#9c8052] font-semibold">
                       {plan.unit}
@@ -262,10 +321,20 @@ export function ProjectDetailClient({ property }: { property: Property }) {
                       {plan.config}
                     </div>
                     <div className="text-sm font-mono text-[#141416]">
-                      {plan.sbaSqFt} SBA
+                      <span>{plan.sbaSqFt} SBA</span>
+                      {plan.carpetSqFt && (
+                        <span className="block text-[11px] text-[#97968d]">
+                          Carpet: {plan.carpetSqFt}
+                        </span>
+                      )}
                     </div>
-                    <div className="text-xs font-mono text-[#97968d] sm:text-right">
-                      {plan.balconies || "Spacious Balconies"}
+                    <div className="text-xs font-mono text-[#97968d] sm:text-right flex sm:justify-end items-center gap-2">
+                      <span>{plan.balconies || "Spacious Balconies"}</span>
+                      {plan.planImage && (
+                        <span className="text-[10px] text-[#9c8052] underline underline-offset-4">
+                          Plan ↑
+                        </span>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -368,7 +437,7 @@ export function ProjectDetailClient({ property }: { property: Property }) {
               )}
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 space-y-4">
               <div className="rounded-2xl overflow-hidden border border-black/10 shadow-md h-[420px] bg-black/5">
                 <iframe
                   title={`${property.name} Location Map`}
@@ -377,6 +446,18 @@ export function ProjectDetailClient({ property }: { property: Property }) {
                   referrerPolicy="no-referrer-when-downgrade"
                   className="w-full h-full border-0"
                 />
+              </div>
+              <div className="flex justify-end">
+                <a
+                  href={directMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-black/15 bg-white text-xs font-mono uppercase tracking-widest text-[#141416] hover:border-[#9c8052] hover:text-[#9c8052] transition-colors shadow-xs"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-[#9c8052]" />
+                  <span>Open Pin in Google Maps</span>
+                  <ExternalLink className="w-3 h-3 text-black/40" />
+                </a>
               </div>
             </div>
           </div>

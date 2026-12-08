@@ -9,9 +9,6 @@ import {
 } from "@/components/ui/motion-primitives";
 import { ConcreteTexture } from "@/components/ui/ConcreteTexture";
 
-const CDN =
-  "https://img1.wsimg.com/isteam/ip/7e14b4a8-9a34-427d-8eef-b5c2635b8f6e";
-
 const BELIEFS = [
   {
     id: "01",
@@ -19,7 +16,7 @@ const BELIEFS = [
     tagline: "Designed for wellbeing and harmony",
     description:
       "Every Onyx development is designed with spatial intelligence—maximizing natural cross-ventilation, coastal sunlight penetration, and organic flow between private chambers and communal living areas.",
-    image: `${CDN}/WhatsApp%20Image%202025-07-08%20at%2008.08.38-2.jpeg`,
+    image: "/assets/projects/riviera/elevation-day.jpg",
   },
   {
     id: "02",
@@ -27,7 +24,7 @@ const BELIEFS = [
     tagline: "Sanctuary for discerning homeowners",
     description:
       "Our layouts offer high privacy margins: low unit density per floor, secluded private lobbies, and sound-insulated thermal glass envelopes that keep external noise outside your personal sanctuary.",
-    image: `${CDN}/1.jpeg`,
+    image: "/assets/projects/opulence/elevation-day.jpg",
   },
   {
     id: "03",
@@ -35,15 +32,15 @@ const BELIEFS = [
     tagline: "Timeless heritage in modern forms",
     description:
       "Rooted in the cultural traditions of coastal Karnataka, every residence harmonizes traditional Vastu Shastra orientations with contemporary European interior finishes and clean geometric lines.",
-    image: `${CDN}/2.jpeg`,
+    image: "/assets/projects/sattva/elevation-1.jpg",
   },
   {
     id: "04",
     title: "Community & Connection",
     tagline: "Shared spaces designed for meaningful bonds",
     description:
-      "From open-air rooftop lounges to riverside walkways at Riviera, Onyx apartment communities cultivate vibrant, safe neighborhoods where families flourish naturally.",
-    image: `${CDN}/WhatsApp%20Image%202025-07-08%20at%2008.08.38.jpeg`,
+      "From top-floor Sports Arenas to serene residential courtyards at Riviera and A.R. Sattva, Onyx apartment communities cultivate vibrant, safe neighborhoods where families flourish naturally.",
+    image: "/assets/projects/eminence/elevation-front.jpg",
   },
   {
     id: "05",
@@ -51,7 +48,7 @@ const BELIEFS = [
     tagline: "Built to endure for generations",
     description:
       "Deep rainwater recharge pits, solar lighting for communal passages, and thermally insulated concrete facades protect Karnataka's coastal ecosystem.",
-    image: `${CDN}/3.jpeg`,
+    image: "/assets/projects/aura/elevation-twilight.jpg",
   },
 ];
 

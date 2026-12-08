@@ -12,26 +12,22 @@ interface ProjectsSliderProps {
 }
 
 export function ProjectsSlider({ onSelectProperty }: ProjectsSliderProps) {
-  // Strictly filter to the 8 delivered / completed residential towers
-  const completedProperties = useMemo(
-    () => ALL_PORTFOLIO.filter((p) => p.projectPhase === "completed"),
-    []
-  );
+  const allProperties = useMemo(() => ALL_PORTFOLIO, []);
 
   const cards: CardItem[] = useMemo(
     () =>
-      completedProperties.map((prop) => ({
+      allProperties.map((prop) => ({
         imgUrl: prop.image,
         alt: prop.name,
         linkUrl: `/estates/${prop.id}`,
         title: prop.name,
-        subtitle: `${prop.location} • Handed Over`,
+        subtitle: `${prop.location.split(",")[0]} • ${prop.status}`,
       })),
-    [completedProperties]
+    [allProperties]
   );
 
   const handleCardClick = (_: CardItem, index: number) => {
-    const target = completedProperties[index];
+    const target = allProperties[index];
     if (target) {
       onSelectProperty(target);
     }
@@ -46,12 +42,12 @@ export function ProjectsSlider({ onSelectProperty }: ProjectsSliderProps) {
       <ConcreteTexture variant="greige" />
 
       <div className="max-w-[1720px] mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center">
-        {/* Minimalist Heading — Delivered Landmarks */}
+        {/* Minimalist Heading — Onyx Landmarks */}
         <div className="text-center mb-6 md:mb-10">
           <h2 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-[#141416] font-light tracking-tight">
             <MaskedWords
               segments={[
-                { text: "Delivered " },
+                { text: "Onyx " },
                 {
                   text: "Landmarks",
                   className: "italic font-normal text-[#9c8052]",

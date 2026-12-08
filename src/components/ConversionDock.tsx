@@ -10,7 +10,7 @@ import {
   CheckCircle2,
   ArrowUpRight,
 } from "lucide-react";
-import { ACTIVE_PROPERTIES } from "@/data/properties";
+import { ALL_PORTFOLIO } from "@/data/properties";
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 const ONYX_WHATSAPP = "919113925641";
@@ -21,11 +21,7 @@ interface ConversionDockProps {
   watchHeroElement?: boolean;
 }
 
-const ALL_SELECTABLE_ESTATES = [
-  ...ACTIVE_PROPERTIES.map((p) => p.name),
-  "A.R. Sattva Completed Suites",
-  "Onyx Azure Heights & Meridian Towers",
-];
+const ALL_SELECTABLE_ESTATES = ALL_PORTFOLIO.map((p) => p.name);
 
 export function ConversionDock({
   activePropertyName,

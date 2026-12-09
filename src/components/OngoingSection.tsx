@@ -18,7 +18,7 @@ type FilterOption = "all" | ProjectPhase;
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 
 const PHASE_TABS: { key: FilterOption; label: string }[] = [
-  { key: "all", label: "All Residences" },
+  { key: "all", label: "All Homes" },
   { key: "ongoing", label: "Ongoing" },
   { key: "completed", label: "Completed" },
   { key: "pre-launch", label: "Pre-Launch" },
@@ -60,9 +60,9 @@ export function OngoingSection({
             <h2 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-[#141416] font-light tracking-tight">
               <MaskedWords
                 segments={[
-                  { text: "Signature " },
+                  { text: "Onyx " },
                   {
-                    text: "Residences",
+                    text: "Homes",
                     className: "italic font-normal text-[#9c8052]",
                   },
                 ]}
@@ -81,7 +81,7 @@ export function OngoingSection({
               href="/estates"
               className="group inline-flex items-center gap-2 pb-1.5 border-b border-black/25 text-xs font-mono uppercase tracking-[0.2em] text-[#141416] hover:text-[#9c8052] hover:border-[#9c8052] transition-colors"
             >
-              <span>Explore Full Portfolio ({ALL_PORTFOLIO.length})</span>
+              <span>Explore Onyx Homes ({ALL_PORTFOLIO.length})</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </motion.div>

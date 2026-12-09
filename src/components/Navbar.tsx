@@ -16,11 +16,11 @@ interface NavbarProps {
 }
 
 const RESIDENCE_LINKS = [
-  { label: "All Residences", href: "/estates", tag: "Complete Portfolio" },
+  { label: "All Onyx Homes", href: "/estates", tag: "Complete Portfolio" },
   { label: "Ongoing Projects", href: "/estates?status=ongoing", tag: "In Construction" },
-  { label: "Completed Projects", href: "/estates?status=completed", tag: "Delivered" },
-  { label: "Pre-Launch", href: "/estates?status=pre-launch", tag: "Early Access" },
-  { label: "Future Projects", href: "/estates?status=future", tag: "Master Plan" },
+  { label: "Completed Projects", href: "/estates?status=completed", tag: "Apartments & 50+ Villas" },
+  { label: "Pre-Launch", href: "/estates?status=pre-launch", tag: "Aura by Onyx" },
+  { label: "Future Launches", href: "/estates?status=future", tag: "Aura & Aurora" },
 ];
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
@@ -96,21 +96,19 @@ export function Navbar({ onOpenBookVisit }: NavbarProps) {
         >
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-3 group lg:justify-self-start">
-            <div className="w-10 h-10 rounded border border-black/10 bg-white p-1 flex items-center justify-center shadow-sm transition-transform group-hover:scale-105 shrink-0">
-              <Image
-                src="/onyx-logo.png"
-                alt="Onyx Assets"
-                width={655}
-                height={619}
-                className="w-8 h-8 object-contain"
-                priority
-              />
-            </div>
+            <Image
+              src="/onyx-logo.png"
+              alt="Onyx Assets LLP"
+              width={655}
+              height={619}
+              className="w-10 h-10 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105 [filter:drop-shadow(1px_0_0_#ffffff)_drop-shadow(-1px_0_0_#ffffff)_drop-shadow(0_1px_0_#ffffff)_drop-shadow(0_-1px_0_#ffffff)_drop-shadow(1px_1px_0_#ffffff)_drop-shadow(-1px_-1px_0_#ffffff)]"
+              priority
+            />
             <div className="flex flex-col">
               <span
                 className={`font-serif text-lg tracking-[0.18em] uppercase font-semibold transition-colors duration-300 ${textColorClass}`}
               >
-                ONYX RESIDENCE
+                ONYX ASSETS LLP
               </span>
               <span
                 className={`text-[9px] tracking-[0.25em] uppercase font-mono transition-colors duration-300 ${subColorClass}`}
@@ -136,7 +134,7 @@ export function Navbar({ onOpenBookVisit }: NavbarProps) {
                     : ""
                 }`}
               >
-                <span>(Residences)</span>
+                <span>Explore Onyx Homes</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-300 ${
                     residencesOpen ? "rotate-180" : ""
@@ -191,21 +189,21 @@ export function Navbar({ onOpenBookVisit }: NavbarProps) {
                   : ""
               }`}
             >
-              (Gallery)
+              Gallery
             </Link>
 
             <Link
               href="/#about"
               className={`transition-colors ${linkColorClass}`}
             >
-              (About)
+              About
             </Link>
 
             <Link
               href="/#faq"
               className={`transition-colors ${linkColorClass}`}
             >
-              (FAQ)
+              FAQ
             </Link>
           </nav>
 
@@ -241,7 +239,7 @@ export function Navbar({ onOpenBookVisit }: NavbarProps) {
                 onClick={() => setMenuOpen(false)}
                 className="text-2xl font-serif hover:text-[#c5a059] transition-colors block"
               >
-                01 — Residences
+                01 — Explore Onyx Homes
               </Link>
               {/* Direct Status Sub-links on Mobile */}
               <div className="grid grid-cols-2 gap-2 pl-4 pt-1">

@@ -33,13 +33,15 @@ type GalleryCategory =
   | "All Frames"
   | "Luxury Towers"
   | "Riverfront Residences"
-  | "Signature Suites";
+  | "Signature Suites"
+  | "Completed Villas";
 
 const CATEGORIES: GalleryCategory[] = [
   "All Frames",
   "Luxury Towers",
   "Riverfront Residences",
   "Signature Suites",
+  "Completed Villas",
 ];
 
 export default function GalleryPage() {
@@ -217,7 +219,34 @@ export default function GalleryPage() {
                 transition={{ duration: 0.5, ease: EXPO_OUT }}
                 className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10"
               >
-                {filteredPhotos.map((photo, index) => {
+                {filteredPhotos.length === 0 ? (
+                  <div className="md:col-span-12 rounded-3xl bg-[#dcd9c8]/50 border border-dashed border-black/15 p-10 sm:p-16 text-center space-y-5">
+                    <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#9c8052] block">
+                      50+ COMPLETED VILLAS DELIVERED
+                    </span>
+                    <h2 className="text-3xl sm:text-5xl font-serif font-light text-[#141416]">
+                      Completed Villa Photographic Archive
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#2c2b2f]/75 font-light max-w-xl mx-auto leading-relaxed">
+                      Over 50 bespoke villas delivered by Onyx Assets LLP across Udupi and coastal Karnataka. Individual villa photographs are being curated for this archive.
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                      <button
+                        onClick={handleOpenBookVisit}
+                        className="px-7 py-3.5 rounded-full bg-[#141416] text-white text-xs font-mono uppercase tracking-widest hover:bg-[#9c8052] transition-colors"
+                      >
+                        Request Private Portfolio
+                      </button>
+                      <button
+                        onClick={() => setActiveCategory("All Frames")}
+                        className="px-6 py-3.5 rounded-full border border-black/20 text-[#141416] text-xs font-mono uppercase tracking-widest hover:border-[#141416] transition-colors"
+                      >
+                        View All Frames
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  filteredPhotos.map((photo, index) => {
                   const total = filteredPhotos.length;
                   let colSpanClass = "md:col-span-6";
                   let heightClass = "aspect-[4/3] md:aspect-auto md:h-[420px]";
@@ -320,7 +349,8 @@ export default function GalleryPage() {
                       </div>
                     </div>
                   );
-                })}
+                })
+                )}
               </motion.div>
             </AnimatePresence>
           </div>

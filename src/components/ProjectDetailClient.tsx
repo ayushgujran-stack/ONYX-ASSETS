@@ -79,7 +79,7 @@ export function ProjectDetailClient({ property }: { property: Property }) {
                 className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#9c8052] hover:text-[#141416] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>All Onyx Residences</span>
+                <span>All Onyx Homes</span>
               </Link>
 
               {property.reraId && (

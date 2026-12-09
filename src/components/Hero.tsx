@@ -258,7 +258,7 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
                 onClick={onExplore}
                 className="group px-8 md:px-10 py-4 md:py-4.5 rounded-full bg-[#151717] text-white font-mono text-xs uppercase tracking-widest hover:bg-[#9c8052] transition-colors duration-300 shadow-xl flex items-center gap-3"
               >
-                <span>EXPLORE RESIDENCES</span>
+                <span>EXPLORE ONYX HOMES</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
 

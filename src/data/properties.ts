@@ -72,7 +72,11 @@ export interface GalleryPhoto {
   title: string;
   project: string;
   projectId: string;
-  category: "Luxury Towers" | "Riverfront Residences" | "Signature Suites";
+  category:
+    | "Luxury Towers"
+    | "Riverfront Residences"
+    | "Signature Suites"
+    | "Completed Villas";
   location: string;
   src: string;
   aspect: "landscape" | "portrait" | "wide";
@@ -809,9 +813,9 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
 // ─── COMPANY STATS ───────────────────────────────────────────────────
 export const COMPANY_STATS = [
   { value: "30+", label: "Years Combined Mastery", sub: "Architects & Builders" },
-  { value: "100%", label: "Structural Trust", sub: "Zero-compromise Quality" },
-  { value: "05", label: "Signature Developments", sub: "Completed, Ongoing & Pre-Launch" },
-  { value: "500+", label: "Satisfied Homeowners", sub: "Across Udupi & Manipal" },
+  { value: "50+", label: "Completed Villas", sub: "Delivered Across Coastal Karnataka" },
+  { value: "05", label: "Signature Apartment Projects", sub: "Completed, Ongoing & Pre-Launch" },
+  { value: "100%", label: "Structural Trust", sub: "Certified RERA Compliance" },
 ];
 
 export const PILLARS = [
@@ -845,7 +849,7 @@ export const PILLARS = [
   },
 ];
 
-// ─── UPCOMING PRE-LAUNCH DEVELOPMENTS (Yet to Come) ──────────────────
+// ─── FUTURE LAUNCHES (Aura by Onyx & Aurora by Onyx) ──────────────────
 export interface UpcomingConcept {
   id: string;
   name: string;
@@ -853,7 +857,7 @@ export interface UpcomingConcept {
   category: "Luxury Towers" | "Riverfront Residences" | "Signature Suites";
   location: string;
   horizon: string;
-  status: "Statutory Sanctioning" | "Pre-Launch";
+  status: "Future Launch" | "Pre-Launch";
   description: string;
   image: string;
   highlights: string[];
@@ -866,11 +870,24 @@ export const UPCOMING_CONCEPTS: UpcomingConcept[] = [
     tagline: "Modern 1, 2 & 3 BHK Apartments in Kakkunje",
     category: "Luxury Towers",
     location: "Kakkunje, Udupi",
-    horizon: "Launching Soon • 48 Units",
+    horizon: "Future Launch • 48 Units",
     status: "Pre-Launch",
     description:
       "An upcoming 48-residence development featuring 1, 2 & 3 BHK layouts (668 – 1,591 sq.ft SBA), dedicated stilt parking, dual lifts, and cross-ventilated open-to-sky lightwells.",
     image: "/assets/projects/aura/elevation-twilight.jpg",
     highlights: ["48 Residences (4 Floors + Stilt)", "1, 2 & 3 BHK (668 – 1,591 sq.ft)", "Kakkunje Prime Location"],
+  },
+  {
+    id: "aurora",
+    name: "Aurora by Onyx",
+    tagline: "Upcoming Coastal Residential Landmark in Udupi",
+    category: "Signature Suites",
+    location: "Udupi Coastal Corridor",
+    horizon: "Future Launch • Register Interest",
+    status: "Future Launch",
+    description:
+      "An upcoming Onyx Assets LLP residential development currently in master-plan preparation. Register for early updates, floor plan releases, and priority pre-launch allocation.",
+    image: "/assets/projects/aura/elevation-day.jpg",
+    highlights: ["Future Launch Pipeline", "Early Priority Registry Open", "Udupi Coastal Belt"],
   },
 ];

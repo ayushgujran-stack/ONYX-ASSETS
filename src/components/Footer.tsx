@@ -78,17 +78,15 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
             className="space-y-4"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-white p-1 flex items-center justify-center">
-                <Image
-                  src="/onyx-logo.png"
-                  alt="Onyx Assets"
-                  width={655}
-                  height={619}
-                  className="w-7 h-7 object-contain"
-                />
-              </div>
+              <Image
+                src="/onyx-logo.png"
+                alt="Onyx Assets LLP"
+                width={655}
+                height={619}
+                className="w-9 h-9 object-contain shrink-0 [filter:drop-shadow(1px_0_0_#ffffff)_drop-shadow(-1px_0_0_#ffffff)_drop-shadow(0_1px_0_#ffffff)_drop-shadow(0_-1px_0_#ffffff)]"
+              />
               <span className="font-serif text-lg tracking-widest uppercase font-medium">
-                ONYX ASSETS
+                ONYX ASSETS LLP
               </span>
             </div>
             <p className="text-[#9ca3af] font-light leading-relaxed">
@@ -116,7 +114,7 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
                   href="/estates"
                   className="text-[#c5a059] font-medium hover:text-white transition-colors flex items-center gap-1.5"
                 >
-                  <span>All 16 Estates Catalog</span>
+                  <span>All Onyx Homes</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </li>

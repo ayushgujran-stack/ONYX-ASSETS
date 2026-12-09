@@ -21,8 +21,8 @@ interface SocialCardsProps {
 const MAX_VISIBLE_DESKTOP = 7;
 const HALF_DESKTOP = 3;
 
-const MAX_VISIBLE_MOBILE = 5;
-const HALF_MOBILE = 2;
+const MAX_VISIBLE_MOBILE = 3;
+const HALF_MOBILE = 1;
 
 const FAN_POSITIONS_DESKTOP = [
   { rot: -21, scale: 0.7756, x: -30, y: 7.3, zIndex: 1 },
@@ -35,11 +35,9 @@ const FAN_POSITIONS_DESKTOP = [
 ];
 
 const FAN_POSITIONS_MOBILE = [
-  { rot: -12, scale: 0.84, x: -16, y: -0.5, zIndex: 1 },
-  { rot: -6,  scale: 0.92, x: -8,  y: -0.2, zIndex: 3 },
-  { rot: 0,   scale: 1.0,  x: 0,   y: 0.0,  zIndex: 10 },
-  { rot: 6,   scale: 0.92, x: 8,   y: -0.2, zIndex: 3 },
-  { rot: 12,  scale: 0.84, x: 16,  y: -0.5, zIndex: 1 },
+  { rot: -10, scale: 0.85, x: -16.5, y: 0.8, zIndex: 3 },
+  { rot: 0,   scale: 1.0,  x: 0,     y: 0.0, zIndex: 10 },
+  { rot: 10,  scale: 0.85, x: 16.5,  y: 0.8, zIndex: 3 },
 ];
 
 function subscribeMobile(callback: () => void) {
@@ -58,9 +56,9 @@ function getServerIsMobileSnapshot() {
 const emptySubscribe = () => () => {};
 
 function getResponsiveMultiplier(width: number) {
-  if (width < 360) return 0.24;
-  if (width < 480) return 0.28;
-  if (width < 640) return 0.38;
+  if (width < 360) return 0.30;
+  if (width < 480) return 0.35;
+  if (width < 640) return 0.42;
   if (width < 768) return 0.5;
   if (width < 1024) return 0.75;
   return 1.0;
@@ -427,6 +425,15 @@ export function SocialCards({ cards, className = "", onCardClick }: SocialCardsP
             );
 
             const handleClick = (e: React.MouseEvent) => {
+              if (isMobile && needsPagination && !isCenterCard) {
+                e.preventDefault();
+                if (!isAnimating.current) {
+                  const diff = (index - centerIndex + totalCards) % totalCards;
+                  directionRef.current = diff <= totalCards / 2 ? "right" : "left";
+                  setUserCenterIndex(index);
+                }
+                return;
+              }
               if (onCardClick) {
                 e.preventDefault();
                 onCardClick(card, index);

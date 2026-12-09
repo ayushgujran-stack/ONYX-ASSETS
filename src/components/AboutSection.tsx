@@ -15,9 +15,9 @@ export function AboutSection() {
 
   const stats = [
     {
-      value: 60,
-      unit: "%",
-      label: "Open green landscapes, private balconies & serene breezeways.",
+      value: 50,
+      unit: "+",
+      label: "Completed independent villas delivered across Udupi & coastal Karnataka.",
     },
     {
       value: 30,
@@ -25,14 +25,14 @@ export function AboutSection() {
       label: "Years of combined engineering and architectural mastery.",
     },
     {
-      value: 70,
+      value: 5,
       unit: "",
-      label: "Signature apartments across Opulence (42 units) and Riviera (28 units).",
+      label: "Signature apartment developments across Udupi — completed, ongoing & pre-launch.",
     },
     {
       value: 100,
       unit: "%",
-      label: "Structural trust and certified RERA compliance on every flat.",
+      label: "Structural trust and certified RERA compliance on every development.",
     },
   ];
 

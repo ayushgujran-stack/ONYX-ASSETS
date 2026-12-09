@@ -244,6 +244,95 @@ export function ProjectModal({
                   </li>
                 ))}
               </ul>
+
+              {property.unitPlans && property.unitPlans.length > 0 && (
+                <div className="pt-4 border-t border-dashed border-black/10 space-y-3">
+                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#9c8052]">
+                    Brochure Unit Configurations
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {property.unitPlans.map((u) => {
+                      const planIdx = u.planImage
+                        ? floorPlans.findIndex((fp) => fp.src === u.planImage)
+                        : -1;
+                      return (
+                        <button
+                          key={u.unit}
+                          type="button"
+                          onClick={() => {
+                            if (planIdx >= 0) {
+                              setSelection({
+                                propertyId: property.id,
+                                activeImg,
+                                activePlanIdx: planIdx,
+                                showFloorPlan: true,
+                              });
+                            }
+                          }}
+                          className={`text-left px-3 py-2 rounded-xl border border-black/8 bg-white/80 flex items-center justify-between gap-2 text-xs ${
+                            planIdx >= 0
+                              ? "hover:border-[#9c8052] cursor-pointer transition-colors"
+                              : "cursor-default"
+                          }`}
+                        >
+                          <span className="font-mono text-[11px] font-semibold text-[#141416]">
+                            {u.unit} • {u.config}
+                          </span>
+                          <span className="font-mono text-[11px] text-[#9c8052] shrink-0">
+                            {u.sbaSqFt}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {property.proximities && property.proximities.length > 0 && (
+                <div className="pt-4 border-t border-dashed border-black/10 space-y-3">
+                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#9c8052]">
+                    Key Neighborhood Proximities
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
+                    {property.proximities.slice(0, 6).map((prox) => (
+                      <div
+                        key={prox.landmark}
+                        className="flex items-center justify-between gap-2 py-1 border-b border-black/5"
+                      >
+                        <span className="text-[#2c2b2f] font-light truncate">
+                          {prox.landmark}
+                        </span>
+                        <span className="font-mono text-[11px] text-[#9c8052] shrink-0">
+                          {prox.distance}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {property.specifications && property.specifications.length > 0 && (
+                <div className="pt-4 border-t border-dashed border-black/10 space-y-3">
+                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#9c8052]">
+                    Specification Summary
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    {property.specifications.map((spec) => (
+                      <div
+                        key={spec.title}
+                        className="p-3 rounded-xl bg-white/75 border border-black/8 space-y-1"
+                      >
+                        <div className="font-mono text-[10px] uppercase tracking-wider text-[#9c8052] font-semibold">
+                          {spec.title}
+                        </div>
+                        <p className="text-[11px] text-[#2c2b2f] font-light leading-relaxed">
+                          {spec.items.slice(0, 2).join(" • ")}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Quick Specs & Actions Card */}

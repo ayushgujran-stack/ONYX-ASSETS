@@ -334,11 +334,12 @@ ${formData.notes ? `*Client Notes:* ${formData.notes}` : ""}`;
                           onChange={(e) => setFormData({ ...formData, residence: e.target.value })}
                           className="w-full bg-[#fffdf1] border border-black/10 rounded-xl px-4 py-3.5 text-sm text-[#141416] focus:outline-none focus:border-[#9c8052] transition-colors"
                         >
-                          <option value="Opulence by Onyx">Opulence by Onyx (Kunjibettu)</option>
-                          <option value="Riviera by Onyx">Riviera by Onyx (Mission Compound)</option>
-                          <option value="A.R. Sattva by Onyx">A.R. Sattva Signature Series</option>
-                          <option value="Onyx Azure Heights">Onyx Azure Heights (Coastal High-Rise)</option>
-                          <option value="Onyx Celestia Sky Residences">Onyx Celestia Sky Residences (Penthouse Tower)</option>
+                          <option value="Opulence by Onyx">Opulence by Onyx (Kunjibettu — Ongoing)</option>
+                          <option value="Eminence by Onyx">Eminence by Onyx (Gundibail–Kalsanka — Ongoing)</option>
+                          <option value="Riviera by Onyx">Riviera by Onyx (Mission Compound — Completed)</option>
+                          <option value="A.R. Sattva by Onyx">A.R. Sattva by Onyx (Sri Krishna Temple Belt — Completed)</option>
+                          <option value="Aura by Onyx">Aura by Onyx (Kakkunje — Pre-Launch)</option>
+                          <option value="Aurora by Onyx">Aurora by Onyx (Future Launch)</option>
                         </select>
                       </div>
 

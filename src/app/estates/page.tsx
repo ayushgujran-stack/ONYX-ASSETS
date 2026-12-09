@@ -62,9 +62,9 @@ export default function EstatesPage() {
                 <h1 className="text-5xl sm:text-7xl lg:text-[6.5rem] font-serif font-light text-[#141416] tracking-tight leading-[0.94]">
                   <MaskedWords
                     segments={[
-                      { text: "The Onyx " },
+                      { text: "Explore Onyx " },
                       {
-                        text: "Residences",
+                        text: "Homes",
                         className: "italic font-normal text-[#9c8052]",
                       },
                     ]}

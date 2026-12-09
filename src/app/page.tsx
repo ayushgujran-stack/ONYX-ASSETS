@@ -66,8 +66,11 @@ export default function Home() {
           onOpenBookVisit={handleOpenBookVisit}
         />
 
-        {/* 3. What Onyx Offers — Core Architectural & Advisory Pillars */}
-        <UpcomingSection onOpenBookVisit={handleOpenBookVisit} />
+        {/* 3. What Onyx Offers & Future Launches (Aura & Aurora) */}
+        <UpcomingSection
+          onSelectProperty={(prop) => setSelectedProperty(prop)}
+          onOpenBookVisit={handleOpenBookVisit}
+        />
 
         {/* Homeowner Voices & Advisory Testimonials */}
         <TestimonialsSection />

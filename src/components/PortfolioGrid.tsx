@@ -8,6 +8,7 @@ import {
   ALL_PORTFOLIO,
   ProjectPhase,
   Property,
+  UPCOMING_CONCEPTS,
 } from "@/data/properties";
 import {
   MaskedWords,
@@ -25,10 +26,11 @@ type StatusFilter = "all" | ProjectPhase;
 type TypeFilter = "all" | "tower" | "riverfront" | "suite";
 
 const STATUS_FILTERS: { key: StatusFilter; label: string }[] = [
-  { key: "all", label: "All" },
+  { key: "all", label: "All Projects" },
   { key: "ongoing", label: "Ongoing Projects" },
-  { key: "completed", label: "Completed" },
+  { key: "completed", label: "Completed Projects" },
   { key: "pre-launch", label: "Pre-Launch" },
+  { key: "future", label: "Future Launches" },
 ];
 
 const TYPE_FILTERS: { key: TypeFilter; label: string }[] = [
@@ -62,11 +64,15 @@ export function PortfolioGrid({
     }
   }, []);
 
-  // Filtered master portfolio for organized Editorial Chapters (all 16 developments)
+  // Filtered master portfolio (Future Launches also surfaces Aura + Aurora)
   const matchingProperties = useMemo(() => {
     return ALL_PORTFOLIO.filter((p) => {
       const matchStatus =
-        statusFilter === "all" || p.projectPhase === statusFilter;
+        statusFilter === "all"
+          ? true
+          : statusFilter === "future"
+            ? p.projectPhase === "pre-launch" || p.projectPhase === "future"
+            : p.projectPhase === statusFilter;
       const matchType = typeFilter === "all" || p.category === typeFilter;
       return matchStatus && matchType;
     });
@@ -101,8 +107,10 @@ export function PortfolioGrid({
               const count =
                 f.key === "all"
                   ? ALL_PORTFOLIO.length
-                  : ALL_PORTFOLIO.filter((p) => p.projectPhase === f.key)
-                      .length;
+                  : f.key === "future"
+                    ? UPCOMING_CONCEPTS.length
+                    : ALL_PORTFOLIO.filter((p) => p.projectPhase === f.key)
+                        .length;
 
               return (
                 <button
@@ -191,6 +199,77 @@ export function PortfolioGrid({
               />
             );
           })}
+
+          {statusFilter === "future" &&
+            UPCOMING_CONCEPTS.filter(
+              (c) => !ALL_PORTFOLIO.some((p) => p.id === c.id)
+            ).map((concept) => (
+              <section
+                key={concept.id}
+                className="py-20 md:py-28 bg-[#fffdf1] relative overflow-clip"
+              >
+                <div className="max-w-[1720px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                  <div className="lg:col-span-7">
+                    <SlidingImage
+                      src={concept.image}
+                      alt={concept.name}
+                      direction="right"
+                      className="aspect-[16/10] rounded-2xl shadow-xl"
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                    />
+                  </div>
+                  <div className="lg:col-span-5 space-y-6">
+                    <div className="flex items-baseline justify-between border-b border-dashed border-black/15 pb-4">
+                      <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#9c8052]">
+                        {concept.location}
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-[#141416] text-[#dfc082] text-[10px] font-mono uppercase tracking-wider">
+                        {concept.status}
+                      </span>
+                    </div>
+                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#141416] font-light leading-[1.02]">
+                      {concept.name}
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#97968d] font-light leading-relaxed">
+                      {concept.description}
+                    </p>
+                    <button
+                      onClick={onOpenBookVisit}
+                      className="px-7 py-3.5 rounded bg-[#141416] text-white text-xs font-mono uppercase tracking-widest hover:bg-[#9c8052] transition-colors shadow-md inline-flex items-center gap-2"
+                    >
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>Register Early Interest</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </section>
+            ))}
+
+          {(statusFilter === "completed" || statusFilter === "all") && (
+            <section className="py-16 md:py-20 bg-[#dcd9c8]/60 border-t border-black/10">
+              <div className="max-w-[1720px] mx-auto px-6 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <span className="text-xs font-mono uppercase tracking-[0.22em] text-[#9c8052] block">
+                    VILLA HERITAGE PORTFOLIO
+                  </span>
+                  <h3 className="text-3xl sm:text-4xl font-serif font-light text-[#141416]">
+                    Over 50 Completed Villas Across Coastal Karnataka
+                  </h3>
+                  <p className="text-sm text-[#2c2b2f]/75 font-light">
+                    In addition to our 5 signature apartment developments, Onyx Assets LLP has delivered 50+ bespoke independent villas. Archival villa photography is being added to our Visual Gallery.
+                  </p>
+                </div>
+                <Link
+                  href="/gallery"
+                  className="shrink-0 px-7 py-3.5 rounded bg-[#141416] text-white text-xs font-mono uppercase tracking-widest hover:bg-[#9c8052] transition-colors shadow-md inline-flex items-center gap-2"
+                >
+                  <span>Visit Gallery</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </section>
+          )}
         </div>
       )}
       </div>{/* /relative z-10 */}

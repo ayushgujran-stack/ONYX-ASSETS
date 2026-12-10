@@ -301,74 +301,74 @@ function EditorialPropertySpread({
         altBackground ? "bg-[#dcd9c8]" : "bg-[#fffdf1]"
       }`}
     >
-      <div className="max-w-[1720px] mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Architectural Photograph Spread (7 Cols) */}
+      <div className="max-w-[1720px] mx-auto px-4 sm:px-6 md:px-12">
+        <div className="grid grid-cols-12 gap-3.5 sm:gap-8 lg:gap-16 items-start lg:items-center">
+          {/* Architectural Photograph Spread (5 Cols mobile, 7 Cols desktop) */}
           <div
             onClick={() => onSelect(property)}
-            className={`lg:col-span-7 cursor-pointer group relative ${
-              reversed ? "lg:order-2" : "lg:order-1"
+            className={`col-span-5 lg:col-span-7 cursor-pointer group relative ${
+              reversed ? "order-2" : "order-1"
             }`}
           >
             <SlidingImage
               src={property.image}
               alt={property.name}
               direction={reversed ? "right" : "left"}
-              className="aspect-[16/10] rounded-2xl shadow-xl"
-              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="aspect-[4/5] sm:aspect-[16/10] rounded-xl sm:rounded-2xl shadow-xl"
+              sizes="(max-width: 1024px) 42vw, 58vw"
             />
           </div>
 
-          {/* Editorial Copy & Spec Matrix (5 Cols) */}
+          {/* Editorial Copy & Spec Matrix (7 Cols mobile, 5 Cols desktop) */}
           <div
-            className={`lg:col-span-5 space-y-7 ${
-              reversed ? "lg:order-1" : "lg:order-2"
+            className={`col-span-7 lg:col-span-5 space-y-2.5 sm:space-y-5 lg:space-y-7 ${
+              reversed ? "order-1" : "order-2"
             }`}
           >
             {/* Single-line Location + Subtle Chapter Index */}
-            <div className="flex items-baseline justify-between border-b border-dashed border-black/15 pb-4">
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#9c8052]">
+            <div className="flex items-baseline justify-between border-b border-dashed border-black/15 pb-1.5 sm:pb-4 gap-2">
+              <span className="text-[9px] sm:text-[11px] font-mono uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#9c8052] truncate">
                 {property.location}
               </span>
-              <span className="font-serif text-5xl sm:text-6xl font-light text-black/15 leading-none select-none">
+              <span className="font-serif text-2xl sm:text-5xl lg:text-6xl font-light text-black/15 leading-none select-none shrink-0">
                 {chapterNumber}
               </span>
             </div>
 
             {/* Masked Editorial Serif Title */}
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#141416] font-light leading-[1.02] tracking-tight">
+            <h2 className="text-xl sm:text-5xl lg:text-6xl font-serif text-[#141416] font-light leading-[1.04] tracking-tight">
               <MaskedWords segments={[{ text: property.name }]} />
             </h2>
 
             {/* Scroll-Scrubbed Architectural Statement */}
             <ScrubbedText
               segments={[{ text: property.description }]}
-              className="text-sm sm:text-base text-[#97968d] font-light leading-relaxed"
+              className="text-[11px] sm:text-base text-[#97968d] font-light leading-relaxed line-clamp-3 sm:line-clamp-none"
             />
 
             {/* Clean 3-Metric Hairline Strip */}
-            <div className="grid grid-cols-3 gap-4 py-4 border-y border-black/10">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-4 py-2 sm:py-4 border-y border-black/10">
               <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#97968d]">
+                <div className="text-[8px] sm:text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#97968d]">
                   Typology
                 </div>
-                <div className="text-xs sm:text-sm font-medium text-[#141416] mt-1">
+                <div className="text-[10px] sm:text-sm font-medium text-[#141416] mt-0.5 sm:mt-1 leading-tight">
                   {property.units || "Signature Home"}
                 </div>
               </div>
               <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#97968d]">
+                <div className="text-[8px] sm:text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#97968d]">
                   Area
                 </div>
-                <div className="text-xs sm:text-sm font-medium text-[#141416] mt-1">
+                <div className="text-[10px] sm:text-sm font-medium text-[#141416] mt-0.5 sm:mt-1 leading-tight">
                   {property.area || "Bespoke"}
                 </div>
               </div>
               <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#97968d]">
+                <div className="text-[8px] sm:text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#97968d]">
                   Status
                 </div>
-                <div className="text-xs sm:text-sm font-medium text-[#9c8052] mt-1">
+                <div className="text-[10px] sm:text-sm font-medium text-[#9c8052] mt-0.5 sm:mt-1 leading-tight">
                   {property.status}
                 </div>
               </div>
@@ -380,22 +380,22 @@ function EditorialPropertySpread({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: EXPO_OUT }}
-              className="flex flex-wrap items-center gap-3 pt-1"
+              className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1"
             >
               <button
                 onClick={() => onSelect(property)}
-                className="group px-7 py-3.5 rounded bg-[#141416] text-white text-xs font-mono uppercase tracking-widest hover:bg-[#9c8052] transition-colors shadow-md flex items-center gap-2"
+                className="group px-3.5 py-2 sm:px-7 sm:py-3.5 rounded bg-[#141416] text-white text-[9px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest hover:bg-[#9c8052] transition-colors shadow-md flex items-center gap-1.5 sm:gap-2"
               >
                 <span>Inspect Residence</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
 
               <Link
                 href={`/estates/${property.id}`}
-                className="px-6 py-3.5 rounded border border-[rgba(20,20,22,0.18)] border-dashed bg-white text-[#141416] hover:border-[#9c8052] hover:text-[#9c8052] text-xs font-mono uppercase tracking-widest transition-colors flex items-center gap-1.5"
+                className="px-3 py-2 sm:px-6 sm:py-3.5 rounded border border-[rgba(20,20,22,0.18)] border-dashed bg-white text-[#141416] hover:border-[#9c8052] hover:text-[#9c8052] text-[9px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest transition-colors flex items-center gap-1"
               >
-                <span>Full Dossier</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <span>Dossier</span>
+                <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               </Link>
 
               {property.projectPhase === "ongoing" && (

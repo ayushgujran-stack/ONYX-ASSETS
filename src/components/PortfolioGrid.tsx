@@ -303,10 +303,10 @@ function EditorialPropertySpread({
     >
       <div className="max-w-[1720px] mx-auto px-4 sm:px-6 md:px-12">
         <div className="grid grid-cols-12 gap-3.5 sm:gap-8 lg:gap-16 items-start lg:items-center">
-          {/* Architectural Photograph Spread (5 Cols mobile, 7 Cols desktop) */}
+          {/* Architectural Photograph Spread (7 Cols mobile & desktop) */}
           <div
             onClick={() => onSelect(property)}
-            className={`col-span-5 lg:col-span-7 cursor-pointer group relative ${
+            className={`col-span-7 lg:col-span-7 cursor-pointer group relative ${
               reversed ? "order-2" : "order-1"
             }`}
           >
@@ -314,88 +314,116 @@ function EditorialPropertySpread({
               src={property.image}
               alt={property.name}
               direction={reversed ? "right" : "left"}
-              className="aspect-[4/5] sm:aspect-[16/10] rounded-xl sm:rounded-2xl shadow-xl"
-              sizes="(max-width: 1024px) 42vw, 58vw"
+              className="aspect-[4/3] sm:aspect-[16/10] rounded-xl sm:rounded-2xl shadow-xl"
+              sizes="(max-width: 1024px) 58vw, 58vw"
             />
           </div>
 
-          {/* Editorial Copy & Spec Matrix (7 Cols mobile, 5 Cols desktop) */}
+          {/* Editorial Copy & Spec Matrix (5 Cols mobile & desktop) */}
           <div
-            className={`col-span-7 lg:col-span-5 space-y-2.5 sm:space-y-5 lg:space-y-7 ${
+            onClick={() => onSelect(property)}
+            className={`col-span-5 lg:col-span-5 space-y-2 sm:space-y-5 lg:space-y-7 cursor-pointer sm:cursor-default ${
               reversed ? "order-1" : "order-2"
             }`}
           >
-            {/* Single-line Location + Subtle Chapter Index */}
-            <div className="flex items-baseline justify-between border-b border-dashed border-black/15 pb-1.5 sm:pb-4 gap-2">
-              <span className="text-[9px] sm:text-[11px] font-mono uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#9c8052] truncate">
+            {/* Single-line Location + Subtle Chapter Index (Desktop/Tablet) */}
+            <div className="hidden sm:flex items-baseline justify-between border-b border-dashed border-black/15 pb-4 gap-2">
+              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#9c8052] truncate">
                 {property.location}
               </span>
-              <span className="font-serif text-2xl sm:text-5xl lg:text-6xl font-light text-black/15 leading-none select-none shrink-0">
+              <span className="font-serif text-5xl lg:text-6xl font-light text-black/15 leading-none select-none shrink-0">
                 {chapterNumber}
               </span>
             </div>
 
             {/* Masked Editorial Serif Title */}
-            <h2 className="text-xl sm:text-5xl lg:text-6xl font-serif text-[#141416] font-light leading-[1.04] tracking-tight">
+            <h2 className="text-lg sm:text-5xl lg:text-6xl font-serif text-[#141416] font-light leading-[1.06] tracking-tight">
               <MaskedWords segments={[{ text: property.name }]} />
             </h2>
 
-            {/* Scroll-Scrubbed Architectural Statement */}
-            <ScrubbedText
-              segments={[{ text: property.description }]}
-              className="text-[11px] sm:text-base text-[#97968d] font-light leading-relaxed line-clamp-3 sm:line-clamp-none"
-            />
+            {/* Concise 3-Point Summary on Mobile */}
+            <ul className="sm:hidden space-y-1.5 text-[11px] font-mono text-[#2c2b2f]">
+              <li className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#9c8052] shrink-0" />
+                <span className="truncate">
+                  {property.location.split(",")[0].split("(")[0].trim()}
+                </span>
+              </li>
+              <li className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                <span className="truncate">{property.status}</span>
+              </li>
+              <li className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#141416] shrink-0" />
+                <span className="truncate">
+                  {property.units?.match(/[\d,&\s]+BHK/i)?.[0]?.trim() || "Apartments"}
+                </span>
+              </li>
+            </ul>
 
-            {/* Clean 3-Metric Hairline Strip */}
-            <div className="grid grid-cols-3 gap-1.5 sm:gap-4 py-2 sm:py-4 border-y border-black/10">
+            <div className="sm:hidden pt-1 inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#9c8052] font-semibold">
+              <span>Overview</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </div>
+
+            {/* Scroll-Scrubbed Architectural Statement (Desktop/Tablet) */}
+            <div className="hidden sm:block">
+              <ScrubbedText
+                segments={[{ text: property.description }]}
+                className="text-sm sm:text-base text-[#97968d] font-light leading-relaxed"
+              />
+            </div>
+
+            {/* Clean 3-Metric Hairline Strip (Desktop/Tablet) */}
+            <div className="hidden sm:grid grid-cols-3 gap-4 py-4 border-y border-black/10">
               <div>
-                <div className="text-[8px] sm:text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#97968d]">
+                <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#97968d]">
                   Typology
                 </div>
-                <div className="text-[10px] sm:text-sm font-medium text-[#141416] mt-0.5 sm:mt-1 leading-tight">
+                <div className="text-xs sm:text-sm font-medium text-[#141416] mt-1 leading-tight">
                   {property.units || "Signature Home"}
                 </div>
               </div>
               <div>
-                <div className="text-[8px] sm:text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#97968d]">
+                <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#97968d]">
                   Area
                 </div>
-                <div className="text-[10px] sm:text-sm font-medium text-[#141416] mt-0.5 sm:mt-1 leading-tight">
+                <div className="text-xs sm:text-sm font-medium text-[#141416] mt-1 leading-tight">
                   {property.area || "Bespoke"}
                 </div>
               </div>
               <div>
-                <div className="text-[8px] sm:text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#97968d]">
+                <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#97968d]">
                   Status
                 </div>
-                <div className="text-[10px] sm:text-sm font-medium text-[#9c8052] mt-0.5 sm:mt-1 leading-tight">
+                <div className="text-xs sm:text-sm font-medium text-[#9c8052] mt-1 leading-tight">
                   {property.status}
                 </div>
               </div>
             </div>
 
-            {/* Editorial Action Row */}
+            {/* Editorial Action Row (Desktop/Tablet) */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: EXPO_OUT }}
-              className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1"
+              className="hidden sm:flex flex-wrap items-center gap-3 pt-1"
             >
               <button
                 onClick={() => onSelect(property)}
-                className="group px-3.5 py-2 sm:px-7 sm:py-3.5 rounded bg-[#141416] text-white text-[9px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest hover:bg-[#9c8052] transition-colors shadow-md flex items-center gap-1.5 sm:gap-2"
+                className="group px-7 py-3.5 rounded bg-[#141416] text-white text-xs font-mono uppercase tracking-widest hover:bg-[#9c8052] transition-colors shadow-md flex items-center gap-2"
               >
                 <span>Inspect Residence</span>
-                <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
 
               <Link
                 href={`/estates/${property.id}`}
-                className="px-3 py-2 sm:px-6 sm:py-3.5 rounded border border-[rgba(20,20,22,0.18)] border-dashed bg-white text-[#141416] hover:border-[#9c8052] hover:text-[#9c8052] text-[9px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest transition-colors flex items-center gap-1"
+                className="px-6 py-3.5 rounded border border-[rgba(20,20,22,0.18)] border-dashed bg-white text-[#141416] hover:border-[#9c8052] hover:text-[#9c8052] text-xs font-mono uppercase tracking-widest transition-colors flex items-center gap-1.5"
               >
                 <span>Dossier</span>
-                <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
 
               {property.projectPhase === "ongoing" && (

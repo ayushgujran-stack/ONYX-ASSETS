@@ -47,7 +47,7 @@ export function ProjectsSlider({ onSelectProperty }: ProjectsSliderProps) {
         aria-hidden="true"
         className="absolute inset-0 z-[1] pointer-events-none select-none overflow-hidden"
       >
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5 sm:gap-3.5 -rotate-3 scale-110 opacity-[0.09] grayscale-[45%] w-full h-full items-center">
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5 sm:gap-3.5 -rotate-3 scale-110 opacity-[0.22] grayscale-[20%] contrast-[1.06] w-full h-full items-center">
           {GALLERY_PHOTOS.slice(0, 10).map((photo, idx) => (
             <div
               key={photo.id}
@@ -69,7 +69,7 @@ export function ProjectsSlider({ onSelectProperty }: ProjectsSliderProps) {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 50% 50%, transparent 25%, #dcd9c8 92%)",
+              "radial-gradient(circle at 50% 50%, transparent 45%, #dcd9c8 98%)",
           }}
         />
       </div>

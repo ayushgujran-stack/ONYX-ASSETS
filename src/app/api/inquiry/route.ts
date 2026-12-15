@@ -81,7 +81,7 @@ export async function POST(request: Request) {
     }
 
     const whatsappPrefill = `https://wa.me/919113925641?text=${encodeURIComponent(
-      `*Onyx Assets Advisory Request*\n*Residence:* ${record.residence}\n*Name:* ${record.name}\n*Phone:* ${record.phone}\n*Preferred:* ${record.date} ${record.timeOfDay}`
+      `Hello Onyx Assets LLP, I would like to schedule a private viewing / receive specifications for your project.\n\n*Project:* ${record.residence}\n*Name:* ${record.name}\n*Phone:* ${record.phone}\n*Preferred:* ${record.date} ${record.timeOfDay}`
     )}`;
 
     return NextResponse.json({

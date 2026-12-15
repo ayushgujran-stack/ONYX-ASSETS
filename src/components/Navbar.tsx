@@ -101,7 +101,7 @@ export function Navbar({ onOpenBookVisit }: NavbarProps) {
               alt="Onyx Assets LLP"
               width={655}
               height={619}
-              className="w-10 h-10 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105 [filter:drop-shadow(1px_0_0_#ffffff)_drop-shadow(-1px_0_0_#ffffff)_drop-shadow(0_1px_0_#ffffff)_drop-shadow(0_-1px_0_#ffffff)_drop-shadow(1px_1px_0_#ffffff)_drop-shadow(-1px_-1px_0_#ffffff)]"
+              className="w-12 h-12 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
               priority
             />
             <div className="flex flex-col">

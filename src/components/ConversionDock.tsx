@@ -61,7 +61,7 @@ export function ConversionDock({
   }, [watchHeroElement]);
 
   const whatsappHref = `https://wa.me/${ONYX_WHATSAPP}?text=${encodeURIComponent(
-    `Hello Onyx Assets Advisory, I would like to schedule a private viewing / receive specifications for ${residence}.`
+    "Hello Onyx Assets LLP, I would like to schedule a private viewing / receive specifications for your project."
   )}`;
 
   const handleQuickSubmit = async (e: React.FormEvent) => {
@@ -249,7 +249,7 @@ export function ConversionDock({
 
                   <a
                     href={`https://wa.me/${ONYX_WHATSAPP}?text=${encodeURIComponent(
-                      `*VIP Site Visit Request*\nResidence: ${residence}\nName: ${name}\nPhone: ${phone}\nDate: ${date || "Flexible"}\nWindow: ${slot}`
+                      `Hello Onyx Assets LLP, I would like to schedule a private viewing / receive specifications for your project.\n\n*Project:* ${residence}\n*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date || "Flexible"}\n*Window:* ${slot}`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

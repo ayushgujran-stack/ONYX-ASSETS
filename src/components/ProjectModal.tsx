@@ -420,7 +420,7 @@ export function ProjectModal({
 
                 <a
                   href={`https://wa.me/919113925641?text=${encodeURIComponent(
-                    `Hello Onyx Assets Advisory, I would like specifications and availability for ${property.name} (${property.location}).`
+                    `Hello Onyx Assets LLP, I would like specifications and availability for ${property.name} (${property.location}).`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

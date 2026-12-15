@@ -43,7 +43,8 @@ export default function ConsultationPage() {
   });
 
   const getInquirySummary = () => {
-    return `*Inquiry for Onyx Assets LLP*
+    return `Hello Onyx Assets LLP, I would like to schedule a private viewing / receive specifications for your project.
+
 *Project:* ${formData.residence}
 *Client Name:* ${formData.name}
 *Phone:* ${formData.phone}

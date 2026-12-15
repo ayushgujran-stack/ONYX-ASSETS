@@ -83,7 +83,7 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
                 alt="Onyx Assets LLP"
                 width={655}
                 height={619}
-                className="w-9 h-9 object-contain shrink-0 [filter:drop-shadow(1px_0_0_#ffffff)_drop-shadow(-1px_0_0_#ffffff)_drop-shadow(0_1px_0_#ffffff)_drop-shadow(0_-1px_0_#ffffff)]"
+                className="w-11 h-11 object-contain shrink-0"
               />
               <span className="font-serif text-lg tracking-widest uppercase font-medium">
                 ONYX ASSETS LLP

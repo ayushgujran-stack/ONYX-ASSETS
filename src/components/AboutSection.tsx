@@ -9,11 +9,22 @@ import {
   AnimatedCounter,
 } from "@/components/ui/motion-primitives";
 import { ConcreteTexture } from "@/components/ui/ConcreteTexture";
+import type { CompanyStatItem } from "@/lib/cms-defaults";
 
-export function AboutSection() {
+function parseStatValue(raw: string): { value: number; unit: string } {
+  const match = raw.trim().match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!match) return { value: 0, unit: raw };
+  return { value: Number(match[1]), unit: match[2] || "" };
+}
+
+interface AboutSectionProps {
+  stats?: CompanyStatItem[];
+}
+
+export function AboutSection({ stats: cmsStats }: AboutSectionProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  const stats = [
+  const defaultStats = [
     {
       value: 50,
       unit: "+",
@@ -35,6 +46,18 @@ export function AboutSection() {
       label: "Structural trust and certified RERA compliance on every development.",
     },
   ];
+
+  const stats =
+    cmsStats && cmsStats.length > 0
+      ? cmsStats.map((s) => {
+          const parsed = parseStatValue(s.value);
+          return {
+            value: parsed.value,
+            unit: parsed.unit,
+            label: s.sub || s.label,
+          };
+        })
+      : defaultStats;
 
   return (
     <section

@@ -17,11 +17,16 @@ import {
   PILLARS,
   Property,
   UPCOMING_CONCEPTS,
+  type UpcomingConcept,
 } from "@/data/properties";
+import type { PillarItem } from "@/lib/cms-defaults";
 import { MaskedWords } from "@/components/ui/motion-primitives";
 import { ConcreteTexture } from "@/components/ui/ConcreteTexture";
 
 interface UpcomingSectionProps {
+  properties?: Property[];
+  pillars?: PillarItem[];
+  upcomingConcepts?: UpcomingConcept[];
   onSelectProperty?: (property: Property) => void;
   onOpenBookVisit: () => void;
 }
@@ -31,10 +36,19 @@ const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 const OFFERING_ICONS = [ShieldCheck, Sparkles, Building2, Compass];
 
 export function UpcomingSection({
+  properties,
+  pillars,
+  upcomingConcepts,
   onSelectProperty,
   onOpenBookVisit,
 }: UpcomingSectionProps) {
   const prefersReducedMotion = useReducedMotion();
+  const portfolioList = properties && properties.length > 0 ? properties : ALL_PORTFOLIO;
+  const pillarList = pillars && pillars.length > 0 ? pillars : PILLARS;
+  const conceptList =
+    upcomingConcepts && upcomingConcepts.length > 0
+      ? upcomingConcepts
+      : UPCOMING_CONCEPTS;
 
   return (
     <section
@@ -96,7 +110,7 @@ export function UpcomingSection({
 
           {/* 4 Core Onyx Pillars Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PILLARS.map((pillar, idx) => {
+            {pillarList.map((pillar, idx) => {
               const Icon = OFFERING_ICONS[idx % OFFERING_ICONS.length];
               return (
                 <motion.div
@@ -157,8 +171,8 @@ export function UpcomingSection({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {UPCOMING_CONCEPTS.map((concept) => {
-              const matchedProp = ALL_PORTFOLIO.find((p) => p.id === concept.id);
+            {conceptList.map((concept) => {
+              const matchedProp = portfolioList.find((p) => p.id === concept.id);
               return (
                 <div
                   key={concept.id}

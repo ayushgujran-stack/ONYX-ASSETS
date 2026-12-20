@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
 import { MaskedWords, ScrubbedText } from "@/components/ui/motion-primitives";
 import { ConcreteTexture } from "@/components/ui/ConcreteTexture";
+import type { FaqItem } from "@/lib/cms-defaults";
 
 const FAQS = [
   {
@@ -34,9 +35,10 @@ const FAQS = [
   },
 ];
 
-export function FaqSection() {
+export function FaqSection({ faqs: cmsFaqs }: { faqs?: FaqItem[] }) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   const prefersReducedMotion = useReducedMotion();
+  const faqList = cmsFaqs && cmsFaqs.length > 0 ? cmsFaqs : FAQS;
 
   const toggle = (idx: number) => {
     setOpenIdx(openIdx === idx ? null : idx);
@@ -88,7 +90,7 @@ export function FaqSection() {
 
           {/* Right Minimalist Hairline Accordion */}
           <div className="lg:col-span-7 divide-y divide-black/10 border-y border-black/10">
-            {FAQS.map((faq, idx) => {
+            {faqList.map((faq, idx) => {
               const isOpen = openIdx === idx;
               return (
                 <motion.div

@@ -2,18 +2,37 @@
 
 import React, { useMemo } from "react";
 import Image from "next/image";
-import { ALL_PORTFOLIO, GALLERY_PHOTOS, Property } from "@/data/properties";
+import {
+  ALL_PORTFOLIO,
+  GALLERY_PHOTOS,
+  GalleryPhoto,
+  Property,
+} from "@/data/properties";
 import { SocialCards, CardItem } from "@/components/ui/card-fan-carousel";
 import { MaskedWords } from "@/components/ui/motion-primitives";
 import { ConcreteTexture } from "@/components/ui/ConcreteTexture";
 
 interface ProjectsSliderProps {
+  properties?: Property[];
+  galleryPhotos?: GalleryPhoto[];
   onSelectProperty: (property: Property) => void;
   onOpenBookVisit?: () => void;
 }
 
-export function ProjectsSlider({ onSelectProperty }: ProjectsSliderProps) {
-  const allProperties = useMemo(() => ALL_PORTFOLIO, []);
+export function ProjectsSlider({
+  properties,
+  galleryPhotos,
+  onSelectProperty,
+}: ProjectsSliderProps) {
+  const allProperties = useMemo(
+    () => (properties && properties.length > 0 ? properties : ALL_PORTFOLIO),
+    [properties]
+  );
+  const bgPhotos = useMemo(() => {
+    const source =
+      galleryPhotos && galleryPhotos.length > 0 ? galleryPhotos : GALLERY_PHOTOS;
+    return source.filter((item) => item.mediaType !== "video");
+  }, [galleryPhotos]);
 
   const cards: CardItem[] = useMemo(
     () =>
@@ -48,7 +67,7 @@ export function ProjectsSlider({ onSelectProperty }: ProjectsSliderProps) {
         className="absolute inset-0 z-[1] pointer-events-none select-none overflow-hidden"
       >
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5 sm:gap-3.5 -rotate-3 scale-110 opacity-[0.22] grayscale-[20%] contrast-[1.06] w-full h-full items-center">
-          {GALLERY_PHOTOS.slice(0, 10).map((photo, idx) => (
+          {bgPhotos.slice(0, 10).map((photo, idx) => (
             <div
               key={photo.id}
               className={`relative aspect-[4/3] w-full rounded-xl overflow-hidden ${

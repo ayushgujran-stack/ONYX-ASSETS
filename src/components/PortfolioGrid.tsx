@@ -9,6 +9,7 @@ import {
   ProjectPhase,
   Property,
   UPCOMING_CONCEPTS,
+  type UpcomingConcept,
 } from "@/data/properties";
 import {
   MaskedWords,
@@ -18,6 +19,8 @@ import {
 import { ConcreteTexture } from "@/components/ui/ConcreteTexture";
 
 interface PortfolioGridProps {
+  properties?: Property[];
+  upcomingConcepts?: UpcomingConcept[];
   onSelectProperty: (p: Property) => void;
   onOpenBookVisit: () => void;
 }
@@ -43,9 +46,15 @@ const TYPE_FILTERS: { key: TypeFilter; label: string }[] = [
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 
 export function PortfolioGrid({
+  properties: cmsProperties,
+  upcomingConcepts: cmsConcepts,
   onSelectProperty,
   onOpenBookVisit,
 }: PortfolioGridProps) {
+  const portfolioList =
+    cmsProperties && cmsProperties.length > 0 ? cmsProperties : ALL_PORTFOLIO;
+  const conceptsList =
+    cmsConcepts && cmsConcepts.length > 0 ? cmsConcepts : UPCOMING_CONCEPTS;
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
 
@@ -66,7 +75,7 @@ export function PortfolioGrid({
 
   // Filtered master portfolio (Future Launches also surfaces Aura + Aurora)
   const matchingProperties = useMemo(() => {
-    return ALL_PORTFOLIO.filter((p) => {
+    return portfolioList.filter((p) => {
       const matchStatus =
         statusFilter === "all"
           ? true
@@ -106,10 +115,10 @@ export function PortfolioGrid({
               const isActive = statusFilter === f.key;
               const count =
                 f.key === "all"
-                  ? ALL_PORTFOLIO.length
+                  ? portfolioList.length
                   : f.key === "future"
-                    ? UPCOMING_CONCEPTS.length
-                    : ALL_PORTFOLIO.filter((p) => p.projectPhase === f.key)
+                    ? conceptsList.length
+                    : portfolioList.filter((p) => p.projectPhase === f.key)
                         .length;
 
               return (
@@ -201,8 +210,8 @@ export function PortfolioGrid({
           })}
 
           {statusFilter === "future" &&
-            UPCOMING_CONCEPTS.filter(
-              (c) => !ALL_PORTFOLIO.some((p) => p.id === c.id)
+            conceptsList.filter(
+              (c) => !portfolioList.some((p) => p.id === c.id)
             ).map((concept) => (
               <section
                 key={concept.id}

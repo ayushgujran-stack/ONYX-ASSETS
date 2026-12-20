@@ -3,7 +3,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Quote, ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
-import { CLIENT_TESTIMONIALS } from "@/data/properties";
+import { CLIENT_TESTIMONIALS, type ClientTestimonial } from "@/data/properties";
 import { ConcreteTexture } from "@/components/ui/ConcreteTexture";
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
@@ -28,7 +28,13 @@ function GoldAvatarIcon({ className = "w-20 h-20" }: { className?: string }) {
   );
 }
 
-export function TestimonialsSection() {
+interface TestimonialsSectionProps {
+  testimonials?: ClientTestimonial[];
+}
+
+export function TestimonialsSection({
+  testimonials: cmsTestimonials,
+}: TestimonialsSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -36,14 +42,20 @@ export function TestimonialsSection() {
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
 
-  const total = CLIENT_TESTIMONIALS.length;
-  const currentReview = CLIENT_TESTIMONIALS[activeIndex];
+  const list =
+    cmsTestimonials && cmsTestimonials.length > 0
+      ? cmsTestimonials
+      : CLIENT_TESTIMONIALS;
 
-  const prevIndex = (activeIndex - 1 + total) % total;
-  const nextIndex = (activeIndex + 1) % total;
+  const total = list.length;
+  const safeIndex = activeIndex % total;
+  const currentReview = list[safeIndex];
 
-  const prevReview = CLIENT_TESTIMONIALS[prevIndex];
-  const nextReview = CLIENT_TESTIMONIALS[nextIndex];
+  const prevIndex = (safeIndex - 1 + total) % total;
+  const nextIndex = (safeIndex + 1) % total;
+
+  const prevReview = list[prevIndex];
+  const nextReview = list[nextIndex];
 
   const handlePrev = (e?: React.MouseEvent) => {
     e?.stopPropagation();
@@ -226,11 +238,11 @@ export function TestimonialsSection() {
 
               {/* Mobile Pagination Dots for intuitive touch browsing */}
               <div className="flex sm:hidden items-center justify-center gap-2 mt-6">
-                {CLIENT_TESTIMONIALS.map((_, i) => (
+                {list.map((_, i) => (
                   <button
                     key={i}
                     onClick={() => setActiveIndex(i)}
-                    aria-label={`View story of ${CLIENT_TESTIMONIALS[i].name}`}
+                    aria-label={`View story of ${list[i].name}`}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
                       i === activeIndex ? "w-6 bg-[#dfc082]" : "w-1.5 bg-white/20"
                     }`}

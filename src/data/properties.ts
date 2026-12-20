@@ -80,6 +80,9 @@ export interface GalleryPhoto {
   location: string;
   src: string;
   aspect: "landscape" | "portrait" | "wide";
+  mediaType?: "image" | "video";
+  poster?: string;
+  durationSec?: number;
 }
 
 export interface ClientTestimonial {

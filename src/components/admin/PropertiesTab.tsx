@@ -1,0 +1,726 @@
+"use client";
+
+import React, { useState } from "react";
+import { Plus, Pencil, Trash2, Upload, X, Check } from "lucide-react";
+import type { ProjectPhase, Property } from "@/data/properties";
+
+interface PropertiesTabProps {
+  initialProperties: Property[];
+  onNotify: (msg: string) => void;
+}
+
+const PHASES: { value: ProjectPhase; label: string }[] = [
+  { value: "ongoing", label: "Ongoing" },
+  { value: "completed", label: "Completed" },
+  { value: "pre-launch", label: "Pre-Launch" },
+  { value: "future", label: "Future Vision" },
+];
+
+const STATUSES: Property["status"][] = [
+  "Ongoing",
+  "Newly Launched",
+  "Pre-Launch",
+  "Completed",
+  "Signature Collection",
+  "Future Vision",
+  "Exclusive",
+  "Sold",
+];
+
+const CATEGORIES: { value: Property["category"]; label: string }[] = [
+  { value: "tower", label: "Luxury Tower" },
+  { value: "riverfront", label: "Riverfront Residence" },
+  { value: "suite", label: "Signature Suite" },
+];
+
+const EMPTY_PROPERTY: Property = {
+  id: "",
+  name: "",
+  tagline: "",
+  category: "tower",
+  projectPhase: "ongoing",
+  status: "Ongoing",
+  location: "Udupi, Karnataka",
+  mapQuery: "",
+  googleMapsUrl: "",
+  area: "1,100 – 1,900 sq.ft",
+  units: "2, 3 & 4 BHK Luxury Apartments",
+  totalUnits: "Limited Edition Residences",
+  possession: "Dec 2027",
+  landParcel: "",
+  reraId: "",
+  reraUrl: "",
+  description: "",
+  image: "/images/opulence-elevation-clean.jpg",
+  gallery: [],
+  floorPlanImage: "",
+  floorPlans: [],
+  unitPlans: [],
+  proximities: [],
+  specifications: [],
+  approvedBanks: ["SBI", "HDFC Bank", "ICICI Bank"],
+  architect: "Onyx Design Atelier",
+  legalAdvisor: "RERA Compliant Advisory",
+  features: [],
+  brochureUrl: "",
+  price: "",
+};
+
+export function PropertiesTab({
+  initialProperties,
+  onNotify,
+}: PropertiesTabProps) {
+  const [items, setItems] = useState<Property[]>(initialProperties);
+  const [phaseFilter, setPhaseFilter] = useState<string>("all");
+  const [editing, setEditing] = useState<Property | null>(null);
+  const [isNew, setIsNew] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [uploadingField, setUploadingField] = useState<string | null>(null);
+
+  const uploadFile = async (
+    file: File,
+    folder: string
+  ): Promise<string | null> => {
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("folder", folder);
+    const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+    const data = await res.json();
+    if (!res.ok) {
+      onNotify(data.error || "Upload failed");
+      return null;
+    }
+    return data.url as string;
+  };
+
+  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !editing) return;
+    setUploadingField("cover");
+    const url = await uploadFile(file, "properties");
+    if (url) setEditing({ ...editing, image: url });
+    setUploadingField(null);
+  };
+
+  const handleBrochureUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file || !editing) return;
+    setUploadingField("brochure");
+    const url = await uploadFile(file, "brochures");
+    if (url) setEditing({ ...editing, brochureUrl: url });
+    setUploadingField(null);
+  };
+
+  const handleFloorPlanUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file || !editing) return;
+    setUploadingField("floorplan");
+    const url = await uploadFile(file, "floorplans");
+    if (url) setEditing({ ...editing, floorPlanImage: url });
+    setUploadingField(null);
+  };
+
+  const handleGalleryUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const files = e.target.files;
+    if (!files || files.length === 0 || !editing) return;
+    setUploadingField("gallery");
+    const newUrls: string[] = [];
+    for (const f of Array.from(files)) {
+      const url = await uploadFile(f, "properties");
+      if (url) newUrls.push(url);
+    }
+    if (newUrls.length > 0) {
+      setEditing({
+        ...editing,
+        gallery: [...(editing.gallery || []), ...newUrls],
+      });
+    }
+    setUploadingField(null);
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editing) return;
+    setSaving(true);
+    try {
+      const res = await fetch("/api/admin/properties", {
+        method: isNew ? "POST" : "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(editing),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Save failed");
+
+      if (isNew) {
+        setItems((prev) => [...prev, data.property]);
+        onNotify(`Added ${data.property.name}.`);
+      } else {
+        setItems((prev) =>
+          prev.map((p) => (p.id === data.property.id ? data.property : p))
+        );
+        onNotify(`Saved ${data.property.name}.`);
+      }
+      setEditing(null);
+      setIsNew(false);
+    } catch (err) {
+      onNotify(
+        err instanceof Error ? err.message : "Could not save property."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async (id: string, name: string) => {
+    if (!confirm(`Delete ${name} from the portfolio?`)) return;
+    try {
+      const res = await fetch(
+        `/api/admin/properties?id=${encodeURIComponent(id)}`,
+        { method: "DELETE" }
+      );
+      if (!res.ok) throw new Error("Delete failed");
+      setItems((prev) => prev.filter((p) => p.id !== id));
+      onNotify(`Removed ${name}.`);
+    } catch {
+      onNotify("Failed to delete property.");
+    }
+  };
+
+  const filtered =
+    phaseFilter === "all"
+      ? items
+      : items.filter((p) => p.projectPhase === phaseFilter);
+
+  if (editing) {
+    return (
+      <form onSubmit={handleSave} className="space-y-6">
+        <div className="flex items-center justify-between pb-4 border-b border-[#eaeaea]">
+          <div>
+            <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#9c8052]">
+              {isNew ? "New Residence" : `Editing ${editing.name}`}
+            </span>
+            <h2 className="text-lg font-medium text-[#141416] mt-0.5">
+              Residence Specification & Media
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setEditing(null);
+              setIsNew(false);
+            }}
+            className="inline-flex items-center gap-1 text-xs font-mono text-[#6f6f68] hover:text-[#141416]"
+          >
+            <X className="w-4 h-4" />
+            <span>Back to List</span>
+          </button>
+        </div>
+
+        {/* Core Identity */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Project Name *
+            </label>
+            <input
+              required
+              value={editing.name}
+              onChange={(e) => setEditing({ ...editing, name: e.target.value })}
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              URL Slug / ID (e.g. opulence)
+            </label>
+            <input
+              value={editing.id}
+              disabled={!isNew}
+              onChange={(e) => setEditing({ ...editing, id: e.target.value })}
+              placeholder="auto-generated if empty"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg disabled:bg-[#f7f6f2]"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Phase
+            </label>
+            <select
+              value={editing.projectPhase}
+              onChange={(e) =>
+                setEditing({
+                  ...editing,
+                  projectPhase: e.target.value as ProjectPhase,
+                })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            >
+              {PHASES.map((ph) => (
+                <option key={ph.value} value={ph.value}>
+                  {ph.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Status Badge
+            </label>
+            <select
+              value={editing.status}
+              onChange={(e) =>
+                setEditing({
+                  ...editing,
+                  status: e.target.value as Property["status"],
+                })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            >
+              {STATUSES.map((st) => (
+                <option key={st} value={st}>
+                  {st}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Format Category
+            </label>
+            <select
+              value={editing.category}
+              onChange={(e) =>
+                setEditing({
+                  ...editing,
+                  category: e.target.value as Property["category"],
+                })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            >
+              {CATEGORIES.map((cat) => (
+                <option key={cat.value} value={cat.value}>
+                  {cat.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Location
+            </label>
+            <input
+              value={editing.location}
+              onChange={(e) =>
+                setEditing({ ...editing, location: e.target.value })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Typology (Units Label)
+            </label>
+            <input
+              value={editing.units || ""}
+              onChange={(e) =>
+                setEditing({ ...editing, units: e.target.value })
+              }
+              placeholder="2, 3 & 4 BHK Luxury Apartments"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Area Range
+            </label>
+            <input
+              value={editing.area || ""}
+              onChange={(e) => setEditing({ ...editing, area: e.target.value })}
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Total Units
+            </label>
+            <input
+              value={editing.totalUnits || ""}
+              onChange={(e) =>
+                setEditing({ ...editing, totalUnits: e.target.value })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Possession / Completion
+            </label>
+            <input
+              value={editing.possession || ""}
+              onChange={(e) =>
+                setEditing({ ...editing, possession: e.target.value })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              RERA ID
+            </label>
+            <input
+              value={editing.reraId || ""}
+              onChange={(e) =>
+                setEditing({ ...editing, reraId: e.target.value })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Google Maps Link
+            </label>
+            <input
+              value={editing.googleMapsUrl || ""}
+              onChange={(e) =>
+                setEditing({ ...editing, googleMapsUrl: e.target.value })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4">
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Tagline
+            </label>
+            <input
+              value={editing.tagline}
+              onChange={(e) =>
+                setEditing({ ...editing, tagline: e.target.value })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Detailed Overview
+            </label>
+            <textarea
+              rows={4}
+              value={editing.description}
+              onChange={(e) =>
+                setEditing({ ...editing, description: e.target.value })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              Key Features (comma separated)
+            </label>
+            <input
+              value={(editing.features || []).join(", ")}
+              onChange={(e) =>
+                setEditing({
+                  ...editing,
+                  features: e.target.value
+                    .split(",")
+                    .map((s) => s.trim())
+                    .filter(Boolean),
+                })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+            />
+          </div>
+        </div>
+
+        {/* Media & Documents */}
+        <div className="p-4 rounded-xl bg-[#fcfcfa] border border-[#eaeaea] space-y-4">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#9c8052] block">
+            Media, Floor Plans & Brochure
+          </span>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Cover Image */}
+            <div className="space-y-2">
+              <label className="block text-[11px] font-mono uppercase text-[#6f6f68]">
+                Cover Elevation Image
+              </label>
+              <input
+                value={editing.image}
+                onChange={(e) =>
+                  setEditing({ ...editing, image: e.target.value })
+                }
+                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#e2e1da] rounded-lg"
+              />
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e2e1da] bg-white text-xs cursor-pointer hover:border-[#141416]">
+                <Upload className="w-3.5 h-3.5" />
+                <span>
+                  {uploadingField === "cover" ? "Uploading..." : "Upload Cover"}
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleCoverUpload}
+                />
+              </label>
+            </div>
+
+            {/* Floor Plan Image */}
+            <div className="space-y-2">
+              <label className="block text-[11px] font-mono uppercase text-[#6f6f68]">
+                Primary Floor Plan Image
+              </label>
+              <input
+                value={editing.floorPlanImage || ""}
+                onChange={(e) =>
+                  setEditing({ ...editing, floorPlanImage: e.target.value })
+                }
+                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#e2e1da] rounded-lg"
+              />
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e2e1da] bg-white text-xs cursor-pointer hover:border-[#141416]">
+                <Upload className="w-3.5 h-3.5" />
+                <span>
+                  {uploadingField === "floorplan"
+                    ? "Uploading..."
+                    : "Upload Plan"}
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleFloorPlanUpload}
+                />
+              </label>
+            </div>
+
+            {/* Brochure PDF */}
+            <div className="space-y-2">
+              <label className="block text-[11px] font-mono uppercase text-[#6f6f68]">
+                Brochure PDF URL
+              </label>
+              <input
+                value={editing.brochureUrl || ""}
+                onChange={(e) =>
+                  setEditing({ ...editing, brochureUrl: e.target.value })
+                }
+                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#e2e1da] rounded-lg"
+              />
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e2e1da] bg-white text-xs cursor-pointer hover:border-[#141416]">
+                <Upload className="w-3.5 h-3.5" />
+                <span>
+                  {uploadingField === "brochure"
+                    ? "Uploading..."
+                    : "Upload PDF"}
+                </span>
+                <input
+                  type="file"
+                  accept="application/pdf"
+                  className="hidden"
+                  onChange={handleBrochureUpload}
+                />
+              </label>
+            </div>
+          </div>
+
+          {/* Multi-image Gallery */}
+          <div className="pt-3 border-t border-[#eaeaea] space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="text-[11px] font-mono uppercase text-[#6f6f68]">
+                Project Gallery Slides ({(editing.gallery || []).length})
+              </label>
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e2e1da] bg-white text-xs cursor-pointer hover:border-[#141416]">
+                <Upload className="w-3.5 h-3.5" />
+                <span>
+                  {uploadingField === "gallery"
+                    ? "Uploading..."
+                    : "Add Gallery Images"}
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="hidden"
+                  onChange={handleGalleryUpload}
+                />
+              </label>
+            </div>
+            {(editing.gallery || []).length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {(editing.gallery || []).map((url, idx) => (
+                  <div
+                    key={`${url}-${idx}`}
+                    className="relative w-20 h-16 rounded-lg overflow-hidden border border-[#eaeaea] group"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={url}
+                      alt=""
+                      className="w-full h-full object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEditing({
+                          ...editing,
+                          gallery: (editing.gallery || []).filter(
+                            (_, i) => i !== idx
+                          ),
+                        })
+                      }
+                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                      title="Remove image"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            onClick={() => {
+              setEditing(null);
+              setIsNew(false);
+            }}
+            className="px-4 py-2 rounded-lg border border-[#e2e1da] text-xs font-mono uppercase text-[#6f6f68]"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            disabled={saving}
+            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#9c8052] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#141416] transition-colors disabled:opacity-50"
+          >
+            <Check className="w-3.5 h-3.5" />
+            <span>
+              {saving
+                ? "Saving..."
+                : isNew
+                  ? "Create Residence"
+                  : "Save Residence"}
+            </span>
+          </button>
+        </div>
+      </form>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#eaeaea]">
+        <div>
+          <h2 className="text-lg font-medium text-[#141416]">
+            Onyx Homes & Portfolio ({items.length})
+          </h2>
+          <p className="text-xs text-[#6f6f68] mt-0.5">
+            Manage ongoing, completed, and pre-launch residences, floor plans, and brochures.
+          </p>
+        </div>
+        <button
+          onClick={() => {
+            setEditing({ ...EMPTY_PROPERTY });
+            setIsNew(true);
+          }}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#141416] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#9c8052] transition-colors self-start"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          <span>Add Residence</span>
+        </button>
+      </div>
+
+      {/* Phase Filter */}
+      <div className="flex flex-wrap gap-2">
+        {[{ value: "all", label: "All Phases" }, ...PHASES].map((tab) => {
+          const count =
+            tab.value === "all"
+              ? items.length
+              : items.filter((p) => p.projectPhase === tab.value).length;
+          const active = phaseFilter === tab.value;
+          return (
+            <button
+              key={tab.value}
+              onClick={() => setPhaseFilter(tab.value)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
+                active
+                  ? "bg-[#141416] text-white border-[#141416]"
+                  : "bg-white text-[#6f6f68] border-[#eaeaea] hover:text-[#141416]"
+              }`}
+            >
+              {tab.label} ({count})
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Property Table/Rows */}
+      <div className="divide-y divide-[#eaeaea] border border-[#eaeaea] rounded-xl overflow-hidden bg-white">
+        {filtered.map((prop) => (
+          <div
+            key={prop.id}
+            className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#fcfcfa] transition-colors"
+          >
+            <div className="flex items-center gap-4 min-w-0">
+              <div className="w-16 h-12 rounded-lg overflow-hidden bg-[#f7f6f2] border border-[#eaeaea] shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={prop.image}
+                  alt={prop.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-sm font-medium text-[#141416] truncate">
+                    {prop.name}
+                  </h3>
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f7f6f2] border border-[#e5e4dc] text-[#9c8052]">
+                    {prop.projectPhase}
+                  </span>
+                </div>
+                <p className="text-xs text-[#6f6f68] truncate mt-0.5">
+                  {prop.location} • {prop.units} • {prop.totalUnits}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => {
+                  setEditing(prop);
+                  setIsNew(false);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#6f6f68] hover:text-[#141416] hover:border-[#141416]"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                <span>Edit</span>
+              </button>
+              <button
+                onClick={() => handleDelete(prop.id, prop.name)}
+                className="p-1.5 rounded-lg border border-[#eaeaea] text-[#6f6f68] hover:text-red-600 hover:border-red-300"
+                title="Delete"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

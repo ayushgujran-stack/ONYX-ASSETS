@@ -10,7 +10,8 @@ import {
   CheckCircle2,
   ArrowUpRight,
 } from "lucide-react";
-import { ALL_PORTFOLIO } from "@/data/properties";
+import { ALL_PORTFOLIO, type Property } from "@/data/properties";
+import type { SiteContactSettings } from "@/lib/cms-defaults";
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 const ONYX_WHATSAPP = "919113925641";
@@ -19,6 +20,8 @@ const ONYX_PHONE = "+919113925641";
 interface ConversionDockProps {
   activePropertyName?: string;
   watchHeroElement?: boolean;
+  properties?: Property[];
+  contact?: SiteContactSettings;
 }
 
 const ALL_SELECTABLE_ESTATES = ALL_PORTFOLIO.map((p) => p.name);
@@ -26,7 +29,14 @@ const ALL_SELECTABLE_ESTATES = ALL_PORTFOLIO.map((p) => p.name);
 export function ConversionDock({
   activePropertyName,
   watchHeroElement = false,
+  properties,
+  contact,
 }: ConversionDockProps) {
+  const waPhone = (contact?.whatsappPhone || ONYX_WHATSAPP).replace(/\D/g, "") || ONYX_WHATSAPP;
+  const selectableEstates =
+    properties && properties.length > 0
+      ? properties.map((p) => p.name)
+      : ALL_SELECTABLE_ESTATES;
   const prefersReducedMotion = useReducedMotion();
   const [isVisible, setIsVisible] = useState(!watchHeroElement);
   const [dockExpanded, setDockExpanded] = useState(false);
@@ -60,8 +70,9 @@ export function ConversionDock({
     return () => window.removeEventListener("scroll", handleScroll);
   }, [watchHeroElement]);
 
-  const whatsappHref = `https://wa.me/${ONYX_WHATSAPP}?text=${encodeURIComponent(
-    "Hello Onyx Assets LLP, I would like to schedule a private viewing / receive specifications for your project."
+  const whatsappHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(
+    contact?.whatsappGreeting ||
+      "Hello Onyx Assets LLP, I would like to schedule a private viewing / receive specifications for your project."
   )}`;
 
   const handleQuickSubmit = async (e: React.FormEvent) => {
@@ -248,7 +259,7 @@ export function ConversionDock({
                   </div>
 
                   <a
-                    href={`https://wa.me/${ONYX_WHATSAPP}?text=${encodeURIComponent(
+                    href={`https://wa.me/${waPhone}?text=${encodeURIComponent(
                       `Hello Onyx Assets LLP, I would like to schedule a private viewing / receive specifications for your project.\n\n*Project:* ${residence}\n*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date || "Flexible"}\n*Window:* ${slot}`
                     )}`}
                     target="_blank"
@@ -283,7 +294,7 @@ export function ConversionDock({
                         onChange={(e) => setSelectedResidence(e.target.value)}
                         className="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm text-[#141416] focus:outline-none focus:border-[#9c8052]"
                       >
-                        {ALL_SELECTABLE_ESTATES.map((est) => (
+                        {selectableEstates.map((est) => (
                           <option key={est} value={est}>
                             {est}
                           </option>

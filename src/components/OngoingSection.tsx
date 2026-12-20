@@ -9,6 +9,7 @@ import { MaskedWords, SlidingImage } from "@/components/ui/motion-primitives";
 import { ConcreteTexture } from "@/components/ui/ConcreteTexture";
 
 interface OngoingSectionProps {
+  properties?: Property[];
   onSelectProperty: (property: Property) => void;
   onOpenBookVisit: () => void;
 }
@@ -25,16 +26,19 @@ const PHASE_TABS: { key: FilterOption; label: string }[] = [
 ];
 
 export function OngoingSection({
+  properties,
   onSelectProperty,
   onOpenBookVisit,
 }: OngoingSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const [phaseFilter, setPhaseFilter] = useState<FilterOption>("all");
 
+  const sourceList = properties && properties.length > 0 ? properties : ALL_PORTFOLIO;
+
   const visibleProperties = useMemo(() => {
-    if (phaseFilter === "all") return ALL_PORTFOLIO;
-    return ALL_PORTFOLIO.filter((p) => p.projectPhase === phaseFilter);
-  }, [phaseFilter]);
+    if (phaseFilter === "all") return sourceList;
+    return sourceList.filter((p) => p.projectPhase === phaseFilter);
+  }, [phaseFilter, sourceList]);
 
   return (
     <section

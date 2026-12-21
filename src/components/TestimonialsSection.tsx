@@ -122,7 +122,7 @@ export function TestimonialsSection({
                 className="max-w-3xl mb-8 sm:mb-16 space-y-2.5 sm:space-y-3 select-none px-2"
               >
                 <span className="text-xs font-mono tracking-[0.25em] text-[#dfc082] uppercase block">
-                  (RESIDENT STORIES)
+                  RESIDENT STORIES
                 </span>
                 <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif text-[#fffdf1] font-light tracking-tight leading-[1.1]">
                   Voices of{" "}

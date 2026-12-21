@@ -63,7 +63,7 @@ export function FaqSection({ faqs: cmsFaqs }: { faqs?: FaqItem[] }) {
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="text-xs font-mono tracking-[0.25em] text-[#9c8052] uppercase block mb-3"
             >
-              (FREQUENTLY ASKED QUESTIONS)
+              FREQUENTLY ASKED QUESTIONS
             </motion.span>
             <h2 className="text-4xl sm:text-6xl font-serif text-[#141416] font-light tracking-tight leading-tight">
               <MaskedWords segments={[{ text: "Your Questions," }]} />

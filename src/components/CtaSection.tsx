@@ -56,7 +56,7 @@ export function CtaSection() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-xs font-mono tracking-[0.25em] text-[#c5a059] uppercase block"
         >
-          (PRIVATE ADVISORY)
+          PRIVATE ADVISORY
         </motion.span>
 
         <h2 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-white font-light tracking-tight leading-[1.02]">

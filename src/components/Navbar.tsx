@@ -68,7 +68,6 @@ export function Navbar({ onOpenBookVisit }: NavbarProps) {
   }, [pathname]);
 
   const textColorClass = useLightText ? "text-white" : "text-[#141416]";
-  const subColorClass = useLightText ? "text-white/65" : "text-[#97968d]";
   const linkColorClass = useLightText
     ? "text-white/80 hover:text-white"
     : "text-[#141416]/75 hover:text-[#141416]";
@@ -95,7 +94,7 @@ export function Navbar({ onOpenBookVisit }: NavbarProps) {
           className="max-w-[1720px] mx-auto px-6 md:px-12 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]"
         >
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-3 group lg:justify-self-start">
+          <Link href="/" className="flex items-center group lg:justify-self-start" aria-label="Onyx Assets LLP Home">
             <Image
               src="/onyx-logo.png"
               alt="Onyx Assets LLP"
@@ -104,18 +103,6 @@ export function Navbar({ onOpenBookVisit }: NavbarProps) {
               className="w-12 h-12 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
               priority
             />
-            <div className="flex flex-col">
-              <span
-                className={`font-serif text-lg tracking-[0.18em] uppercase font-semibold transition-colors duration-300 ${textColorClass}`}
-              >
-                ONYX ASSETS LLP
-              </span>
-              <span
-                className={`text-[9px] tracking-[0.25em] uppercase font-mono transition-colors duration-300 ${subColorClass}`}
-              >
-                UDUPI • KARNATAKA
-              </span>
-            </div>
           </Link>
 
           {/* Streamlined Desktop Nav — Mathematically Centered */}

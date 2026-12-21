@@ -36,15 +36,6 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
         {/* Giant Editorial Brand Banner with masked reveal */}
         <div className="pb-16 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div>
-            <motion.span
-              initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="text-xs font-mono tracking-[0.25em] text-[#9c8052] uppercase block mb-3"
-            >
-              (ONYX ASSETS LLP)
-            </motion.span>
             <h2 className="text-5xl sm:text-7xl lg:text-8xl font-serif text-white font-light tracking-tight">
               <MaskedWords
                 segments={[
@@ -106,7 +97,7 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
             transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           >
             <h4 className="font-mono uppercase tracking-[0.2em] text-[#9c8052] mb-5">
-              (Portfolio)
+              Portfolio
             </h4>
             <ul className="space-y-3 text-[#d1d5db] font-light">
               <li>
@@ -161,7 +152,7 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
             transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
           >
             <h4 className="font-mono uppercase tracking-[0.2em] text-[#9c8052] mb-5">
-              (Brochures)
+              Brochures
             </h4>
             <ul className="space-y-3 text-[#d1d5db] font-light">
               <li>
@@ -172,7 +163,7 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
                   className="hover:text-[#9c8052] transition-colors flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5 text-[#9c8052]" />
-                  <span>Opulence Brochure (PDF)</span>
+                  <span>Opulence Brochure</span>
                 </a>
               </li>
               <li>
@@ -183,7 +174,7 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
                   className="hover:text-[#9c8052] transition-colors flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5 text-[#9c8052]" />
-                  <span>Eminence Brochure (PDF)</span>
+                  <span>Eminence Brochure</span>
                 </a>
               </li>
               <li>
@@ -194,7 +185,7 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
                   className="hover:text-[#9c8052] transition-colors flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5 text-[#9c8052]" />
-                  <span>Riviera Brochure (PDF)</span>
+                  <span>Riviera Brochure</span>
                 </a>
               </li>
             </ul>
@@ -209,7 +200,7 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
             className="space-y-4"
           >
             <h4 className="font-mono uppercase tracking-[0.2em] text-[#9c8052] mb-5">
-              (Corporate Office)
+              Corporate Office
             </h4>
             <div className="space-y-3 text-[#d1d5db] font-light">
               <div className="flex items-start gap-2.5">

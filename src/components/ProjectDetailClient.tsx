@@ -291,7 +291,7 @@ export function ProjectDetailClient({ property }: { property: Property }) {
             <div className="max-w-[1720px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-4 space-y-4">
                 <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#9c8052] block">
-                  (UNIT SCHEDULE)
+                  UNIT SCHEDULE
                 </span>
                 <h2 className="text-4xl sm:text-5xl font-serif font-light text-[#141416]">
                   Apartment Layouts & Areas
@@ -348,7 +348,7 @@ export function ProjectDetailClient({ property }: { property: Property }) {
           <div className="max-w-[1720px] mx-auto px-6 md:px-12 space-y-14">
             <div className="max-w-2xl space-y-3">
               <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#9c8052] block">
-                (SPECIFICATIONS & AMENITIES)
+                SPECIFICATIONS & AMENITIES
               </span>
               <h2 className="text-4xl sm:text-5xl font-serif font-light text-[#141416]">
                 Construction Rigor & Craft
@@ -407,7 +407,7 @@ export function ProjectDetailClient({ property }: { property: Property }) {
             <div className="lg:col-span-6 space-y-6">
               <div>
                 <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#9c8052] block mb-2">
-                  (NEIGHBORHOOD PROXIMITIES)
+                  NEIGHBORHOOD PROXIMITIES
                 </span>
                 <h2 className="text-4xl sm:text-5xl font-serif font-light text-[#141416]">
                   Connected to Everything in Udupi

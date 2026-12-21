@@ -4,14 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowUpRight,
-  ShieldCheck,
-  Sparkles,
-  Building2,
-  Compass,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import {
   ALL_PORTFOLIO,
   PILLARS,
@@ -32,8 +25,6 @@ interface UpcomingSectionProps {
 }
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
-
-const OFFERING_ICONS = [ShieldCheck, Sparkles, Building2, Compass];
 
 export function UpcomingSection({
   properties,
@@ -110,43 +101,35 @@ export function UpcomingSection({
 
           {/* 4 Core Onyx Pillars Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pillarList.map((pillar, idx) => {
-              const Icon = OFFERING_ICONS[idx % OFFERING_ICONS.length];
-              return (
-                <motion.div
-                  key={pillar.number}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.65, delay: idx * 0.1, ease: EXPO_OUT }}
-                  className="group rounded-2xl bg-[#1c1d22] border border-white/10 p-7 sm:p-8 flex flex-col justify-between gap-8 hover:border-[#dfc082]/40 transition-all duration-500 shadow-xl"
-                >
-                  <div className="space-y-5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono tracking-[0.25em] text-[#dfc082]">
-                        ({pillar.number})
-                      </span>
-                      <div className="w-9 h-9 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#dfc082] group-hover:bg-[#dfc082] group-hover:text-[#141416] transition-colors">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                    </div>
+            {pillarList.map((pillar, idx) => (
+              <motion.div
+                key={pillar.number}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.65, delay: idx * 0.1, ease: EXPO_OUT }}
+                className="group rounded-2xl bg-[#1c1d22] border border-white/10 p-7 sm:p-8 flex flex-col justify-between gap-8 hover:border-[#dfc082]/40 transition-all duration-500 shadow-xl"
+              >
+                <div className="space-y-5">
+                  <span className="text-xs font-mono tracking-[0.25em] text-[#dfc082] block">
+                    ({pillar.number})
+                  </span>
 
-                    <div className="space-y-2">
-                      <h3 className="font-serif text-2xl text-white font-normal group-hover:text-[#dfc082] transition-colors leading-snug">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/50">
-                        {pillar.tagline}
-                      </p>
-                    </div>
+                  <div className="space-y-2">
+                    <h3 className="font-serif text-2xl text-white font-normal group-hover:text-[#dfc082] transition-colors leading-snug">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/50">
+                      {pillar.tagline}
+                    </p>
                   </div>
+                </div>
 
-                  <p className="text-sm text-white/75 font-light leading-relaxed border-t border-white/10 pt-5">
-                    {pillar.description}
-                  </p>
-                </motion.div>
-              );
-            })}
+                <p className="text-sm text-white/75 font-light leading-relaxed border-t border-white/10 pt-5">
+                  {pillar.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
 

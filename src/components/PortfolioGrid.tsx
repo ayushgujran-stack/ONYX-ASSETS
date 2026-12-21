@@ -503,10 +503,10 @@ function HorizonBriefingChapter({
               <ShieldCheck className="w-4 h-4" />
               <span>
                 {isPreLaunch
-                  ? "(UPCOMING PRE-LAUNCH RELEASES)"
+                  ? "UPCOMING PRE-LAUNCH RELEASES"
                   : isFuture
-                    ? "(MASTER-PLAN HORIZON)"
-                    : "(PORTFOLIO FILTER)"}
+                    ? "MASTER-PLAN HORIZON"
+                    : "PORTFOLIO FILTER"}
               </span>
             </div>
 

@@ -75,7 +75,7 @@ export function AboutSection({ stats: cmsStats }: AboutSectionProps) {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="text-xs font-mono tracking-[0.25em] text-[#9c8052] uppercase mb-12"
         >
-          (ABOUT)
+          ABOUT
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-24">

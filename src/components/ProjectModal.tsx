@@ -447,7 +447,7 @@ export function ProjectModal({
                     className="w-full py-3 rounded border border-[rgba(20,20,22,0.18)] border-dashed bg-white text-[#141416] hover:bg-black hover:text-white text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2"
                   >
                     <Download className="w-4 h-4" />
-                    <span>Download Brochure (PDF)</span>
+                    <span>Download Brochure</span>
                   </a>
                 )}
               </div>

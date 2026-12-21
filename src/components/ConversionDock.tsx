@@ -242,7 +242,7 @@ export function ConversionDock({
                   </div>
                   <div className="space-y-2">
                     <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#9c8052]">
-                      (VIEWING CONFIRMED)
+                      VIEWING CONFIRMED
                     </span>
                     <h3 className="font-serif text-3xl text-[#141416] font-light">
                       Private Tour Reserved
@@ -274,7 +274,7 @@ export function ConversionDock({
                 <form onSubmit={handleQuickSubmit} className="space-y-5">
                   <div>
                     <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#9c8052] block mb-1.5">
-                      (PRIVATE APPOINTMENT)
+                      PRIVATE APPOINTMENT
                     </span>
                     <h3 className="font-serif text-3xl text-[#141416] font-light">
                       Schedule a Site{" "}

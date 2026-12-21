@@ -202,7 +202,7 @@ export function WalkthroughReelsStrip({
       <div className="flex items-end justify-between gap-4 mb-6">
         <div>
           <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#9c8052] block mb-1.5">
-            (INTERIOR WALKTHROUGHS)
+            INTERIOR WALKTHROUGHS
           </span>
           <h2 className="text-2xl sm:text-3xl font-serif font-light text-[#141416]">
             Walkthrough{" "}

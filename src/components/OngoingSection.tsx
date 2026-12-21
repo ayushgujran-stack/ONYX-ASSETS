@@ -59,7 +59,7 @@ export function OngoingSection({
               transition={{ duration: 0.6, ease: EXPO_OUT }}
               className="text-xs font-mono tracking-[0.25em] text-[#9c8052] uppercase block mb-3"
             >
-              (CURATED PORTFOLIO)
+              CURATED PORTFOLIO
             </motion.span>
             <h2 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-[#141416] font-light tracking-tight">
               <MaskedWords

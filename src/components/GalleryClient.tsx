@@ -201,7 +201,7 @@ export function GalleryClient({ data }: { data?: CmsData }) {
                   transition={{ duration: 0.6, delay: 0.1, ease: EXPO_OUT }}
                   className="text-xs font-mono tracking-[0.25em] text-[#c5a059] uppercase block mb-4"
                 >
-                  (ARCHITECTURAL ARCHIVE)
+                  ARCHITECTURAL ARCHIVE
                 </motion.span>
                 <h1 className="text-5xl sm:text-7xl lg:text-8xl font-serif font-light text-white tracking-tight leading-[0.96]">
                   <MaskedWords

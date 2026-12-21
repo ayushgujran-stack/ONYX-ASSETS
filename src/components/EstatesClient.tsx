@@ -105,7 +105,7 @@ export function EstatesClient({ data }: { data: CmsData }) {
           <div className="max-w-[1720px] mx-auto px-6 md:px-12 relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="space-y-3 max-w-2xl">
               <span className="text-xs font-mono tracking-[0.25em] text-[#c5a059] uppercase block">
-                (PRIVATE ADVISORY)
+                PRIVATE ADVISORY
               </span>
               <h2 className="text-3xl sm:text-5xl font-serif font-light text-white">
                 Schedule a Bespoke Architectural Tour

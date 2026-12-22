@@ -110,19 +110,13 @@ export function UpcomingSection({
                 transition={{ duration: 0.65, delay: idx * 0.1, ease: EXPO_OUT }}
                 className="group rounded-2xl bg-[#1c1d22] border border-white/10 p-7 sm:p-8 flex flex-col justify-between gap-8 hover:border-[#dfc082]/40 transition-all duration-500 shadow-xl"
               >
-                <div className="space-y-5">
-                  <span className="text-xs font-mono tracking-[0.25em] text-[#dfc082] block">
-                    ({pillar.number})
-                  </span>
-
-                  <div className="space-y-2">
-                    <h3 className="font-serif text-2xl text-white font-normal group-hover:text-[#dfc082] transition-colors leading-snug">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/50">
-                      {pillar.tagline}
-                    </p>
-                  </div>
+                <div className="space-y-2">
+                  <h3 className="font-serif text-2xl text-white font-normal group-hover:text-[#dfc082] transition-colors leading-snug">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/50">
+                    {pillar.tagline}
+                  </p>
                 </div>
 
                 <p className="text-sm text-white/75 font-light leading-relaxed border-t border-white/10 pt-5">

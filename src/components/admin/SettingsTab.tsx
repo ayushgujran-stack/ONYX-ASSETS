@@ -54,17 +54,17 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
     <form onSubmit={handleSaveAll} className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#eaeaea]">
         <div>
-          <h2 className="text-lg font-medium text-[#141416]">
+          <h2 className="text-lg font-medium text-[#000000]">
             Site Content, Contact & Future Launches
           </h2>
-          <p className="text-xs text-[#6f6f68] mt-0.5">
+          <p className="text-xs text-[#404040] mt-0.5">
             Customize WhatsApp greeting, company statistics, Onyx offerings, Future Launches (Aura & Aurora), and FAQs.
           </p>
         </div>
         <button
           type="submit"
           disabled={saving}
-          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-lg bg-[#9c8052] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#141416] transition-colors disabled:opacity-50 sm:self-start"
+          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-neutral-800 transition-colors disabled:opacity-50 sm:self-start"
         >
           <Check className="w-3.5 h-3.5" />
           <span>{saving ? "Saving..." : "Save All Settings"}</span>
@@ -73,12 +73,12 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
 
       {/* 1. WhatsApp & Advisory Contact */}
       <section className="space-y-3">
-        <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#9c8052]">
+        <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#000000]">
           WhatsApp & Advisory Contact
         </h3>
-        <div className="p-4 rounded-xl border border-[#eaeaea] bg-[#fcfcfa] grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="p-4 rounded-xl border border-[#eaeaea] bg-[#fafafa] grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               WhatsApp Number (with country code, digits only)
             </label>
             <input
@@ -89,11 +89,11 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                   contact: { ...settings.contact, whatsappPhone: e.target.value },
                 })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Office Phone Display
             </label>
             <input
@@ -104,11 +104,11 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                   contact: { ...settings.contact, officePhone: e.target.value },
                 })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Advisory Email
             </label>
             <input
@@ -119,11 +119,11 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                   contact: { ...settings.contact, officeEmail: e.target.value },
                 })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Office Address
             </label>
             <input
@@ -134,11 +134,11 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                   contact: { ...settings.contact, officeAddress: e.target.value },
                 })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Default WhatsApp Greeting Template
             </label>
             <textarea
@@ -153,7 +153,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                   },
                 })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
         </div>
@@ -161,7 +161,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
 
       {/* 2. Company Stats */}
       <section className="space-y-3">
-        <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#9c8052]">
+        <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#000000]">
           About Section Counters ({settings.stats.length})
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -172,7 +172,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
             >
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block text-[10px] font-mono uppercase text-[#6f6f68] mb-1">
+                  <label className="block text-[10px] font-mono uppercase text-[#404040] mb-1">
                     Counter
                   </label>
                   <input
@@ -182,11 +182,11 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                       next[idx] = { ...st, value: e.target.value };
                       setSettings({ ...settings, stats: next });
                     }}
-                    className="w-full px-2.5 py-1.5 text-sm bg-[#fcfcfa] border border-[#e2e1da] rounded-lg"
+                    className="w-full px-2.5 py-1.5 text-sm bg-[#fafafa] border border-[#d4d4d4] rounded-lg"
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-[10px] font-mono uppercase text-[#6f6f68] mb-1">
+                  <label className="block text-[10px] font-mono uppercase text-[#404040] mb-1">
                     Short Label
                   </label>
                   <input
@@ -196,12 +196,12 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                       next[idx] = { ...st, label: e.target.value };
                       setSettings({ ...settings, stats: next });
                     }}
-                    className="w-full px-2.5 py-1.5 text-sm bg-[#fcfcfa] border border-[#e2e1da] rounded-lg"
+                    className="w-full px-2.5 py-1.5 text-sm bg-[#fafafa] border border-[#d4d4d4] rounded-lg"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-[10px] font-mono uppercase text-[#6f6f68] mb-1">
+                <label className="block text-[10px] font-mono uppercase text-[#404040] mb-1">
                   Description
                 </label>
                 <input
@@ -214,7 +214,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                   })
                 }
                 value={st.sub}
-                  className="w-full px-2.5 py-1.5 text-xs bg-[#fcfcfa] border border-[#e2e1da] rounded-lg"
+                  className="w-full px-2.5 py-1.5 text-xs bg-[#fafafa] border border-[#d4d4d4] rounded-lg"
                 />
               </div>
             </div>
@@ -225,7 +225,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
       {/* 3. Future Launches */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#9c8052]">
+          <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#000000]">
             Future Launches ({settings.upcomingConcepts.length})
           </h3>
           <button
@@ -250,7 +250,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                 ],
               })
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#141416] hover:border-[#141416]"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#000000] hover:border-[#000000]"
           >
             <Plus className="w-3 h-3" />
             <span>Add Launch</span>
@@ -264,7 +264,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
               className="p-4 rounded-xl border border-[#eaeaea] bg-white space-y-3"
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-[#141416]">
+                <span className="text-sm font-medium text-[#000000]">
                   {c.name}
                 </span>
                 <button
@@ -277,7 +277,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                       ),
                     })
                   }
-                  className="text-[#6f6f68] hover:text-red-600"
+                  className="text-[#404040] hover:text-black"
                   title="Remove"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -292,7 +292,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                     next[idx] = { ...c, name: e.target.value };
                     setSettings({ ...settings, upcomingConcepts: next });
                   }}
-                  className="px-3 py-1.5 text-xs bg-[#fcfcfa] border border-[#e2e1da] rounded-lg"
+                  className="px-3 py-1.5 text-xs bg-[#fafafa] border border-[#d4d4d4] rounded-lg"
                 />
                 <input
                   value={c.location}
@@ -302,7 +302,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                     next[idx] = { ...c, location: e.target.value };
                     setSettings({ ...settings, upcomingConcepts: next });
                   }}
-                  className="px-3 py-1.5 text-xs bg-[#fcfcfa] border border-[#e2e1da] rounded-lg"
+                  className="px-3 py-1.5 text-xs bg-[#fafafa] border border-[#d4d4d4] rounded-lg"
                 />
                 <input
                   value={c.status}
@@ -315,7 +315,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                     };
                     setSettings({ ...settings, upcomingConcepts: next });
                   }}
-                  className="px-3 py-1.5 text-xs bg-[#fcfcfa] border border-[#e2e1da] rounded-lg"
+                  className="px-3 py-1.5 text-xs bg-[#fafafa] border border-[#d4d4d4] rounded-lg"
                 />
               </div>
               <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
@@ -327,9 +327,9 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                     next[idx] = { ...c, image: e.target.value };
                     setSettings({ ...settings, upcomingConcepts: next });
                   }}
-                  className="flex-1 w-full px-3 py-1.5 text-xs bg-[#fcfcfa] border border-[#e2e1da] rounded-lg"
+                  className="flex-1 w-full px-3 py-1.5 text-xs bg-[#fafafa] border border-[#d4d4d4] rounded-lg"
                 />
-                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e2e1da] bg-[#fcfcfa] text-xs cursor-pointer hover:border-[#141416] shrink-0">
+                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d4d4d4] bg-[#fafafa] text-xs cursor-pointer hover:border-[#000000] shrink-0">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Upload Image</span>
                   <input
@@ -351,7 +351,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                   next[idx] = { ...c, description: e.target.value };
                   setSettings({ ...settings, upcomingConcepts: next });
                 }}
-                className="w-full px-3 py-1.5 text-xs bg-[#fcfcfa] border border-[#e2e1da] rounded-lg"
+                className="w-full px-3 py-1.5 text-xs bg-[#fafafa] border border-[#d4d4d4] rounded-lg"
               />
             </div>
           ))}
@@ -361,7 +361,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
       {/* 4. FAQs */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#9c8052]">
+          <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#000000]">
             Frequently Asked Questions ({settings.faqs.length})
           </h3>
           <button
@@ -375,7 +375,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                 ],
               })
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#141416] hover:border-[#141416]"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#000000] hover:border-[#000000]"
           >
             <Plus className="w-3 h-3" />
             <span>Add FAQ</span>
@@ -397,7 +397,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                     setSettings({ ...settings, faqs: next });
                   }}
                   placeholder="Question"
-                  className="flex-1 px-3 py-1.5 text-sm font-medium bg-[#fcfcfa] border border-[#e2e1da] rounded-lg"
+                  className="flex-1 px-3 py-1.5 text-sm font-medium bg-[#fafafa] border border-[#d4d4d4] rounded-lg"
                 />
                 <button
                   type="button"
@@ -407,7 +407,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                       faqs: settings.faqs.filter((_, i) => i !== idx),
                     })
                   }
-                  className="p-1.5 text-[#6f6f68] hover:text-red-600"
+                  className="p-1.5 text-[#404040] hover:text-black"
                   title="Remove FAQ"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -422,7 +422,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                   setSettings({ ...settings, faqs: next });
                 }}
                 placeholder="Answer"
-                className="w-full px-3 py-1.5 text-xs bg-[#fcfcfa] border border-[#e2e1da] rounded-lg"
+                className="w-full px-3 py-1.5 text-xs bg-[#fafafa] border border-[#d4d4d4] rounded-lg"
               />
             </div>
           ))}
@@ -433,7 +433,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
         <button
           type="submit"
           disabled={saving}
-          className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#9c8052] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#141416] transition-colors disabled:opacity-50"
+          className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-neutral-800 transition-colors disabled:opacity-50"
         >
           <Check className="w-3.5 h-3.5" />
           <span>{saving ? "Saving..." : "Save All Settings"}</span>

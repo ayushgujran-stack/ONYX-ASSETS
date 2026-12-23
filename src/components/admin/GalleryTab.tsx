@@ -143,27 +143,27 @@ export function GalleryTab({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#eaeaea]">
         <div>
-          <h2 className="text-lg font-medium text-[#141416]">
+          <h2 className="text-lg font-medium text-[#000000]">
             Visual Gallery ({photos.length - videoCount} photos, {videoCount}{" "}
             reels)
           </h2>
-          <p className="text-xs text-[#6f6f68] mt-0.5">
+          <p className="text-xs text-[#404040] mt-0.5">
             Upload single or multiple photos and MP4 walkthrough videos straight to Vercel Blob and organize them by category.
           </p>
         </div>
       </div>
 
       {/* Bulk / Multi-File Upload Box */}
-      <div className="p-5 rounded-xl bg-[#fcfcfa] border border-[#e5e4dc] space-y-4">
+      <div className="p-5 rounded-xl bg-[#fafafa] border border-[#e5e5e5] space-y-4">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#9c8052]">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#000000]">
             Upload New Plates (Supports Multi-Select)
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
-            <label className="block text-[11px] font-mono uppercase tracking-[0.12em] text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase tracking-[0.12em] text-[#404040] mb-1">
               Category
             </label>
             <select
@@ -174,7 +174,7 @@ export function GalleryTab({
                   category: e.target.value as GalleryPhoto["category"],
                 })
               }
-              className="w-full px-3 py-2 text-xs bg-white border border-[#e2e1da] rounded-lg focus:outline-none focus:border-[#9c8052]"
+              className="w-full px-3 py-2 text-xs bg-white border border-[#d4d4d4] rounded-lg focus:outline-none focus:border-[#000000]"
             >
               {GALLERY_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -185,7 +185,7 @@ export function GalleryTab({
           </div>
 
           <div>
-            <label className="block text-[11px] font-mono uppercase tracking-[0.12em] text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase tracking-[0.12em] text-[#404040] mb-1">
               Project / Collection
             </label>
             <input
@@ -205,7 +205,7 @@ export function GalleryTab({
                 });
               }}
               list="onyx-project-names"
-              className="w-full px-3 py-2 text-xs bg-white border border-[#e2e1da] rounded-lg focus:outline-none focus:border-[#9c8052]"
+              className="w-full px-3 py-2 text-xs bg-white border border-[#d4d4d4] rounded-lg focus:outline-none focus:border-[#000000]"
             />
             <datalist id="onyx-project-names">
               <option value="Onyx Heritage Villas" />
@@ -216,7 +216,7 @@ export function GalleryTab({
           </div>
 
           <div>
-            <label className="block text-[11px] font-mono uppercase tracking-[0.12em] text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase tracking-[0.12em] text-[#404040] mb-1">
               Location
             </label>
             <input
@@ -224,12 +224,12 @@ export function GalleryTab({
               onChange={(e) =>
                 setUploadMeta({ ...uploadMeta, location: e.target.value })
               }
-              className="w-full px-3 py-2 text-xs bg-white border border-[#e2e1da] rounded-lg focus:outline-none focus:border-[#9c8052]"
+              className="w-full px-3 py-2 text-xs bg-white border border-[#d4d4d4] rounded-lg focus:outline-none focus:border-[#000000]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-mono uppercase tracking-[0.12em] text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase tracking-[0.12em] text-[#404040] mb-1">
               Select Photos / Videos
             </label>
             <input
@@ -243,7 +243,7 @@ export function GalleryTab({
             />
             <label
               htmlFor="gallery-multi-upload"
-              className={`w-full min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-3 py-2.5 sm:py-2 rounded-lg bg-[#141416] text-white text-xs font-mono uppercase tracking-[0.12em] cursor-pointer hover:bg-[#9c8052] transition-colors ${
+              className={`w-full min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-3 py-2.5 sm:py-2 rounded-lg bg-[#000000] text-white text-xs font-mono uppercase tracking-[0.12em] cursor-pointer hover:bg-[#000000] transition-colors ${
                 uploading ? "opacity-60 pointer-events-none" : ""
               }`}
             >
@@ -270,8 +270,8 @@ export function GalleryTab({
               onClick={() => setFilterCat(cat)}
               className={`px-3 py-2 sm:py-1.5 rounded-lg text-xs font-mono transition-colors border whitespace-nowrap shrink-0 ${
                 active
-                  ? "bg-[#141416] text-white border-[#141416]"
-                  : "bg-white text-[#6f6f68] border-[#eaeaea] hover:text-[#141416]"
+                  ? "bg-[#000000] text-white border-[#000000]"
+                  : "bg-white text-[#404040] border-[#eaeaea] hover:text-[#000000]"
               }`}
             >
               {cat} ({count})
@@ -284,16 +284,16 @@ export function GalleryTab({
       {editing && (
         <form
           onSubmit={handleSaveEdit}
-          className="p-5 rounded-xl bg-[#fcfcfa] border border-[#9c8052]/40 space-y-4"
+          className="p-5 rounded-xl bg-[#fafafa] border border-[#000000]/40 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#9c8052]">
+            <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#000000]">
               Edit Plate Details
             </span>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="text-[#6f6f68] hover:text-[#141416]"
+              className="text-[#404040] hover:text-[#000000]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -301,18 +301,18 @@ export function GalleryTab({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
                 Title
               </label>
               <input
                 required
                 value={editing.title}
                 onChange={(e) => setEditing({ ...editing, title: e.target.value })}
-                className="w-full px-3 py-2 text-xs bg-white border border-[#e2e1da] rounded-lg"
+                className="w-full px-3 py-2 text-xs bg-white border border-[#d4d4d4] rounded-lg"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
                 Category
               </label>
               <select
@@ -323,7 +323,7 @@ export function GalleryTab({
                     category: e.target.value as GalleryPhoto["category"],
                   })
                 }
-                className="w-full px-3 py-2 text-xs bg-white border border-[#e2e1da] rounded-lg"
+                className="w-full px-3 py-2 text-xs bg-white border border-[#d4d4d4] rounded-lg"
               >
                 {GALLERY_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -333,7 +333,7 @@ export function GalleryTab({
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
                 Project Name
               </label>
               <input
@@ -341,11 +341,11 @@ export function GalleryTab({
                 onChange={(e) =>
                   setEditing({ ...editing, project: e.target.value })
                 }
-                className="w-full px-3 py-2 text-xs bg-white border border-[#e2e1da] rounded-lg"
+                className="w-full px-3 py-2 text-xs bg-white border border-[#d4d4d4] rounded-lg"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+              <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
                 Location
               </label>
               <input
@@ -353,7 +353,7 @@ export function GalleryTab({
                 onChange={(e) =>
                   setEditing({ ...editing, location: e.target.value })
                 }
-                className="w-full px-3 py-2 text-xs bg-white border border-[#e2e1da] rounded-lg"
+                className="w-full px-3 py-2 text-xs bg-white border border-[#d4d4d4] rounded-lg"
               />
             </div>
           </div>
@@ -362,13 +362,13 @@ export function GalleryTab({
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="px-3 py-1.5 rounded-lg border border-[#e2e1da] text-xs font-mono text-[#6f6f68]"
+              className="px-3 py-1.5 rounded-lg border border-[#d4d4d4] text-xs font-mono text-[#404040]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#9c8052] text-white text-xs font-mono"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#000000] text-white text-xs font-mono"
             >
               <Check className="w-3.5 h-3.5" />
               <span>Save Plate</span>
@@ -379,7 +379,7 @@ export function GalleryTab({
 
       {/* Photo Grid */}
       {visiblePhotos.length === 0 ? (
-        <div className="py-12 text-center border border-dashed border-[#e2e1da] rounded-xl text-sm text-[#6f6f68]">
+        <div className="py-12 text-center border border-dashed border-[#d4d4d4] rounded-xl text-sm text-[#404040]">
           No plates in this category yet. Upload photos above.
         </div>
       ) : (
@@ -389,7 +389,7 @@ export function GalleryTab({
               key={photo.id}
               className="rounded-xl border border-[#eaeaea] bg-white overflow-hidden flex flex-col"
             >
-              <div className="relative aspect-[4/3] bg-[#f7f6f2] overflow-hidden">
+              <div className="relative aspect-[4/3] bg-[#f5f5f5] overflow-hidden">
                 {photo.mediaType === "video" ? (
                   photo.poster ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -415,7 +415,7 @@ export function GalleryTab({
                   />
                 )}
                 {photo.mediaType === "video" && (
-                  <span className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/75 text-[#dfc082] text-[10px] font-mono uppercase tracking-[0.12em]">
+                  <span className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/75 text-[#e5e5e5] text-[10px] font-mono uppercase tracking-[0.12em]">
                     <Film className="w-3 h-3" />
                     <span>
                       Video
@@ -428,20 +428,20 @@ export function GalleryTab({
               </div>
               <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#9c8052] block">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#000000] block">
                     {photo.category}
                   </span>
-                  <h3 className="text-sm font-medium text-[#141416] truncate mt-0.5">
+                  <h3 className="text-sm font-medium text-[#000000] truncate mt-0.5">
                     {photo.title}
                   </h3>
-                  <p className="text-[11px] text-[#6f6f68] truncate">
+                  <p className="text-[11px] text-[#404040] truncate">
                     {photo.project} • {photo.location}
                   </p>
                 </div>
-                <div className="flex items-center justify-end gap-1.5 pt-2 border-t border-[#f2f1eb]">
+                <div className="flex items-center justify-end gap-1.5 pt-2 border-t border-[#eeeeee]">
                   <button
                     onClick={() => setEditing(photo)}
-                    className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 inline-flex items-center justify-center rounded-md border border-[#eaeaea] text-[#6f6f68] hover:text-[#141416]"
+                    className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 inline-flex items-center justify-center rounded-md border border-[#eaeaea] text-[#404040] hover:text-[#000000]"
                     title="Edit"
                     aria-label="Edit plate"
                   >
@@ -449,7 +449,7 @@ export function GalleryTab({
                   </button>
                   <button
                     onClick={() => handleDelete(photo.id)}
-                    className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 inline-flex items-center justify-center rounded-md border border-[#eaeaea] text-[#6f6f68] hover:text-red-600"
+                    className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 inline-flex items-center justify-center rounded-md border border-[#eaeaea] text-[#404040] hover:text-black"
                     title="Delete"
                     aria-label="Delete plate"
                   >

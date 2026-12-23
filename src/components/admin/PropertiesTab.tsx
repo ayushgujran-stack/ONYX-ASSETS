@@ -202,10 +202,10 @@ export function PropertiesTab({
       <form onSubmit={handleSave} className="space-y-6">
         <div className="flex items-center justify-between pb-4 border-b border-[#eaeaea]">
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#9c8052]">
+            <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#000000]">
               {isNew ? "New Residence" : `Editing ${editing.name}`}
             </span>
-            <h2 className="text-lg font-medium text-[#141416] mt-0.5">
+            <h2 className="text-lg font-medium text-[#000000] mt-0.5">
               Residence Specification & Media
             </h2>
           </div>
@@ -215,7 +215,7 @@ export function PropertiesTab({
               setEditing(null);
               setIsNew(false);
             }}
-            className="inline-flex items-center gap-1 text-xs font-mono text-[#6f6f68] hover:text-[#141416]"
+            className="inline-flex items-center gap-1 text-xs font-mono text-[#404040] hover:text-[#000000]"
           >
             <X className="w-4 h-4" />
             <span>Back to List</span>
@@ -225,18 +225,18 @@ export function PropertiesTab({
         {/* Core Identity */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Project Name *
             </label>
             <input
               required
               value={editing.name}
               onChange={(e) => setEditing({ ...editing, name: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               URL Slug / ID (e.g. opulence)
             </label>
             <input
@@ -244,11 +244,11 @@ export function PropertiesTab({
               disabled={!isNew}
               onChange={(e) => setEditing({ ...editing, id: e.target.value })}
               placeholder="auto-generated if empty"
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg disabled:bg-[#f7f6f2]"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg disabled:bg-[#f5f5f5]"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Phase
             </label>
             <select
@@ -270,7 +270,7 @@ export function PropertiesTab({
                   status: defaultStatusByPhase[nextPhase],
                 });
               }}
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             >
               {PHASES.map((ph) => (
                 <option key={ph.value} value={ph.value}>
@@ -281,7 +281,7 @@ export function PropertiesTab({
           </div>
 
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Status Badge
             </label>
             <select
@@ -292,7 +292,7 @@ export function PropertiesTab({
                   status: e.target.value as Property["status"],
                 })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             >
               {STATUSES.map((st) => (
                 <option key={st} value={st}>
@@ -302,7 +302,7 @@ export function PropertiesTab({
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Format Category
             </label>
             <select
@@ -313,7 +313,7 @@ export function PropertiesTab({
                   category: e.target.value as Property["category"],
                 })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             >
               {CATEGORIES.map((cat) => (
                 <option key={cat.value} value={cat.value}>
@@ -323,7 +323,7 @@ export function PropertiesTab({
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Location
             </label>
             <input
@@ -331,12 +331,12 @@ export function PropertiesTab({
               onChange={(e) =>
                 setEditing({ ...editing, location: e.target.value })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Typology (Units Label)
             </label>
             <input
@@ -345,21 +345,21 @@ export function PropertiesTab({
                 setEditing({ ...editing, units: e.target.value })
               }
               placeholder="2, 3 & 4 BHK Luxury Apartments"
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Area Range
             </label>
             <input
               value={editing.area || ""}
               onChange={(e) => setEditing({ ...editing, area: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Total Units
             </label>
             <input
@@ -367,12 +367,12 @@ export function PropertiesTab({
               onChange={(e) =>
                 setEditing({ ...editing, totalUnits: e.target.value })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Possession / Completion
             </label>
             <input
@@ -380,11 +380,11 @@ export function PropertiesTab({
               onChange={(e) =>
                 setEditing({ ...editing, possession: e.target.value })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               RERA ID
             </label>
             <input
@@ -392,11 +392,11 @@ export function PropertiesTab({
               onChange={(e) =>
                 setEditing({ ...editing, reraId: e.target.value })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Google Maps Link
             </label>
             <input
@@ -404,14 +404,14 @@ export function PropertiesTab({
               onChange={(e) =>
                 setEditing({ ...editing, googleMapsUrl: e.target.value })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4">
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Tagline
             </label>
             <input
@@ -419,11 +419,11 @@ export function PropertiesTab({
               onChange={(e) =>
                 setEditing({ ...editing, tagline: e.target.value })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Detailed Overview
             </label>
             <textarea
@@ -432,11 +432,11 @@ export function PropertiesTab({
               onChange={(e) =>
                 setEditing({ ...editing, description: e.target.value })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#6f6f68] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#404040] mb-1">
               Key Features (comma separated)
             </label>
             <input
@@ -450,21 +450,21 @@ export function PropertiesTab({
                     .filter(Boolean),
                 })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-white border border-[#d4d4d4] rounded-lg"
             />
           </div>
         </div>
 
         {/* Media & Documents */}
-        <div className="p-4 rounded-xl bg-[#fcfcfa] border border-[#eaeaea] space-y-4">
-          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#9c8052] block">
+        <div className="p-4 rounded-xl bg-[#fafafa] border border-[#eaeaea] space-y-4">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#000000] block">
             Media, Floor Plans & Brochure
           </span>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Cover Image */}
             <div className="space-y-2">
-              <label className="block text-[11px] font-mono uppercase text-[#6f6f68]">
+              <label className="block text-[11px] font-mono uppercase text-[#404040]">
                 Cover Elevation Image
               </label>
               <input
@@ -472,9 +472,9 @@ export function PropertiesTab({
                 onChange={(e) =>
                   setEditing({ ...editing, image: e.target.value })
                 }
-                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#e2e1da] rounded-lg"
+                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#d4d4d4] rounded-lg"
               />
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e2e1da] bg-white text-xs cursor-pointer hover:border-[#141416]">
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d4d4d4] bg-white text-xs cursor-pointer hover:border-[#000000]">
                 <Upload className="w-3.5 h-3.5" />
                 <span>
                   {uploadingField === "cover" ? "Uploading..." : "Upload Cover"}
@@ -490,7 +490,7 @@ export function PropertiesTab({
 
             {/* Floor Plan Image */}
             <div className="space-y-2">
-              <label className="block text-[11px] font-mono uppercase text-[#6f6f68]">
+              <label className="block text-[11px] font-mono uppercase text-[#404040]">
                 Primary Floor Plan Image
               </label>
               <input
@@ -498,9 +498,9 @@ export function PropertiesTab({
                 onChange={(e) =>
                   setEditing({ ...editing, floorPlanImage: e.target.value })
                 }
-                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#e2e1da] rounded-lg"
+                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#d4d4d4] rounded-lg"
               />
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e2e1da] bg-white text-xs cursor-pointer hover:border-[#141416]">
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d4d4d4] bg-white text-xs cursor-pointer hover:border-[#000000]">
                 <Upload className="w-3.5 h-3.5" />
                 <span>
                   {uploadingField === "floorplan"
@@ -518,7 +518,7 @@ export function PropertiesTab({
 
             {/* Brochure PDF */}
             <div className="space-y-2">
-              <label className="block text-[11px] font-mono uppercase text-[#6f6f68]">
+              <label className="block text-[11px] font-mono uppercase text-[#404040]">
                 Brochure PDF URL
               </label>
               <input
@@ -526,9 +526,9 @@ export function PropertiesTab({
                 onChange={(e) =>
                   setEditing({ ...editing, brochureUrl: e.target.value })
                 }
-                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#e2e1da] rounded-lg"
+                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#d4d4d4] rounded-lg"
               />
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e2e1da] bg-white text-xs cursor-pointer hover:border-[#141416]">
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d4d4d4] bg-white text-xs cursor-pointer hover:border-[#000000]">
                 <Upload className="w-3.5 h-3.5" />
                 <span>
                   {uploadingField === "brochure"
@@ -548,10 +548,10 @@ export function PropertiesTab({
           {/* Multi-image Gallery */}
           <div className="pt-3 border-t border-[#eaeaea] space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-[11px] font-mono uppercase text-[#6f6f68]">
+              <label className="text-[11px] font-mono uppercase text-[#404040]">
                 Project Gallery Slides ({(editing.gallery || []).length})
               </label>
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e2e1da] bg-white text-xs cursor-pointer hover:border-[#141416]">
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d4d4d4] bg-white text-xs cursor-pointer hover:border-[#000000]">
                 <Upload className="w-3.5 h-3.5" />
                 <span>
                   {uploadingField === "gallery"
@@ -609,14 +609,14 @@ export function PropertiesTab({
               setEditing(null);
               setIsNew(false);
             }}
-            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 rounded-lg border border-[#e2e1da] text-xs font-mono uppercase text-[#6f6f68]"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 rounded-lg border border-[#d4d4d4] text-xs font-mono uppercase text-[#404040]"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 sm:py-2 rounded-lg bg-[#9c8052] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#141416] transition-colors disabled:opacity-50"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 sm:py-2 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-neutral-800 transition-colors disabled:opacity-50"
           >
             <Check className="w-3.5 h-3.5" />
             <span>
@@ -636,10 +636,10 @@ export function PropertiesTab({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#eaeaea]">
         <div>
-          <h2 className="text-lg font-medium text-[#141416]">
+          <h2 className="text-lg font-medium text-[#000000]">
             Onyx Homes & Portfolio ({items.length})
           </h2>
-          <p className="text-xs text-[#6f6f68] mt-0.5">
+          <p className="text-xs text-[#404040] mt-0.5">
             Manage ongoing, completed, and pre-launch residences, floor plans, and brochures.
           </p>
         </div>
@@ -648,7 +648,7 @@ export function PropertiesTab({
             setEditing({ ...EMPTY_PROPERTY });
             setIsNew(true);
           }}
-          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-lg bg-[#141416] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#9c8052] transition-colors sm:self-start"
+          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-neutral-800 transition-colors sm:self-start"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Residence</span>
@@ -669,8 +669,8 @@ export function PropertiesTab({
               onClick={() => setPhaseFilter(tab.value)}
               className={`px-3 py-2 sm:py-1.5 rounded-lg text-xs font-mono border transition-colors whitespace-nowrap shrink-0 ${
                 active
-                  ? "bg-[#141416] text-white border-[#141416]"
-                  : "bg-white text-[#6f6f68] border-[#eaeaea] hover:text-[#141416]"
+                  ? "bg-[#000000] text-white border-[#000000]"
+                  : "bg-white text-[#404040] border-[#eaeaea] hover:text-[#000000]"
               }`}
             >
               {tab.label} ({count})
@@ -684,10 +684,10 @@ export function PropertiesTab({
         {filtered.map((prop) => (
           <div
             key={prop.id}
-            className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-[#fcfcfa] transition-colors"
+            className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-[#fafafa] transition-colors"
           >
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-              <div className="w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden bg-[#f7f6f2] border border-[#eaeaea] shrink-0">
+              <div className="w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden bg-[#f5f5f5] border border-[#eaeaea] shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={prop.image}
@@ -697,33 +697,33 @@ export function PropertiesTab({
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  <h3 className="text-sm font-medium text-[#141416] truncate">
+                  <h3 className="text-sm font-medium text-[#000000] truncate">
                     {prop.name}
                   </h3>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f7f6f2] border border-[#e5e4dc] text-[#9c8052] shrink-0">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f5f5f5] border border-[#e5e5e5] text-[#000000] shrink-0">
                     {prop.projectPhase}
                   </span>
                 </div>
-                <p className="text-xs text-[#6f6f68] line-clamp-1 sm:truncate mt-0.5">
+                <p className="text-xs text-[#404040] line-clamp-1 sm:truncate mt-0.5">
                   {prop.location} • {prop.units} • {prop.totalUnits}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-[#f2f1eb]">
+            <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-[#eeeeee]">
               <button
                 onClick={() => {
                   setEditing(prop);
                   setIsNew(false);
                 }}
-                className="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#141416] sm:text-[#6f6f68] hover:text-[#141416] hover:border-[#141416]"
+                className="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#000000] sm:text-[#404040] hover:text-[#000000] hover:border-[#000000]"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 <span>Edit</span>
               </button>
               <button
                 onClick={() => handleDelete(prop.id, prop.name)}
-                className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-1.5 inline-flex items-center justify-center rounded-lg border border-[#eaeaea] text-[#6f6f68] hover:text-red-600 hover:border-red-300"
+                className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-1.5 inline-flex items-center justify-center rounded-lg border border-[#eaeaea] text-[#404040] hover:text-black hover:border-black"
                 title="Delete"
                 aria-label={`Delete ${prop.name}`}
               >

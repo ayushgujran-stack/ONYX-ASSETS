@@ -130,7 +130,7 @@ export function ConversionDock({
                 >
                   {/* Call Advisory */}
                   <a
-                    href={`tel:${ONYX_PHONE}`}
+                    href={`tel:${(contact?.officePhone?.split("/")[0] || ONYX_PHONE).replace(/[^+\d]/g, "") || ONYX_PHONE}`}
                     onClick={() => setDockExpanded(false)}
                     className="flex items-center gap-3 px-4 py-2.5 rounded bg-[#141416]/95 backdrop-blur-xl border border-white/15 text-white hover:border-[#c5a059] shadow-xl transition-all group"
                   >

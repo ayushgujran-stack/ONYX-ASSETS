@@ -73,7 +73,13 @@ export function PortfolioGrid({
     }
   }, []);
 
-  // Filtered master portfolio (Future Launches also surfaces Aura + Aurora)
+  const futureExtras = useMemo(
+    () =>
+      conceptsList.filter((c) => !portfolioList.some((p) => p.id === c.id)),
+    [conceptsList, portfolioList]
+  );
+
+  // Filtered master portfolio (Future Launches also surfaces Aura + Aurora + any future properties)
   const matchingProperties = useMemo(() => {
     return portfolioList.filter((p) => {
       const matchStatus =
@@ -85,9 +91,12 @@ export function PortfolioGrid({
       const matchType = typeFilter === "all" || p.category === typeFilter;
       return matchStatus && matchType;
     });
-  }, [statusFilter, typeFilter]);
+  }, [statusFilter, typeFilter, portfolioList]);
 
-  const totalMatches = matchingProperties.length;
+  const totalMatches =
+    statusFilter === "future"
+      ? matchingProperties.length + (typeFilter === "all" ? futureExtras.length : 0)
+      : matchingProperties.length;
 
   const scrollToRail = () => {
     const el = document.getElementById("portfolio");
@@ -117,7 +126,11 @@ export function PortfolioGrid({
                 f.key === "all"
                   ? portfolioList.length
                   : f.key === "future"
-                    ? conceptsList.length
+                    ? portfolioList.filter(
+                        (p) =>
+                          p.projectPhase === "pre-launch" ||
+                          p.projectPhase === "future"
+                      ).length + futureExtras.length
                     : portfolioList.filter((p) => p.projectPhase === f.key)
                         .length;
 
@@ -210,9 +223,8 @@ export function PortfolioGrid({
           })}
 
           {statusFilter === "future" &&
-            conceptsList.filter(
-              (c) => !portfolioList.some((p) => p.id === c.id)
-            ).map((concept) => (
+            typeFilter === "all" &&
+            futureExtras.map((concept) => (
               <section
                 key={concept.id}
                 className="py-20 md:py-28 bg-[#fffdf1] relative overflow-clip"

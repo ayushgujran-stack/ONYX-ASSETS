@@ -32,13 +32,36 @@ export function ConsultationClient({ data }: { data?: CmsData }) {
   const waPhone =
     data?.settings.contact.whatsappPhone?.replace(/\D/g, "") || ONYX_WHATSAPP;
   const emailAddr = data?.settings.contact.officeEmail || ONYX_EMAIL;
+  const phoneParts = (
+    data?.settings.contact.officePhone ||
+    `${ONYX_PHONE_PRIMARY} / ${ONYX_PHONE_SECONDARY}`
+  )
+    .split("/")
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const primaryPhone = phoneParts[0] || ONYX_PHONE_PRIMARY;
+  const secondaryPhone = phoneParts[1] || "";
+
+  const propertyOptions = [
+    ...(data?.properties || []).map((p) => ({
+      value: p.name,
+      label: `${p.name} — ${p.location.split(",")[0]} (${p.status})`,
+    })),
+    ...(data?.settings.upcomingConcepts || [])
+      .filter((c) => !(data?.properties || []).some((p) => p.id === c.id))
+      .map((c) => ({
+        value: c.name,
+        label: `${c.name} — ${c.status}`,
+      })),
+  ];
+
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    residence: "Opulence by Onyx",
+    residence: propertyOptions[0]?.value || "Opulence by Onyx",
     format: "Private On-Site Walkthrough",
     advisor: "Mr. Harish Bhat / Senior Principal",
     date: "",
@@ -81,8 +104,8 @@ ${formData.notes ? `*Client Notes:* ${formData.notes}` : ""}`;
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          targetEmail: ONYX_EMAIL,
-          targetPhone: ONYX_PHONE_PRIMARY,
+          targetEmail: emailAddr,
+          targetPhone: primaryPhone,
         }),
       });
     } catch (err) {
@@ -181,22 +204,24 @@ ${formData.notes ? `*Client Notes:* ${formData.notes}` : ""}`;
                     </span>
                     <div className="space-y-1">
                       <a
-                        href={`tel:${ONYX_PHONE_PRIMARY.replace(/\s+/g, "")}`}
+                        href={`tel:${primaryPhone.replace(/\s+/g, "")}`}
                         className="text-lg font-serif text-[#141416] hover:text-[#9c8052] transition-colors flex items-center gap-2"
                       >
                         <Phone className="w-4 h-4 text-[#9c8052]" />
-                        <span>{ONYX_PHONE_PRIMARY}</span>
+                        <span>{primaryPhone}</span>
                       </a>
-                      <a
-                        href={`tel:${ONYX_PHONE_SECONDARY.replace(/\s+/g, "")}`}
-                        className="text-sm font-serif text-[#97968d] hover:text-[#9c8052] transition-colors flex items-center gap-2 pl-6"
-                      >
-                        <span>{ONYX_PHONE_SECONDARY}</span>
-                      </a>
+                      {secondaryPhone && (
+                        <a
+                          href={`tel:${secondaryPhone.replace(/\s+/g, "")}`}
+                          className="text-sm font-serif text-[#97968d] hover:text-[#9c8052] transition-colors flex items-center gap-2 pl-6"
+                        >
+                          <span>{secondaryPhone}</span>
+                        </a>
+                      )}
                     </div>
                     <div className="pt-2">
                       <a
-                        href={`https://wa.me/${ONYX_WHATSAPP}`}
+                        href={`https://wa.me/${waPhone}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 text-xs font-mono text-[#25D366] hover:underline"
@@ -213,11 +238,11 @@ ${formData.notes ? `*Client Notes:* ${formData.notes}` : ""}`;
                       Official Inquiries Email
                     </span>
                     <a
-                      href={`mailto:${ONYX_EMAIL}`}
+                      href={`mailto:${emailAddr}`}
                       className="text-lg font-serif text-[#141416] hover:text-[#9c8052] transition-colors flex items-center gap-2"
                     >
                       <Mail className="w-4 h-4 text-[#9c8052]" />
-                      <span>{ONYX_EMAIL}</span>
+                      <span>{emailAddr}</span>
                     </a>
                     <p className="text-xs text-[#97968d] font-light">
                       Direct delivery to Onyx Assets LLP management for prioritized turnaround.
@@ -293,7 +318,7 @@ ${formData.notes ? `*Client Notes:* ${formData.notes}` : ""}`;
                           className="w-full py-3.5 px-4 rounded-xl bg-[#25D366] text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-[#20ba59] transition-colors flex items-center justify-center gap-2 shadow-md"
                         >
                           <MessageSquare className="w-4 h-4" />
-                          <span>Send via WhatsApp (+91 91139 25641)</span>
+                          <span>Send via WhatsApp ({primaryPhone})</span>
                         </a>
 
                         <a
@@ -301,7 +326,7 @@ ${formData.notes ? `*Client Notes:* ${formData.notes}` : ""}`;
                           className="w-full py-3.5 px-4 rounded-xl bg-[#141416] text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-[#9c8052] transition-colors flex items-center justify-center gap-2 shadow-md"
                         >
                           <Mail className="w-4 h-4" />
-                          <span>Send via Email ({ONYX_EMAIL})</span>
+                          <span>Send via Email ({emailAddr})</span>
                         </a>
                       </div>
                     </div>
@@ -339,12 +364,17 @@ ${formData.notes ? `*Client Notes:* ${formData.notes}` : ""}`;
                           onChange={(e) => setFormData({ ...formData, residence: e.target.value })}
                           className="w-full bg-[#fffdf1] border border-black/10 rounded-xl px-4 py-3.5 text-sm text-[#141416] focus:outline-none focus:border-[#9c8052] transition-colors"
                         >
-                          <option value="Opulence by Onyx">Opulence by Onyx (Kunjibettu — Ongoing)</option>
-                          <option value="Eminence by Onyx">Eminence by Onyx (Gundibail–Kalsanka — Ongoing)</option>
-                          <option value="Riviera by Onyx">Riviera by Onyx (Mission Compound — Completed)</option>
-                          <option value="A.R. Sattva by Onyx">A.R. Sattva by Onyx (Sri Krishna Temple Belt — Completed)</option>
-                          <option value="Aura by Onyx">Aura by Onyx (Kakkunje — Pre-Launch)</option>
-                          <option value="Aurora by Onyx">Aurora by Onyx (Future Launch)</option>
+                          {propertyOptions.length > 0 ? (
+                            propertyOptions.map((opt) => (
+                              <option key={opt.value} value={opt.value}>
+                                {opt.label}
+                              </option>
+                            ))
+                          ) : (
+                            <option value="Opulence by Onyx">
+                              Opulence by Onyx — Kunjibettu (Ongoing)
+                            </option>
+                          )}
                         </select>
                       </div>
 

@@ -193,10 +193,15 @@ export function GalleryTab({
               onChange={(e) => {
                 const val = e.target.value;
                 const match = properties.find((p) => p.name === val);
+                const slugId = val
+                  .toLowerCase()
+                  .trim()
+                  .replace(/[^a-z0-9]+/g, "-")
+                  .replace(/(^-|-$)/g, "");
                 setUploadMeta({
                   ...uploadMeta,
                   project: val,
-                  projectId: match ? match.id : uploadMeta.projectId,
+                  projectId: match ? match.id : slugId || "completed-villas",
                 });
               }}
               list="onyx-project-names"

@@ -23,6 +23,7 @@ const PHASE_TABS: { key: FilterOption; label: string }[] = [
   { key: "ongoing", label: "Ongoing" },
   { key: "completed", label: "Completed" },
   { key: "pre-launch", label: "Pre-Launch" },
+  { key: "future", label: "Future" },
 ];
 
 export function OngoingSection({
@@ -34,6 +35,16 @@ export function OngoingSection({
   const [phaseFilter, setPhaseFilter] = useState<FilterOption>("all");
 
   const sourceList = properties && properties.length > 0 ? properties : ALL_PORTFOLIO;
+
+  const visibleTabs = useMemo(
+    () =>
+      PHASE_TABS.filter(
+        (t) =>
+          t.key !== "future" ||
+          sourceList.some((p) => p.projectPhase === "future")
+      ),
+    [sourceList]
+  );
 
   const visibleProperties = useMemo(() => {
     if (phaseFilter === "all") return sourceList;
@@ -85,7 +96,7 @@ export function OngoingSection({
               href="/estates"
               className="group inline-flex items-center gap-2 pb-1.5 border-b border-black/25 text-xs font-mono uppercase tracking-[0.2em] text-[#141416] hover:text-[#9c8052] hover:border-[#9c8052] transition-colors"
             >
-              <span>Explore Onyx Homes ({ALL_PORTFOLIO.length})</span>
+              <span>Explore Onyx Homes ({sourceList.length})</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </motion.div>
@@ -93,12 +104,12 @@ export function OngoingSection({
 
         {/* Phase Filter Strip */}
         <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-4 mb-12 border-b border-dashed border-black/12">
-          {PHASE_TABS.map((tab) => {
+          {visibleTabs.map((tab) => {
             const isActive = phaseFilter === tab.key;
             const count =
               tab.key === "all"
-                ? ALL_PORTFOLIO.length
-                : ALL_PORTFOLIO.filter((p) => p.projectPhase === tab.key).length;
+                ? sourceList.length
+                : sourceList.filter((p) => p.projectPhase === tab.key).length;
             return (
               <button
                 key={tab.key}
@@ -140,7 +151,9 @@ export function OngoingSection({
                 ? "bg-[#9c8052]"
                 : property.projectPhase === "pre-launch"
                   ? "bg-amber-500 animate-pulse"
-                  : "bg-emerald-500 animate-pulse";
+                  : property.projectPhase === "future"
+                    ? "bg-sky-500"
+                    : "bg-emerald-500 animate-pulse";
 
             return (
               <motion.div

@@ -19,9 +19,10 @@ function parseStatValue(raw: string): { value: number; unit: string } {
 
 interface AboutSectionProps {
   stats?: CompanyStatItem[];
+  propertyCount?: number;
 }
 
-export function AboutSection({ stats: cmsStats }: AboutSectionProps) {
+export function AboutSection({ stats: cmsStats, propertyCount }: AboutSectionProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const defaultStats = [
@@ -50,6 +51,16 @@ export function AboutSection({ stats: cmsStats }: AboutSectionProps) {
   const stats =
     cmsStats && cmsStats.length > 0
       ? cmsStats.map((s) => {
+          const isProjectCountStat = /signature apartment|apartment project|apartment development/i.test(
+            `${s.label} ${s.sub}`
+          );
+          if (isProjectCountStat && typeof propertyCount === "number" && propertyCount > 0) {
+            return {
+              value: propertyCount,
+              unit: "",
+              label: s.sub || s.label,
+            };
+          }
           const parsed = parseStatValue(s.value);
           return {
             value: parsed.value,
@@ -57,7 +68,11 @@ export function AboutSection({ stats: cmsStats }: AboutSectionProps) {
             label: s.sub || s.label,
           };
         })
-      : defaultStats;
+      : defaultStats.map((s, idx) =>
+          idx === 2 && typeof propertyCount === "number" && propertyCount > 0
+            ? { ...s, value: propertyCount }
+            : s
+        );
 
   return (
     <section

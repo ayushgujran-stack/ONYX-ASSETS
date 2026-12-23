@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
       reraId: body.reraId?.trim() || undefined,
       reraUrl: body.reraUrl?.trim() || undefined,
       description: body.description?.trim() || "",
-      image: body.image?.trim() || "/images/opulence-elevation-clean.jpg",
+      image: body.image?.trim() || "/assets/projects/opulence/elevation-day.jpg",
       gallery: Array.isArray(body.gallery) ? body.gallery : [],
       floorPlanImage: body.floorPlanImage?.trim() || undefined,
       floorPlans: Array.isArray(body.floorPlans) ? body.floorPlans : [],

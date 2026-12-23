@@ -59,7 +59,10 @@ export function HomeClient({ data }: { data: CmsData }) {
         />
 
         {/* About — scrubbed narrative + animated stat counters + sliding parallax image */}
-        <AboutSection stats={data.settings.stats} />
+        <AboutSection
+          stats={data.settings.stats}
+          propertyCount={data.properties.length}
+        />
 
         {/* 1. Onyx Landmarks — Animated Card Fan Slideshow (All Properties) */}
         <ProjectsSlider
@@ -101,7 +104,11 @@ export function HomeClient({ data }: { data: CmsData }) {
         <TestimonialsSection testimonials={data.testimonials} />
 
         {/* Minimalist Editorial Footer */}
-        <Footer onOpenBookVisit={handleOpenBookVisit} />
+        <Footer
+          onOpenBookVisit={handleOpenBookVisit}
+          properties={data.properties}
+          contact={data.settings.contact}
+        />
 
         {/* Persistent Luxury Conversion Dock (WhatsApp + VIP Schedule Viewing) */}
         <ConversionDock
@@ -114,6 +121,7 @@ export function HomeClient({ data }: { data: CmsData }) {
         {/* Property Detail Modal */}
         <ProjectModal
           property={selectedProperty}
+          contact={data.settings.contact}
           onClose={() => setSelectedProperty(null)}
           onBookVisit={() => {
             setSelectedProperty(null);

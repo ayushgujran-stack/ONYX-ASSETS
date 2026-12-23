@@ -471,8 +471,15 @@ export function GalleryClient({ data }: { data?: CmsData }) {
         </section>
 
         {/* Footer & Persistent Dock */}
-        <Footer onOpenBookVisit={handleOpenBookVisit} />
-        <ConversionDock />
+        <Footer
+          onOpenBookVisit={handleOpenBookVisit}
+          properties={portfolio}
+          contact={data?.settings.contact}
+        />
+        <ConversionDock
+          properties={portfolio}
+          contact={data?.settings.contact}
+        />
 
         {/* Dedicated 9:16 Walkthrough Reel Lightbox with 10 Ambient Soundscapes */}
         <ReelLightboxModal
@@ -686,6 +693,7 @@ export function GalleryClient({ data }: { data?: CmsData }) {
         {/* Property Detail Modal */}
         <ProjectModal
           property={selectedProperty}
+          contact={data?.settings.contact}
           onClose={() => setSelectedProperty(null)}
           onBookVisit={handleOpenBookVisit}
         />

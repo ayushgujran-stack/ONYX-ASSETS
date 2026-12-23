@@ -134,7 +134,11 @@ export function EstatesClient({ data }: { data: CmsData }) {
         </section>
 
         {/* Editorial Footer */}
-        <Footer onOpenBookVisit={handleOpenBookVisit} />
+        <Footer
+          onOpenBookVisit={handleOpenBookVisit}
+          properties={data.properties}
+          contact={data.settings.contact}
+        />
 
         {/* Persistent Luxury Conversion Dock */}
         <ConversionDock
@@ -146,6 +150,7 @@ export function EstatesClient({ data }: { data: CmsData }) {
         {/* Architectural Specs & Floor Plan Modal */}
         <ProjectModal
           property={selectedProperty}
+          contact={data.settings.contact}
           onClose={() => setSelectedProperty(null)}
           onBookVisit={() => {
             setSelectedProperty(null);

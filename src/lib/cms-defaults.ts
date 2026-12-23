@@ -72,8 +72,9 @@ export const DEFAULT_CONTACT_SETTINGS: SiteContactSettings = {
   whatsappGreeting:
     "Hello Onyx Assets LLP, I would like to schedule a private viewing / receive specifications for your project.",
   officePhone: "+91 91139 25641 / +91 91139 24480",
-  officeEmail: "advisory@onyxassets.in",
-  officeAddress: "Kunjibettu, Udupi, Karnataka 576102",
+  officeEmail: "onyxassets@outlook.com",
+  officeAddress:
+    "5-31(3), Vyavahar Pearl, Alevoor, Udupi, Karnataka, India 574118",
 };
 
 export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {

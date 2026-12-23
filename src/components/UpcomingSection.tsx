@@ -41,6 +41,34 @@ export function UpcomingSection({
       ? upcomingConcepts
       : UPCOMING_CONCEPTS;
 
+  // Auto-sync any pre-launch or future property from /admin into Upcoming Horizon Developments
+  const horizonItems = [
+    ...portfolioList
+      .filter(
+        (p) => p.projectPhase === "pre-launch" || p.projectPhase === "future"
+      )
+      .map((p) => ({
+        id: p.id,
+        name: p.name,
+        status: p.status,
+        location: p.location,
+        description: p.description || p.tagline,
+        image: p.image,
+        matchedProp: p,
+      })),
+    ...conceptList
+      .filter((c) => !portfolioList.some((p) => p.id === c.id))
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        status: c.status,
+        location: c.location,
+        description: c.description,
+        image: c.image,
+        matchedProp: undefined as Property | undefined,
+      })),
+  ];
+
   return (
     <section
       id="offers"
@@ -148,8 +176,8 @@ export function UpcomingSection({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {conceptList.map((concept) => {
-              const matchedProp = portfolioList.find((p) => p.id === concept.id);
+            {horizonItems.map((concept) => {
+              const matchedProp = concept.matchedProp;
               return (
                 <div
                   key={concept.id}

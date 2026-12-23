@@ -6,15 +6,18 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Check, Download, Calendar, MapPin, ArrowUpRight, Layers } from "lucide-react";
 import { Property } from "@/data/properties";
+import type { SiteContactSettings } from "@/lib/cms-defaults";
 
 interface ProjectModalProps {
   property: Property | null;
+  contact?: SiteContactSettings;
   onClose: () => void;
   onBookVisit: (projectName: string) => void;
 }
 
 export function ProjectModal({
   property,
+  contact,
   onClose,
   onBookVisit,
 }: ProjectModalProps) {
@@ -419,8 +422,8 @@ export function ProjectModal({
                 </Link>
 
                 <a
-                  href={`https://wa.me/919113925641?text=${encodeURIComponent(
-                    `Hello Onyx Assets LLP, I would like specifications and availability for ${property.name} (${property.location}).`
+                  href={`https://wa.me/${(contact?.whatsappPhone || "919113925641").replace(/\D/g, "") || "919113925641"}?text=${encodeURIComponent(
+                    `${contact?.whatsappGreeting || "Hello Onyx Assets LLP, I would like to schedule a private viewing / receive specifications for your project."}\n\nProject: ${property.name} (${property.location})`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

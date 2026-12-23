@@ -15,14 +15,50 @@ import {
 } from "lucide-react";
 import { MaskedWords } from "@/components/ui/motion-primitives";
 import { ConcreteTexture } from "@/components/ui/ConcreteTexture";
+import type { Property } from "@/data/properties";
+import type { SiteContactSettings } from "@/lib/cms-defaults";
 
 interface FooterProps {
   onOpenBookVisit?: () => void;
+  properties?: Property[];
+  contact?: SiteContactSettings;
 }
 
-export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
+export function Footer({
+  onOpenBookVisit: _onOpenBookVisit,
+  properties,
+  contact,
+}: FooterProps) {
   void _onOpenBookVisit;
   const prefersReducedMotion = useReducedMotion();
+
+  const officeAddress =
+    contact?.officeAddress ||
+    "5-31(3), Vyavahar Pearl, Alevoor, Udupi, Karnataka, India 574118";
+  const officeEmail = contact?.officeEmail || "onyxassets@outlook.com";
+  const phoneParts = (
+    contact?.officePhone || "+91 91139 25641 / +91 91139 24480"
+  )
+    .split("/")
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const waPhone =
+    (contact?.whatsappPhone || "919113925641").replace(/\D/g, "") ||
+    "919113925641";
+
+  const brochureItems =
+    properties && properties.some((p) => p.brochureUrl)
+      ? properties
+          .filter((p) => Boolean(p.brochureUrl))
+          .map((p) => ({
+            label: `${p.name.replace(/\s*by Onyx$/i, "")} Brochure`,
+            href: p.brochureUrl!,
+          }))
+      : [
+          { label: "Opulence Brochure", href: "/brochures/opulence-brochure.pdf" },
+          { label: "Eminence Brochure", href: "/brochures/eminence-brochure.pdf" },
+          { label: "Riviera Brochure", href: "/brochures/riviera-brochure.pdf" },
+        ];
 
   return (
     <footer
@@ -155,39 +191,19 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
               Brochures
             </h4>
             <ul className="space-y-3 text-[#d1d5db] font-light">
-              <li>
-                <a
-                  href="/brochures/opulence-brochure.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#9c8052] transition-colors flex items-center gap-1.5"
-                >
-                  <Download className="w-3.5 h-3.5 text-[#9c8052]" />
-                  <span>Opulence Brochure</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/brochures/eminence-brochure.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#9c8052] transition-colors flex items-center gap-1.5"
-                >
-                  <Download className="w-3.5 h-3.5 text-[#9c8052]" />
-                  <span>Eminence Brochure</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/brochures/riviera-brochure.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#9c8052] transition-colors flex items-center gap-1.5"
-                >
-                  <Download className="w-3.5 h-3.5 text-[#9c8052]" />
-                  <span>Riviera Brochure</span>
-                </a>
-              </li>
+              {brochureItems.map((b) => (
+                <li key={b.href}>
+                  <a
+                    href={b.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#9c8052] transition-colors flex items-center gap-1.5"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#9c8052]" />
+                    <span>{b.label}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </motion.div>
 
@@ -205,34 +221,33 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
             <div className="space-y-3 text-[#d1d5db] font-light">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#9c8052] shrink-0 mt-0.5" />
-                <p className="leading-relaxed">
-                  5-31(3), Vyavahar Pearl, Alevoor, Udupi, Karnataka, India 574118
-                </p>
+                <p className="leading-relaxed">{officeAddress}</p>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#9c8052] shrink-0" />
                 <div className="flex flex-col gap-0.5">
-                  <a
-                    href="tel:+919113925641"
-                    className="hover:text-white transition-colors"
-                  >
-                    +91 91139 25641
-                  </a>
-                  <a
-                    href="tel:+919113924480"
-                    className="hover:text-white transition-colors text-[11px] text-[#9ca3af]"
-                  >
-                    +91 91139 24480
-                  </a>
+                  {phoneParts.map((num, idx) => (
+                    <a
+                      key={num}
+                      href={`tel:${num.replace(/\s+/g, "")}`}
+                      className={
+                        idx === 0
+                          ? "hover:text-white transition-colors"
+                          : "hover:text-white transition-colors text-[11px] text-[#9ca3af]"
+                      }
+                    >
+                      {num}
+                    </a>
+                  ))}
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#9c8052] shrink-0" />
                 <a
-                  href="mailto:onyxassets@outlook.com"
+                  href={`mailto:${officeEmail}`}
                   className="hover:text-white transition-colors"
                 >
-                  onyxassets@outlook.com
+                  {officeEmail}
                 </a>
               </div>
               <div className="flex items-start gap-2.5 text-[11px] text-[#9ca3af]">
@@ -278,7 +293,7 @@ export function Footer({ onOpenBookVisit: _onOpenBookVisit }: FooterProps) {
             </a>
             <span>•</span>
             <a
-              href="https://wa.me/919113925641"
+              href={`https://wa.me/${waPhone}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#9c8052] transition-colors"

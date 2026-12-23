@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
 
     // 2. If RESEND_API_KEY is set, send email via Resend
     if (process.env.RESEND_API_KEY) {
-      const toEmail = process.env.INQUIRY_TO_EMAIL || "advisory@onyxassets.in";
+      const toEmail = process.env.INQUIRY_TO_EMAIL || "onyxassets@outlook.com";
       await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {

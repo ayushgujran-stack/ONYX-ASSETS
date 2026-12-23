@@ -244,7 +244,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                     horizon: "Future Launch",
                     status: "Pre-Launch" as const,
                     description: "",
-                    image: "/images/aura-elevation.jpg",
+                    image: "/assets/projects/aura/elevation-twilight.jpg",
                     highlights: [],
                   },
                 ],

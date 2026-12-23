@@ -51,7 +51,7 @@ const EMPTY_PROPERTY: Property = {
   reraId: "",
   reraUrl: "",
   description: "",
-  image: "/images/opulence-elevation-clean.jpg",
+  image: "/assets/projects/opulence/elevation-day.jpg",
   gallery: [],
   floorPlanImage: "",
   floorPlans: [],
@@ -253,12 +253,23 @@ export function PropertiesTab({
             </label>
             <select
               value={editing.projectPhase}
-              onChange={(e) =>
+              onChange={(e) => {
+                const nextPhase = e.target.value as ProjectPhase;
+                const defaultStatusByPhase: Record<
+                  ProjectPhase,
+                  Property["status"]
+                > = {
+                  ongoing: "Ongoing",
+                  completed: "Completed",
+                  "pre-launch": "Pre-Launch",
+                  future: "Future Vision",
+                };
                 setEditing({
                   ...editing,
-                  projectPhase: e.target.value as ProjectPhase,
-                })
-              }
+                  projectPhase: nextPhase,
+                  status: defaultStatusByPhase[nextPhase],
+                });
+              }}
               className="w-full px-3 py-2 text-sm bg-white border border-[#e2e1da] rounded-lg"
             >
               {PHASES.map((ph) => (

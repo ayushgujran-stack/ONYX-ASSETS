@@ -171,7 +171,12 @@ export function AdminDashboard({
               return (
                 <button
                   key={item.key}
-                  onClick={() => setActiveTab(item.key)}
+                  onClick={() => {
+                    setActiveTab(item.key);
+                    if (item.key === "inquiries") {
+                      router.refresh();
+                    }
+                  }}
                   className={`relative flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs whitespace-nowrap transition-colors text-left ${
                     isActive
                       ? "bg-white text-[#141416] font-medium border border-[#eaeaea]"
@@ -211,6 +216,11 @@ export function AdminDashboard({
                   </span>
                   <p className="text-2xl font-serif text-[#141416] mt-1">
                     {data.properties.length}
+                  </p>
+                  <p className="text-[10px] font-mono text-[#6f6f68] mt-1">
+                    {data.properties.filter((p) => p.projectPhase === "ongoing").length} Ongoing •{" "}
+                    {data.properties.filter((p) => p.projectPhase === "completed").length} Done •{" "}
+                    {data.properties.filter((p) => p.projectPhase === "pre-launch" || p.projectPhase === "future").length} Upcoming
                   </p>
                 </div>
                 <div className="p-4 rounded-xl border border-[#eaeaea] bg-[#fcfcfa]">

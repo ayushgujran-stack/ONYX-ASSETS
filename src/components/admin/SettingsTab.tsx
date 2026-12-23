@@ -64,7 +64,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#9c8052] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#141416] transition-colors disabled:opacity-50 self-start"
+          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-lg bg-[#9c8052] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#141416] transition-colors disabled:opacity-50 sm:self-start"
         >
           <Check className="w-3.5 h-3.5" />
           <span>{saving ? "Saving..." : "Save All Settings"}</span>
@@ -428,6 +428,17 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
           ))}
         </div>
       </section>
+      {/* Bottom Save Button for Mobile Convenience */}
+      <div className="lg:hidden sticky bottom-[calc(4.1rem+env(safe-area-inset-bottom))] bg-white/95 backdrop-blur-sm -mx-4 px-4 py-3 border-t border-[#eaeaea] z-20">
+        <button
+          type="submit"
+          disabled={saving}
+          className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#9c8052] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#141416] transition-colors disabled:opacity-50"
+        >
+          <Check className="w-3.5 h-3.5" />
+          <span>{saving ? "Saving..." : "Save All Settings"}</span>
+        </button>
+      </div>
     </form>
   );
 }

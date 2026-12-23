@@ -243,7 +243,7 @@ export function GalleryTab({
             />
             <label
               htmlFor="gallery-multi-upload"
-              className={`w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#141416] text-white text-xs font-mono uppercase tracking-[0.12em] cursor-pointer hover:bg-[#9c8052] transition-colors ${
+              className={`w-full min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-3 py-2.5 sm:py-2 rounded-lg bg-[#141416] text-white text-xs font-mono uppercase tracking-[0.12em] cursor-pointer hover:bg-[#9c8052] transition-colors ${
                 uploading ? "opacity-60 pointer-events-none" : ""
               }`}
             >
@@ -255,7 +255,7 @@ export function GalleryTab({
       </div>
 
       {/* Category Filter */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto scrollbar-none pb-1 -mx-1 px-1">
         {["All", "Videos", ...GALLERY_CATEGORIES].map((cat) => {
           const count =
             cat === "All"
@@ -268,7 +268,7 @@ export function GalleryTab({
             <button
               key={cat}
               onClick={() => setFilterCat(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors border ${
+              className={`px-3 py-2 sm:py-1.5 rounded-lg text-xs font-mono transition-colors border whitespace-nowrap shrink-0 ${
                 active
                   ? "bg-[#141416] text-white border-[#141416]"
                   : "bg-white text-[#6f6f68] border-[#eaeaea] hover:text-[#141416]"
@@ -383,7 +383,7 @@ export function GalleryTab({
           No plates in this category yet. Upload photos above.
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
           {visiblePhotos.map((photo) => (
             <div
               key={photo.id}
@@ -441,15 +441,17 @@ export function GalleryTab({
                 <div className="flex items-center justify-end gap-1.5 pt-2 border-t border-[#f2f1eb]">
                   <button
                     onClick={() => setEditing(photo)}
-                    className="p-1.5 rounded-md border border-[#eaeaea] text-[#6f6f68] hover:text-[#141416]"
+                    className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 inline-flex items-center justify-center rounded-md border border-[#eaeaea] text-[#6f6f68] hover:text-[#141416]"
                     title="Edit"
+                    aria-label="Edit plate"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => handleDelete(photo.id)}
-                    className="p-1.5 rounded-md border border-[#eaeaea] text-[#6f6f68] hover:text-red-600"
+                    className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 inline-flex items-center justify-center rounded-md border border-[#eaeaea] text-[#6f6f68] hover:text-red-600"
                     title="Delete"
+                    aria-label="Delete plate"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

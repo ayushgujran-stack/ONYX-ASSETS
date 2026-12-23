@@ -602,21 +602,21 @@ export function PropertiesTab({
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-2">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 pt-3 border-t border-[#eaeaea] sticky bottom-[calc(4.1rem+env(safe-area-inset-bottom))] lg:static bg-white/95 backdrop-blur-sm -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 z-20">
           <button
             type="button"
             onClick={() => {
               setEditing(null);
               setIsNew(false);
             }}
-            className="px-4 py-2 rounded-lg border border-[#e2e1da] text-xs font-mono uppercase text-[#6f6f68]"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 rounded-lg border border-[#e2e1da] text-xs font-mono uppercase text-[#6f6f68]"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#9c8052] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#141416] transition-colors disabled:opacity-50"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 sm:py-2 rounded-lg bg-[#9c8052] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#141416] transition-colors disabled:opacity-50"
           >
             <Check className="w-3.5 h-3.5" />
             <span>
@@ -648,7 +648,7 @@ export function PropertiesTab({
             setEditing({ ...EMPTY_PROPERTY });
             setIsNew(true);
           }}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#141416] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#9c8052] transition-colors self-start"
+          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-lg bg-[#141416] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#9c8052] transition-colors sm:self-start"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Residence</span>
@@ -656,7 +656,7 @@ export function PropertiesTab({
       </div>
 
       {/* Phase Filter */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto scrollbar-none pb-1 -mx-1 px-1">
         {[{ value: "all", label: "All Phases" }, ...PHASES].map((tab) => {
           const count =
             tab.value === "all"
@@ -667,7 +667,7 @@ export function PropertiesTab({
             <button
               key={tab.value}
               onClick={() => setPhaseFilter(tab.value)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
+              className={`px-3 py-2 sm:py-1.5 rounded-lg text-xs font-mono border transition-colors whitespace-nowrap shrink-0 ${
                 active
                   ? "bg-[#141416] text-white border-[#141416]"
                   : "bg-white text-[#6f6f68] border-[#eaeaea] hover:text-[#141416]"
@@ -684,10 +684,10 @@ export function PropertiesTab({
         {filtered.map((prop) => (
           <div
             key={prop.id}
-            className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#fcfcfa] transition-colors"
+            className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-[#fcfcfa] transition-colors"
           >
-            <div className="flex items-center gap-4 min-w-0">
-              <div className="w-16 h-12 rounded-lg overflow-hidden bg-[#f7f6f2] border border-[#eaeaea] shrink-0">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+              <div className="w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden bg-[#f7f6f2] border border-[#eaeaea] shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={prop.image}
@@ -695,38 +695,39 @@ export function PropertiesTab({
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <h3 className="text-sm font-medium text-[#141416] truncate">
                     {prop.name}
                   </h3>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f7f6f2] border border-[#e5e4dc] text-[#9c8052]">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f7f6f2] border border-[#e5e4dc] text-[#9c8052] shrink-0">
                     {prop.projectPhase}
                   </span>
                 </div>
-                <p className="text-xs text-[#6f6f68] truncate mt-0.5">
+                <p className="text-xs text-[#6f6f68] line-clamp-1 sm:truncate mt-0.5">
                   {prop.location} • {prop.units} • {prop.totalUnits}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-[#f2f1eb]">
               <button
                 onClick={() => {
                   setEditing(prop);
                   setIsNew(false);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#6f6f68] hover:text-[#141416] hover:border-[#141416]"
+                className="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#141416] sm:text-[#6f6f68] hover:text-[#141416] hover:border-[#141416]"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 <span>Edit</span>
               </button>
               <button
                 onClick={() => handleDelete(prop.id, prop.name)}
-                className="p-1.5 rounded-lg border border-[#eaeaea] text-[#6f6f68] hover:text-red-600 hover:border-red-300"
+                className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-1.5 inline-flex items-center justify-center rounded-lg border border-[#eaeaea] text-[#6f6f68] hover:text-red-600 hover:border-red-300"
                 title="Delete"
+                aria-label={`Delete ${prop.name}`}
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
               </button>
             </div>
           </div>

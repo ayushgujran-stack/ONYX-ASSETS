@@ -37,12 +37,17 @@ export interface InquiryRecord {
 
 type TabKey = "inquiries" | "properties" | "gallery" | "testimonials" | "settings";
 
-const NAV_ITEMS: { key: TabKey; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { key: "inquiries", label: "Overview & Inquiries", icon: Inbox },
-  { key: "properties", label: "Onyx Homes", icon: Building2 },
-  { key: "gallery", label: "Visual Gallery", icon: Images },
-  { key: "testimonials", label: "Testimonials", icon: MessageSquareQuote },
-  { key: "settings", label: "Site & Settings", icon: SlidersHorizontal },
+const NAV_ITEMS: {
+  key: TabKey;
+  label: string;
+  shortLabel: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { key: "inquiries", label: "Overview & Inquiries", shortLabel: "Overview", icon: Inbox },
+  { key: "properties", label: "Onyx Homes", shortLabel: "Homes", icon: Building2 },
+  { key: "gallery", label: "Visual Gallery", shortLabel: "Gallery", icon: Images },
+  { key: "testimonials", label: "Testimonials", shortLabel: "Reviews", icon: MessageSquareQuote },
+  { key: "settings", label: "Site & Settings", shortLabel: "Settings", icon: SlidersHorizontal },
 ];
 
 const INQUIRY_STATUSES = ["new", "contacted", "scheduled", "archived"];
@@ -110,15 +115,17 @@ export function AdminDashboard({
 
   return (
     <div className="min-h-screen bg-[#f7f6f2] text-[#141416] flex flex-col">
-      {/* Top Bar — 48px chrome, no bottom rule dividing from sheet */}
-      <header className="h-12 px-4 sm:px-6 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-3 min-w-0">
-          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#141416] font-medium">
-            ONYX ASSETS LLP
+      {/* Top Bar — 48px chrome, sticky on mobile */}
+      <header className="sticky top-0 z-30 h-12 px-3 sm:px-6 bg-[#f7f6f2]/95 backdrop-blur-md flex items-center justify-between gap-2 shrink-0 border-b border-[#e9e7df] lg:border-b-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#141416] font-semibold shrink-0">
+            <span className="sm:hidden">ONYX</span>
+            <span className="hidden sm:inline">ONYX ASSETS LLP</span>
           </span>
-          <span className="text-[#c8c6bd]">/</span>
-          <span className="text-xs text-[#6f6f68] truncate">
-            {activeNav.label}
+          <span className="text-[#c8c6bd] shrink-0">/</span>
+          <span className="text-xs text-[#6f6f68] truncate font-medium lg:font-normal">
+            <span className="sm:hidden">{activeNav.shortLabel}</span>
+            <span className="hidden sm:inline">{activeNav.label}</span>
           </span>
           <span
             className={`hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border ${
@@ -136,23 +143,30 @@ export function AdminDashboard({
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {toast && (
             <span className="hidden md:inline-block text-xs text-[#9c8052] font-medium">
               {toast}
             </span>
           )}
+          <span
+            className={`sm:hidden w-2 h-2 rounded-full ${
+              data.source === "database" ? "bg-emerald-600" : "bg-amber-600"
+            }`}
+            title={data.source === "database" ? "Neon Live" : "Fallback"}
+          />
           <Link
             href="/"
             target="_blank"
-            className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#6f6f68] hover:text-[#141416] transition-colors"
+            className="inline-flex items-center gap-1 px-2 py-1.5 rounded-md text-[11px] font-mono uppercase tracking-[0.12em] text-[#6f6f68] hover:text-[#141416] transition-colors min-h-[36px]"
           >
-            <span>Live Site</span>
+            <span>Site</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
           <button
             onClick={handleLogout}
-            className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#6f6f68] hover:text-[#141416] transition-colors"
+            aria-label="Sign out"
+            className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-md text-[11px] font-mono uppercase tracking-[0.12em] text-[#6f6f68] hover:text-[#141416] transition-colors min-h-[36px] min-w-[36px]"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Sign Out</span>
@@ -160,11 +174,11 @@ export function AdminDashboard({
         </div>
       </header>
 
-      {/* L-Frame Body: Left Rail + Framed White Sheet */}
+      {/* L-Frame Body: Desktop Left Rail + Framed White Sheet */}
       <div className="flex-1 flex flex-col lg:flex-row min-h-0">
-        {/* Left Rail */}
-        <aside className="lg:w-[220px] shrink-0 px-3 sm:px-4 pb-3 lg:py-2">
-          <nav className="flex lg:flex-col gap-1 overflow-x-auto scrollbar-none">
+        {/* Desktop Left Rail */}
+        <aside className="hidden lg:block lg:w-[220px] shrink-0 px-4 py-2">
+          <nav className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.key;
@@ -184,7 +198,7 @@ export function AdminDashboard({
                   }`}
                 >
                   {isActive && (
-                    <span className="hidden lg:block absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-[#9c8052]" />
+                    <span className="absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-[#9c8052]" />
                   )}
                   <Icon
                     className={`w-3.5 h-3.5 shrink-0 ${
@@ -199,9 +213,9 @@ export function AdminDashboard({
         </aside>
 
         {/* Crisp White Framed Sheet */}
-        <main className="flex-1 mx-2 mb-2 sm:mr-3 sm:mb-3 lg:ml-0 bg-white border border-[#eaeaea] rounded-2xl p-5 sm:p-7 overflow-y-auto">
+        <main className="flex-1 mx-2 mt-2 mb-24 sm:mx-3 lg:mt-0 lg:mb-3 lg:ml-0 bg-white border border-[#eaeaea] rounded-2xl p-4 sm:p-6 lg:p-7 overflow-y-auto overflow-x-hidden [&_input]:text-[16px] sm:[&_input]:text-sm [&_select]:text-[16px] sm:[&_select]:text-sm [&_textarea]:text-[16px] sm:[&_textarea]:text-sm">
           {toast && (
-            <div className="md:hidden mb-4 px-3 py-2 rounded-lg bg-[#fcfcfa] border border-[#9c8052]/40 text-xs text-[#9c8052]">
+            <div className="md:hidden fixed left-3 right-3 bottom-20 z-50 px-4 py-2.5 rounded-xl bg-[#141416] text-white text-xs font-medium shadow-lg text-center">
               {toast}
             </div>
           )}
@@ -290,7 +304,7 @@ export function AdminDashboard({
                                 })}
                               </span>
                             </div>
-                            <p className="text-xs text-[#6f6f68]">
+                            <p className="text-xs text-[#6f6f68] break-words leading-relaxed">
                               {inq.phone}
                               {inq.email ? ` • ${inq.email}` : ""}
                               {inq.visit_type ? ` • ${inq.visit_type}` : ""}
@@ -298,19 +312,19 @@ export function AdminDashboard({
                               {inq.preferred_time ? ` (${inq.preferred_time})` : ""}
                             </p>
                             {inq.message && (
-                              <p className="text-xs text-[#141416] bg-[#f7f6f2] px-2.5 py-1.5 rounded-md mt-1">
+                              <p className="text-xs text-[#141416] bg-[#f7f6f2] px-2.5 py-1.5 rounded-md mt-1 break-words">
                                 {inq.message}
                               </p>
                             )}
                           </div>
 
-                          <div className="flex items-center gap-2 shrink-0">
+                          <div className="flex flex-wrap items-center gap-2 shrink-0 w-full lg:w-auto pt-2 lg:pt-0 border-t lg:border-t-0 border-[#f2f1eb]">
                             <select
                               value={inq.status}
                               onChange={(e) =>
                                 handleStatusChange(inq.id, e.target.value)
                               }
-                              className="px-2.5 py-1.5 text-xs font-mono bg-white border border-[#e2e1da] rounded-lg focus:outline-none focus:border-[#9c8052]"
+                              className="flex-1 sm:flex-none min-h-[40px] px-2.5 py-1.5 text-sm sm:text-xs font-mono bg-white border border-[#e2e1da] rounded-lg focus:outline-none focus:border-[#9c8052]"
                             >
                               {INQUIRY_STATUSES.map((st) => (
                                 <option key={st} value={st}>
@@ -322,7 +336,7 @@ export function AdminDashboard({
                               href={waUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#eaeaea] text-xs text-[#6f6f68] hover:text-[#141416]"
+                              className="inline-flex items-center justify-center gap-1 min-h-[40px] px-3 py-1.5 rounded-lg border border-[#eaeaea] text-xs font-medium text-[#141416] hover:border-[#141416]"
                               title="Reply on WhatsApp"
                             >
                               <span>WhatsApp</span>
@@ -330,10 +344,11 @@ export function AdminDashboard({
                             </a>
                             <button
                               onClick={() => handleDeleteInquiry(inq.id)}
-                              className="p-1.5 rounded-lg border border-[#eaeaea] text-[#6f6f68] hover:text-red-600"
+                              className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg border border-[#eaeaea] text-[#6f6f68] hover:text-red-600"
                               title="Delete"
+                              aria-label="Delete inquiry"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
                         </div>
@@ -375,6 +390,43 @@ export function AdminDashboard({
           )}
         </main>
       </div>
+
+      {/* Mobile Fixed Bottom Tab Bar */}
+      <nav
+        aria-label="Admin sections"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#f7f6f2]/95 backdrop-blur-md border-t border-[#e5e3da] px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-0.5"
+      >
+        {NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeTab === item.key;
+          return (
+            <button
+              key={item.key}
+              onClick={() => {
+                setActiveTab(item.key);
+                if (item.key === "inquiries") {
+                  router.refresh();
+                }
+              }}
+              className={`relative flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg transition-colors min-h-[48px] ${
+                isActive ? "text-[#141416]" : "text-[#7a7970]"
+              }`}
+            >
+              {isActive && (
+                <span className="absolute top-0 left-1/4 right-1/4 h-[2px] rounded-full bg-[#9c8052]" />
+              )}
+              <Icon
+                className={`w-4 h-4 ${
+                  isActive ? "text-[#9c8052]" : "text-[#8e8d84]"
+                }`}
+              />
+              <span className="text-[10px] font-medium leading-none truncate max-w-full">
+                {item.shortLabel}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }

@@ -51,6 +51,9 @@ export default async function AdminPage() {
     return <AdminLogin />;
   }
 
-  const [data, inquiries] = await Promise.all([getCmsData(), getInquiries()]);
+  const [data, inquiries] = await Promise.all([
+    getCmsData({ fresh: true }),
+    getInquiries(),
+  ]);
   return <AdminDashboard data={data} initialInquiries={inquiries} />;
 }

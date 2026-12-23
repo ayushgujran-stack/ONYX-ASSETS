@@ -149,7 +149,7 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
               alt="Coastal Sunrise Over Verdant Karnataka Hills"
               fill
               priority
-              quality={95}
+              quality={75}
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -174,7 +174,7 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
               className="relative w-full h-full will-change-transform"
             >
               <Image
-                src="/assets/cloud.png"
+                src="/assets/cloud.webp"
                 alt="Upper Sky Cloud Left"
                 fill
                 loading="eager"
@@ -196,7 +196,7 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
               className="relative w-full h-full will-change-transform"
             >
               <Image
-                src="/assets/cloud.png"
+                src="/assets/cloud.webp"
                 alt="Upper Sky Cloud Right"
                 fill
                 loading="eager"
@@ -291,7 +291,7 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
             className="absolute bottom-0 left-[50%] -translate-x-[108%] sm:-translate-x-[102%] md:-translate-x-[98%] lg:-translate-x-[94%] shrink-0 w-[125vw] sm:w-[90vw] md:w-[62vw] lg:w-[56vw] max-w-[900px] h-[70vh] sm:h-[78vh] md:h-[84vh] will-change-transform pointer-events-none"
           >
             <Image
-              src="/assets/skyline_tower_left_cutout.png"
+              src="/assets/skyline_tower_left_cutout.webp"
               alt="Onyx Flanking Left Residence Tower"
               fill
               priority
@@ -309,7 +309,7 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
             className="absolute bottom-0 left-[50%] translate-x-[6%] sm:-translate-x-[0%] md:-translate-x-[4%] lg:-translate-x-[8%] shrink-0 w-[125vw] sm:w-[90vw] md:w-[62vw] lg:w-[56vw] max-w-[900px] h-[70vh] sm:h-[78vh] md:h-[84vh] will-change-transform pointer-events-none"
           >
             <Image
-              src="/assets/skyline_tower_right_cutout.png"
+              src="/assets/skyline_tower_right_cutout.webp"
               alt="Onyx Flanking Right Residence Tower"
               fill
               priority
@@ -338,7 +338,7 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
             className="relative shrink-0 w-[195vw] sm:w-[130vw] md:w-[88vw] lg:w-[84vw] max-w-[1360px] h-[76vh] sm:h-[82vh] md:h-[88vh]"
           >
             <Image
-              src="/assets/opulence_tower_4k_cutout.png"
+              src="/assets/opulence_tower_4k_cutout.webp"
               alt="Opulence by Onyx Architectural Apartment Tower Cutout"
               fill
               priority
@@ -382,10 +382,10 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
               className="absolute bottom-0 left-[50%] -translate-x-[108%] sm:-translate-x-[102%] md:-translate-x-[98%] lg:-translate-x-[94%] shrink-0 w-[125vw] sm:w-[90vw] md:w-[62vw] lg:w-[56vw] max-w-[900px] h-[70vh] sm:h-[78vh] md:h-[84vh] will-change-transform pointer-events-none"
             >
               <Image
-                src="/assets/skyline_tower_left_cutout.png"
+                src="/assets/skyline_tower_left_cutout.webp"
                 alt="Onyx Flanking Left Residence Tower Inside ONYX"
                 fill
-                priority
+                loading="eager"
                 quality={75}
                 sizes="(max-width: 768px) 125vw, 56vw"
                 className="object-contain object-bottom -scale-x-100 brightness-[1.14] contrast-[1.10] saturate-[1.10]"
@@ -400,10 +400,10 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
               className="absolute bottom-0 left-[50%] translate-x-[6%] sm:-translate-x-[0%] md:-translate-x-[4%] lg:-translate-x-[8%] shrink-0 w-[125vw] sm:w-[90vw] md:w-[62vw] lg:w-[56vw] max-w-[900px] h-[70vh] sm:h-[78vh] md:h-[84vh] will-change-transform pointer-events-none"
             >
               <Image
-                src="/assets/skyline_tower_right_cutout.png"
+                src="/assets/skyline_tower_right_cutout.webp"
                 alt="Onyx Flanking Right Residence Tower Inside ONYX"
                 fill
-                priority
+                loading="eager"
                 quality={75}
                 sizes="(max-width: 768px) 125vw, 56vw"
                 className="object-contain object-bottom brightness-[1.14] contrast-[1.10] saturate-[1.10]"
@@ -427,10 +427,10 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
               className="relative shrink-0 w-[195vw] sm:w-[130vw] md:w-[88vw] lg:w-[84vw] max-w-[1360px] h-[76vh] sm:h-[82vh] md:h-[88vh]"
             >
               <Image
-                src="/assets/opulence_tower_4k_cutout.png"
+                src="/assets/opulence_tower_4k_cutout.webp"
                 alt="Opulence by Onyx Architectural Texture Inside ONYX"
                 fill
-                priority
+                loading="eager"
                 quality={75}
                 sizes="(max-width: 768px) 195vw, 88vw"
                 className="object-contain object-bottom brightness-[1.14] contrast-[1.10] saturate-[1.10]"
@@ -502,7 +502,7 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
           className="absolute -bottom-8 left-0 right-0 h-[34vh] md:h-[42vh] z-[7] pointer-events-none will-change-transform"
         >
           <Image
-            src="/assets/smoke.png"
+            src="/assets/smoke.webp"
             alt="Coastal Dawn Mist"
             fill
             loading="eager"
@@ -533,13 +533,13 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
               className="relative w-full h-full will-change-transform"
             >
               <Image
-                src="/assets/foliage_left.png"
+                src="/assets/foliage_left.webp"
                 alt="Tropical Coastal Bushes Left"
                 fill
                 priority
-                quality={95}
+                quality={75}
                 sizes="(max-width: 768px) 55vw, 34vw"
-                className="object-contain object-left-bottom drop-shadow-[0_-10px_25px_rgba(0,0,0,0.3)]"
+                className="object-contain object-left-bottom"
               />
             </motion.div>
           </motion.div>
@@ -560,13 +560,13 @@ export function Hero({ onExplore, onBookVisit }: HeroProps) {
               className="relative w-full h-full will-change-transform"
             >
               <Image
-                src="/assets/foliage_right.png"
+                src="/assets/foliage_right.webp"
                 alt="Tropical Coastal Bushes Right"
                 fill
                 priority
-                quality={95}
+                quality={75}
                 sizes="(max-width: 768px) 55vw, 36vw"
-                className="object-contain object-right-bottom drop-shadow-[0_-10px_25px_rgba(0,0,0,0.3)]"
+                className="object-contain object-right-bottom"
               />
             </motion.div>
           </motion.div>

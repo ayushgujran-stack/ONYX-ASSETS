@@ -50,13 +50,12 @@ export function ConcreteTexture({
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-0 ${className}`}
     >
-      {/* ── Micro-aggregate mineral grain (GPU-cached static tile, zero CPU overhead) ── */}
+      {/* ── Micro-aggregate mineral grain (GPU-cached static tile, zero blend-mode readback) ── */}
       <div
         className={`absolute inset-0 ${noiseOpacity} bg-repeat pointer-events-none`}
         style={{
           backgroundImage: "url('/assets/noise-tile.png')",
           backgroundSize: "128px 128px",
-          mixBlendMode: isDark ? "overlay" : "multiply",
         }}
       />
 

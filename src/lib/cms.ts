@@ -1,4 +1,9 @@
-import { revalidatePath, unstable_noStore } from "next/cache";
+import {
+  revalidatePath,
+  revalidateTag,
+  unstable_cache,
+  unstable_noStore,
+} from "next/cache";
 import {
   ALL_PORTFOLIO,
   CLIENT_TESTIMONIALS,
@@ -38,8 +43,7 @@ function getFallbackCmsData(): CmsData {
   };
 }
 
-export async function getCmsData(): Promise<CmsData> {
-  unstable_noStore();
+async function fetchCmsDataFromNeon(): Promise<CmsData> {
   const sql = getSql();
   if (!sql) {
     return getFallbackCmsData();
@@ -100,6 +104,23 @@ export async function getCmsData(): Promise<CmsData> {
   }
 }
 
+const getCachedCmsData = unstable_cache(
+  fetchCmsDataFromNeon,
+  ["onyx-cms-data-v1"],
+  { revalidate: 120, tags: ["onyx-cms"] }
+);
+
+export async function getCmsData(options?: { fresh?: boolean }): Promise<CmsData> {
+  if (options?.fresh) {
+    unstable_noStore();
+    return fetchCmsDataFromNeon();
+  }
+  if (!process.env.DATABASE_URL) {
+    return getFallbackCmsData();
+  }
+  return getCachedCmsData();
+}
+
 export async function getPropertyBySlugFromCms(
   slug: string
 ): Promise<Property | undefined> {
@@ -109,6 +130,7 @@ export async function getPropertyBySlugFromCms(
 
 export function revalidateAllPublicRoutes() {
   try {
+    revalidateTag("onyx-cms", "max");
     revalidatePath("/");
     revalidatePath("/estates");
     revalidatePath("/gallery");

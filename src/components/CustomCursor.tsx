@@ -26,17 +26,31 @@ export function CustomCursor() {
     // Suppress default OS cursor across all elements
     document.documentElement.classList.add("custom-cursor-active");
 
+    let pointerActive = false;
+    let visibleActive = false;
     const handleMouseMove = (e: MouseEvent) => {
-      setIsPointer(true);
+      if (!pointerActive) {
+        pointerActive = true;
+        setIsPointer(true);
+      }
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      setIsVisible(true);
+      if (!visibleActive) {
+        visibleActive = true;
+        setIsVisible(true);
+      }
     };
 
     const handleMouseDown = () => setIsClicked(true);
     const handleMouseUp = () => setIsClicked(false);
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const handleMouseLeave = () => {
+      visibleActive = false;
+      setIsVisible(false);
+    };
+    const handleMouseEnter = () => {
+      visibleActive = true;
+      setIsVisible(true);
+    };
 
     // Dynamic hover detection for interactive elements (fast-path check first)
     const handleOver = (e: MouseEvent) => {
@@ -106,7 +120,7 @@ export function CustomCursor() {
             damping: 30,
             mass: 0.2,
           }}
-          className="rounded-full border-[1.5px] backdrop-blur-[1px] flex items-center justify-center shadow-[0_0_12px_rgba(197,160,89,0.35)]"
+          className="rounded-full border-[1.5px] flex items-center justify-center shadow-[0_0_12px_rgba(197,160,89,0.35)]"
         />
       </motion.div>
 

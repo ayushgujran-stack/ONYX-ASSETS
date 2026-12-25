@@ -36,17 +36,32 @@
 }
 
 /* ── Global Base ── */
-@media (pointer: fine) {
-  *, *::before, *::after, html, body, a, button, input, select, textarea, [role="button"], label {
-    cursor: none !important;
-  }
-}
-
 .custom-cursor-active,
 .custom-cursor-active *,
 .custom-cursor-active *::before,
 .custom-cursor-active *::after {
   cursor: none !important;
+}
+
+.admin-native-cursor,
+.admin-native-cursor * {
+  cursor: auto;
+}
+.admin-native-cursor a,
+.admin-native-cursor button,
+.admin-native-cursor select,
+.admin-native-cursor label[for],
+.admin-native-cursor [role="button"] {
+  cursor: pointer;
+}
+.admin-native-cursor input[type="text"],
+.admin-native-cursor input[type="password"],
+.admin-native-cursor input[type="email"],
+.admin-native-cursor input[type="search"],
+.admin-native-cursor input[type="url"],
+.admin-native-cursor input:not([type]),
+.admin-native-cursor textarea {
+  cursor: text;
 }
 
 body {

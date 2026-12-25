@@ -24,8 +24,13 @@ export function CustomCursor() {
   useEffect(() => {
     if (isAdminRoute) {
       document.documentElement.classList.remove("custom-cursor-active");
-      return;
+      document.documentElement.classList.add("admin-native-cursor");
+      return () => {
+        document.documentElement.classList.remove("admin-native-cursor");
+      };
     }
+
+    document.documentElement.classList.remove("admin-native-cursor");
 
     // Check if device is touch-only (mobile/tablet with no hover capability)
     const isTouchOnly = window.matchMedia("(hover: none) and (pointer: coarse)").matches;

@@ -243,7 +243,7 @@ export function GalleryTab({
             />
             <label
               htmlFor="gallery-multi-upload"
-              className={`w-full min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-3 py-2.5 sm:py-2 rounded-lg bg-[#000000] text-white text-xs font-mono uppercase tracking-[0.12em] cursor-pointer hover:bg-[#000000] transition-colors ${
+              className={`w-full min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-3 py-2.5 sm:py-2 rounded-lg bg-[#4b2e83] text-white text-xs font-mono uppercase tracking-[0.12em] cursor-pointer hover:bg-[#3b2269] transition-colors ${
                 uploading ? "opacity-60 pointer-events-none" : ""
               }`}
             >
@@ -270,8 +270,8 @@ export function GalleryTab({
               onClick={() => setFilterCat(cat)}
               className={`px-3 py-2 sm:py-1.5 rounded-lg text-xs font-mono transition-colors border whitespace-nowrap shrink-0 ${
                 active
-                  ? "bg-[#000000] text-white border-[#000000]"
-                  : "bg-white text-[#404040] border-[#eaeaea] hover:text-[#000000]"
+                  ? "bg-[#4b2e83] text-white border-[#4b2e83]"
+                  : "bg-white text-[#404040] border-[#eaeaea] hover:border-[#4b2e83] hover:text-[#4b2e83]"
               }`}
             >
               {cat} ({count})
@@ -368,7 +368,7 @@ export function GalleryTab({
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#000000] text-white text-xs font-mono"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#4b2e83] hover:bg-[#3b2269] text-white text-xs font-mono transition-colors"
             >
               <Check className="w-3.5 h-3.5" />
               <span>Save Plate</span>
@@ -428,7 +428,7 @@ export function GalleryTab({
               </div>
               <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#000000] block">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#4b2e83] block">
                     {photo.category}
                   </span>
                   <h3 className="text-sm font-medium text-[#000000] truncate mt-0.5">
@@ -441,7 +441,7 @@ export function GalleryTab({
                 <div className="flex items-center justify-end gap-1.5 pt-2 border-t border-[#eeeeee]">
                   <button
                     onClick={() => setEditing(photo)}
-                    className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 inline-flex items-center justify-center rounded-md border border-[#eaeaea] text-[#404040] hover:text-[#000000]"
+                    className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 inline-flex items-center justify-center rounded-md border border-[#d8cde9] bg-[#f3effa] text-[#4b2e83] hover:bg-[#4b2e83] hover:text-white hover:border-[#4b2e83] transition-colors"
                     title="Edit"
                     aria-label="Edit plate"
                   >
@@ -449,7 +449,7 @@ export function GalleryTab({
                   </button>
                   <button
                     onClick={() => handleDelete(photo.id)}
-                    className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 inline-flex items-center justify-center rounded-md border border-[#eaeaea] text-[#404040] hover:text-black"
+                    className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 inline-flex items-center justify-center rounded-md border border-red-200 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
                     title="Delete"
                     aria-label="Delete plate"
                   >

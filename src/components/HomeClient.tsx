@@ -12,6 +12,7 @@ import { UpcomingSection } from "@/components/UpcomingSection";
 import { WalkthroughReelsStrip } from "@/components/WalkthroughReelsStrip";
 import { ReelLightboxModal } from "@/components/ReelLightboxModal";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { ProjectModal } from "@/components/ProjectModal";
 import { ConversionDock } from "@/components/ConversionDock";
@@ -102,6 +103,9 @@ export function HomeClient({ data }: { data: CmsData }) {
 
         {/* Homeowner Voices & Advisory Testimonials */}
         <TestimonialsSection testimonials={data.testimonials} />
+
+        {/* Frequently Asked Questions — Target for header FAQ link */}
+        <FaqSection faqs={data.settings.faqs} />
 
         {/* Minimalist Editorial Footer */}
         <Footer

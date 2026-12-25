@@ -616,7 +616,7 @@ export function PropertiesTab({
           <button
             type="submit"
             disabled={saving}
-            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 sm:py-2 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-neutral-800 transition-colors disabled:opacity-50"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 sm:py-2 rounded-lg bg-[#4b2e83] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#3b2269] transition-colors disabled:opacity-50"
           >
             <Check className="w-3.5 h-3.5" />
             <span>
@@ -648,7 +648,7 @@ export function PropertiesTab({
             setEditing({ ...EMPTY_PROPERTY });
             setIsNew(true);
           }}
-          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-neutral-800 transition-colors sm:self-start"
+          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-lg bg-[#4b2e83] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#3b2269] transition-colors sm:self-start"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Residence</span>
@@ -663,14 +663,20 @@ export function PropertiesTab({
               ? items.length
               : items.filter((p) => p.projectPhase === tab.value).length;
           const active = phaseFilter === tab.value;
+          const activeClass =
+            tab.value === "ongoing"
+              ? "bg-amber-400 text-amber-950 border-amber-500"
+              : tab.value === "completed"
+                ? "bg-emerald-600 text-white border-emerald-700"
+                : "bg-[#4b2e83] text-white border-[#4b2e83]";
           return (
             <button
               key={tab.value}
               onClick={() => setPhaseFilter(tab.value)}
               className={`px-3 py-2 sm:py-1.5 rounded-lg text-xs font-mono border transition-colors whitespace-nowrap shrink-0 ${
                 active
-                  ? "bg-[#000000] text-white border-[#000000]"
-                  : "bg-white text-[#404040] border-[#eaeaea] hover:text-[#000000]"
+                  ? activeClass
+                  : "bg-white text-[#404040] border-[#eaeaea] hover:border-[#4b2e83] hover:text-[#4b2e83]"
               }`}
             >
               {tab.label} ({count})
@@ -681,7 +687,16 @@ export function PropertiesTab({
 
       {/* Property Table/Rows */}
       <div className="divide-y divide-[#eaeaea] border border-[#eaeaea] rounded-xl overflow-hidden bg-white">
-        {filtered.map((prop) => (
+        {filtered.map((prop) => {
+          const phaseBadgeClass =
+            prop.projectPhase === "ongoing"
+              ? "bg-amber-100 border-amber-300 text-amber-900"
+              : prop.projectPhase === "completed"
+                ? "bg-emerald-100 border-emerald-300 text-emerald-900"
+                : prop.projectPhase === "future"
+                  ? "bg-sky-100 border-sky-300 text-sky-900"
+                  : "bg-[#f3effa] border-[#d8cde9] text-[#4b2e83]";
+          return (
           <div
             key={prop.id}
             className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-[#fafafa] transition-colors"
@@ -700,7 +715,9 @@ export function PropertiesTab({
                   <h3 className="text-sm font-medium text-[#000000] truncate">
                     {prop.name}
                   </h3>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f5f5f5] border border-[#e5e5e5] text-[#000000] shrink-0">
+                  <span
+                    className={`text-[10px] font-mono uppercase font-medium px-2 py-0.5 rounded border shrink-0 ${phaseBadgeClass}`}
+                  >
                     {prop.projectPhase}
                   </span>
                 </div>
@@ -716,14 +733,14 @@ export function PropertiesTab({
                   setEditing(prop);
                   setIsNew(false);
                 }}
-                className="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#000000] sm:text-[#404040] hover:text-[#000000] hover:border-[#000000]"
+                className="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d8cde9] bg-[#f3effa] text-xs font-mono font-medium text-[#4b2e83] hover:bg-[#4b2e83] hover:text-white hover:border-[#4b2e83] transition-colors"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 <span>Edit</span>
               </button>
               <button
                 onClick={() => handleDelete(prop.id, prop.name)}
-                className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-1.5 inline-flex items-center justify-center rounded-lg border border-[#eaeaea] text-[#404040] hover:text-black hover:border-black"
+                className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-1.5 inline-flex items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
                 title="Delete"
                 aria-label={`Delete ${prop.name}`}
               >
@@ -731,7 +748,8 @@ export function PropertiesTab({
               </button>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

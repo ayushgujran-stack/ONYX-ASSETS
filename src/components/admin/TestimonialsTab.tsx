@@ -117,7 +117,7 @@ export function TestimonialsTab({
             resetForm();
             setShowNew(true);
           }}
-          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-neutral-800 transition-colors sm:self-start"
+          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-lg bg-[#4b2e83] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#3b2269] transition-colors sm:self-start"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Testimonial</span>
@@ -205,7 +205,7 @@ export function TestimonialsTab({
             <button
               type="submit"
               disabled={saving}
-              className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-neutral-800 transition-colors disabled:opacity-50"
+              className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#4b2e83] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#3b2269] transition-colors disabled:opacity-50"
             >
               <Check className="w-3.5 h-3.5" />
               <span>{saving ? "Saving..." : editingId ? "Save Changes" : "Publish"}</span>
@@ -231,7 +231,7 @@ export function TestimonialsTab({
                     {item.name}
                   </span>
                   {item.tenure && (
-                    <span className="text-xs font-mono text-[#000000]">
+                    <span className="text-xs font-mono text-[#4b2e83]">
                       {item.tenure}
                     </span>
                   )}
@@ -248,7 +248,7 @@ export function TestimonialsTab({
               <div className="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#eeeeee] w-full sm:w-auto">
                 <button
                   onClick={() => startEdit(item)}
-                  className="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 px-3 sm:p-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#eaeaea] text-xs font-mono text-[#000000] sm:text-[#404040] hover:text-[#000000] hover:border-[#000000] transition-colors"
+                  className="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 px-3 sm:p-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#d8cde9] bg-[#f3effa] text-xs font-mono font-medium text-[#4b2e83] hover:bg-[#4b2e83] hover:text-white hover:border-[#4b2e83] transition-colors"
                   title="Edit"
                 >
                   <Pencil className="w-3.5 h-3.5" />
@@ -256,7 +256,7 @@ export function TestimonialsTab({
                 </button>
                 <button
                   onClick={() => handleDelete(item.id)}
-                  className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-2 inline-flex items-center justify-center rounded-lg border border-[#eaeaea] text-[#404040] hover:text-black hover:border-black transition-colors"
+                  className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 p-2 inline-flex items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
                   title="Delete"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

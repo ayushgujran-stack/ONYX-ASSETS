@@ -118,7 +118,7 @@ export function AdminDashboard({
       {/* Top Bar — 48px chrome, sticky on mobile */}
       <header className="sticky top-0 z-30 h-12 px-3 sm:px-6 bg-[#f5f5f5]/95 backdrop-blur-md flex items-center justify-between gap-2 shrink-0 border-b border-[#e5e5e5] lg:border-b-0">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#000000] font-semibold shrink-0">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#4b2e83] font-semibold shrink-0">
             <span className="sm:hidden">ONYX</span>
             <span className="hidden sm:inline">ONYX ASSETS LLP</span>
           </span>
@@ -130,13 +130,13 @@ export function AdminDashboard({
           <span
             className={`hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border ${
               data.source === "database"
-                ? "border-black/25 bg-white text-black"
-                : "border-black/20 bg-neutral-100 text-neutral-700"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                : "border-amber-200 bg-amber-50 text-amber-800"
             }`}
           >
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                data.source === "database" ? "bg-black" : "bg-neutral-500"
+                data.source === "database" ? "bg-emerald-500" : "bg-amber-500"
               }`}
             />
             {data.source === "database" ? "Neon Live" : "Fallback"}
@@ -145,13 +145,13 @@ export function AdminDashboard({
 
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {toast && (
-            <span className="hidden md:inline-block text-xs text-[#000000] font-medium">
+            <span className="hidden md:inline-block text-xs text-[#4b2e83] font-medium">
               {toast}
             </span>
           )}
           <span
             className={`sm:hidden w-2 h-2 rounded-full ${
-              data.source === "database" ? "bg-black" : "bg-neutral-500"
+              data.source === "database" ? "bg-emerald-500" : "bg-amber-500"
             }`}
             title={data.source === "database" ? "Neon Live" : "Fallback"}
           />
@@ -193,16 +193,16 @@ export function AdminDashboard({
                   }}
                   className={`relative flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs whitespace-nowrap transition-colors text-left ${
                     isActive
-                      ? "bg-white text-[#000000] font-medium border border-[#eaeaea]"
-                      : "text-[#404040] hover:text-[#000000] border border-transparent"
+                      ? "bg-white text-[#4b2e83] font-medium border border-[#d8cde9]"
+                      : "text-[#404040] hover:text-[#4b2e83] border border-transparent"
                   }`}
                 >
                   {isActive && (
-                    <span className="absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-[#000000]" />
+                    <span className="absolute left-0 top-2 bottom-2 w-[2.5px] rounded-full bg-[#4b2e83]" />
                   )}
                   <Icon
                     className={`w-3.5 h-3.5 shrink-0 ${
-                      isActive ? "text-[#000000]" : "text-[#737373]"
+                      isActive ? "text-[#4b2e83]" : "text-[#737373]"
                     }`}
                   />
                   <span>{item.label}</span>
@@ -215,49 +215,55 @@ export function AdminDashboard({
         {/* Crisp White Framed Sheet */}
         <main className="flex-1 mx-2 mt-2 mb-24 sm:mx-3 lg:mt-0 lg:mb-3 lg:ml-0 bg-white border border-[#eaeaea] rounded-2xl p-4 sm:p-6 lg:p-7 overflow-y-auto overflow-x-hidden [&_input]:text-[16px] sm:[&_input]:text-sm [&_select]:text-[16px] sm:[&_select]:text-sm [&_textarea]:text-[16px] sm:[&_textarea]:text-sm">
           {toast && (
-            <div className="md:hidden fixed left-3 right-3 bottom-20 z-50 px-4 py-2.5 rounded-xl bg-[#000000] text-white text-xs font-medium shadow-lg text-center">
+            <div className="md:hidden fixed left-3 right-3 bottom-20 z-50 px-4 py-2.5 rounded-xl bg-[#4b2e83] text-white text-xs font-medium shadow-lg text-center">
               {toast}
             </div>
           )}
 
           {activeTab === "inquiries" && (
             <div className="space-y-8">
-              {/* Summary Strip */}
+              {/* Summary Strip — Onyx Logo Purple Accent */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="p-4 rounded-xl border border-[#eaeaea] bg-[#fafafa]">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#404040]">
+                <div className="p-4 rounded-xl border border-[#d8cde9] border-t-2 border-t-[#4b2e83] bg-[#f8f5fc]">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#4b2e83] font-medium">
                     Onyx Homes
                   </span>
-                  <p className="text-2xl font-serif text-[#000000] mt-1">
+                  <p className="text-2xl font-serif text-[#4b2e83] mt-1">
                     {data.properties.length}
                   </p>
-                  <p className="text-[10px] font-mono text-[#404040] mt-1">
-                    {data.properties.filter((p) => p.projectPhase === "ongoing").length} Ongoing •{" "}
-                    {data.properties.filter((p) => p.projectPhase === "completed").length} Done •{" "}
-                    {data.properties.filter((p) => p.projectPhase === "pre-launch" || p.projectPhase === "future").length} Upcoming
+                  <p className="text-[10px] font-mono mt-1.5 flex flex-wrap gap-1.5">
+                    <span className="text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">
+                      {data.properties.filter((p) => p.projectPhase === "ongoing").length} Ongoing
+                    </span>
+                    <span className="text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">
+                      {data.properties.filter((p) => p.projectPhase === "completed").length} Done
+                    </span>
+                    <span className="text-[#4b2e83] bg-[#ebe4f7] px-1.5 py-0.5 rounded">
+                      {data.properties.filter((p) => p.projectPhase === "pre-launch" || p.projectPhase === "future").length} Upcoming
+                    </span>
                   </p>
                 </div>
-                <div className="p-4 rounded-xl border border-[#eaeaea] bg-[#fafafa]">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#404040]">
+                <div className="p-4 rounded-xl border border-[#d8cde9] border-t-2 border-t-[#4b2e83] bg-[#f8f5fc]">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#4b2e83] font-medium">
                     Gallery Plates
                   </span>
-                  <p className="text-2xl font-serif text-[#000000] mt-1">
+                  <p className="text-2xl font-serif text-[#4b2e83] mt-1">
                     {data.galleryPhotos.length}
                   </p>
                 </div>
-                <div className="p-4 rounded-xl border border-[#eaeaea] bg-[#fafafa]">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#404040]">
+                <div className="p-4 rounded-xl border border-[#d8cde9] border-t-2 border-t-[#4b2e83] bg-[#f8f5fc]">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#4b2e83] font-medium">
                     Testimonials
                   </span>
-                  <p className="text-2xl font-serif text-[#000000] mt-1">
+                  <p className="text-2xl font-serif text-[#4b2e83] mt-1">
                     {data.testimonials.length}
                   </p>
                 </div>
-                <div className="p-4 rounded-xl border border-[#eaeaea] bg-[#fafafa]">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#404040]">
+                <div className="p-4 rounded-xl border border-[#d8cde9] border-t-2 border-t-[#4b2e83] bg-[#f8f5fc]">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#4b2e83] font-medium">
                     Open Inquiries
                   </span>
-                  <p className="text-2xl font-serif text-[#000000] mt-1">
+                  <p className="text-2xl font-serif text-[#4b2e83] mt-1">
                     {openInquiriesCount}
                   </p>
                 </div>
@@ -293,7 +299,7 @@ export function AdminDashboard({
                               <span className="text-sm font-medium text-[#000000]">
                                 {inq.name}
                               </span>
-                              <span className="text-xs font-mono text-[#000000]">
+                              <span className="text-xs font-mono text-[#4b2e83] bg-[#f3effa] px-2 py-0.5 rounded">
                                 {inq.project}
                               </span>
                               <span className="text-[11px] text-[#737373]">
@@ -336,7 +342,7 @@ export function AdminDashboard({
                               href={waUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1 min-h-[40px] px-3 py-1.5 rounded-lg border border-[#eaeaea] text-xs font-medium text-[#000000] hover:border-[#000000]"
+                              className="inline-flex items-center justify-center gap-1 min-h-[40px] px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 text-xs font-medium text-emerald-700 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors"
                               title="Reply on WhatsApp"
                             >
                               <span>WhatsApp</span>
@@ -344,7 +350,7 @@ export function AdminDashboard({
                             </a>
                             <button
                               onClick={() => handleDeleteInquiry(inq.id)}
-                              className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg border border-[#eaeaea] text-[#404040] hover:text-black"
+                              className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
                               title="Delete"
                               aria-label="Delete inquiry"
                             >
@@ -409,15 +415,15 @@ export function AdminDashboard({
                 }
               }}
               className={`relative flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg transition-colors min-h-[48px] ${
-                isActive ? "text-[#000000]" : "text-[#525252]"
+                isActive ? "text-[#4b2e83]" : "text-[#525252]"
               }`}
             >
               {isActive && (
-                <span className="absolute top-0 left-1/4 right-1/4 h-[2px] rounded-full bg-[#000000]" />
+                <span className="absolute top-0 left-1/4 right-1/4 h-[2.5px] rounded-full bg-[#4b2e83]" />
               )}
               <Icon
                 className={`w-4 h-4 ${
-                  isActive ? "text-[#000000]" : "text-[#737373]"
+                  isActive ? "text-[#4b2e83]" : "text-[#737373]"
                 }`}
               />
               <span className="text-[10px] font-medium leading-none truncate max-w-full">

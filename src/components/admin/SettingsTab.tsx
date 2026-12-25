@@ -64,7 +64,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
         <button
           type="submit"
           disabled={saving}
-          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-neutral-800 transition-colors disabled:opacity-50 sm:self-start"
+          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-lg bg-[#4b2e83] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#3b2269] transition-colors disabled:opacity-50 sm:self-start"
         >
           <Check className="w-3.5 h-3.5" />
           <span>{saving ? "Saving..." : "Save All Settings"}</span>
@@ -73,7 +73,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
 
       {/* 1. WhatsApp & Advisory Contact */}
       <section className="space-y-3">
-        <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#000000]">
+        <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#4b2e83]">
           WhatsApp & Advisory Contact
         </h3>
         <div className="p-4 rounded-xl border border-[#eaeaea] bg-[#fafafa] grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -161,7 +161,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
 
       {/* 2. Company Stats */}
       <section className="space-y-3">
-        <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#000000]">
+        <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#4b2e83]">
           About Section Counters ({settings.stats.length})
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -225,7 +225,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
       {/* 3. Future Launches */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#000000]">
+          <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#4b2e83]">
             Future Launches ({settings.upcomingConcepts.length})
           </h3>
           <button
@@ -277,7 +277,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                       ),
                     })
                   }
-                  className="text-[#404040] hover:text-black"
+                  className="p-1.5 rounded-md border border-red-200 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
                   title="Remove"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -361,7 +361,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
       {/* 4. FAQs */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#000000]">
+          <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#4b2e83]">
             Frequently Asked Questions ({settings.faqs.length})
           </h3>
           <button
@@ -407,7 +407,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
                       faqs: settings.faqs.filter((_, i) => i !== idx),
                     })
                   }
-                  className="p-1.5 text-[#404040] hover:text-black"
+                  className="p-1.5 rounded-md border border-red-200 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
                   title="Remove FAQ"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -433,7 +433,7 @@ export function SettingsTab({ initialSettings, onNotify }: SettingsTabProps) {
         <button
           type="submit"
           disabled={saving}
-          className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-neutral-800 transition-colors disabled:opacity-50"
+          className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#4b2e83] text-white text-xs font-mono uppercase tracking-[0.12em] hover:bg-[#3b2269] transition-colors disabled:opacity-50"
         >
           <Check className="w-3.5 h-3.5" />
           <span>{saving ? "Saving..." : "Save All Settings"}</span>

@@ -305,7 +305,7 @@ export function Footer({
           <div className="flex flex-wrap items-center justify-center gap-2 text-[#9ca3af]">
             <span className="text-white/50">Engineered by</span>
             <a
-              href="https://dezine-labs.vercel.app"
+              href="https://dezine-labs.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white hover:text-[#c5a059] transition-colors inline-flex items-center gap-1 underline underline-offset-4 decoration-white/20 hover:decoration-[#c5a059]"

@@ -1,9 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export function CustomCursor() {
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith("/admin");
   const [isPointer, setIsPointer] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
@@ -19,6 +22,11 @@ export function CustomCursor() {
   const smoothY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
+    if (isAdminRoute) {
+      document.documentElement.classList.remove("custom-cursor-active");
+      return;
+    }
+
     // Check if device is touch-only (mobile/tablet with no hover capability)
     const isTouchOnly = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
     if (isTouchOnly) return;
@@ -85,9 +93,9 @@ export function CustomCursor() {
       document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
       document.documentElement.removeEventListener("mouseenter", handleMouseEnter);
     };
-  }, [mouseX, mouseY]);
+  }, [mouseX, mouseY, isAdminRoute]);
 
-  if (!isPointer) return null;
+  if (isAdminRoute || !isPointer) return null;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[999999] select-none">
